@@ -18,6 +18,8 @@ Clearly not. After 12 comes 13, so she writes 13; next comes 14, so she writes 1
 
 This process actually involves **counting twice**: first reciting 13, 14, 15, 16, 17 to generate the objects under consideration, and then counting 1, 2, 3, 4, 5 to determine how many objects were generated.
 
+{{fig:two-counts}}
+
 When we normally teach young children to count, we place a few apples on a table and ask them to count from left to right: 1, 2, 3, 4, 5. Asked how many apples there are, they answer 5. If we then ask, "When you counted from 1 to 5 just now, how many numbers did you say?" the two questions look nearly identical on the surface. Switch the range to counting from 13 to 17, and the distinction becomes immediate.
 
 Usually we use numbers to count apples; here, the objects being counted are themselves numbers. Counting on one's fingers makes this explicit: the mouth says 13, 14, 15, 16, 17 while the fingers start raising from 1.
@@ -38,6 +40,8 @@ Developmental psychology research shows otherwise. In a 2008 [study by Sarnecka 
 
 The study also probes a deeper question: suppose we finish counting 5 apples and place 1 more apple into the group in full view, without allowing the child to recount. How does she know that the new total is precisely the next number after 5 in the memorized number list?
 
+{{fig:apple-step}}
+
 To an adult, "6 follows 5" seems self-evident. Yet examined closely, **"6 immediately follows 5" is a fact about a sequence of number words, whereas "adding one apple" is a physical operation on a set of objects.** Why should these two independent domains correspond so strictly? Moreover, the exact same correspondence holds if we replace apples with bananas, chairs, or claps. Sarnecka and Carey found that some children understand that adding items moves the count forward, yet have not yet mastered that adding exactly one item advances the number sequence by exactly one step.
 
 Now return to the bank queue. If my daughter and I simply walked into a bank wearing jerseys numbered 12 and 18, those two numbers would tell us nothing about how many people stood between us. What makes the ticket dispenser different is that it performs an ordered count on our behalf: each arriving customer increments the counter by one and receives a printed index. Because the ticket numbers encode arrival order, customers do not even need to form a physical line in the lobby; from two paper slips alone, we can **reconstruct a queue that is not physically visible**.
@@ -48,7 +52,14 @@ If we followed the same procedure while counting a row of apples—sticking a nu
 
 An instructive [experiment using a ruler to measure a crayon](https://www.mdpi.com/2079-3200/12/7/62) illustrates why hidden difficulties suddenly surface. Researchers showed second graders a drawing of a crayon above a ruler and asked for its length.
 
-When the left end of the crayon aligned with 0 and the right end aligned with 3, most students answered 3 accurately. When the crayon was shifted right so that its left end aligned with 2 and its right end aligned with 5, many students answered 5 (reading the right endpoint directly), while others answered 4 (counting the four tick marks 2, 3, 4, and 5).
+<figure class="qRaw" id="ruler-study">
+<a href="/education/math/queue/ruler-kwon-2024-fig1.jpg"><img src="/education/math/queue/ruler-kwon-2024-fig1.jpg" width="789" height="204" alt="Original test items. The same length crayon spans 0 to 3 in A and 2 to 5 in B. The choices are 3, 4, 7 and 5." loading="lazy"></a>
+<figcaption>Original test items. The ruler is marked in inches.<br><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11278360/#jintelligence-12-00062-f001">Kwon, Congdon, Ping &amp; Levine (2024), Fig. 1</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption>
+</figure>
+
+In A, the crayon extends from 0 to 3. Reading the number at the tip gives the right answer. In B, the same crayon has shifted two inches to the right, from 2 to 5. Reading the number at the tip now gives 5. Counting the marks at 2, 3, 4 and 5 gives 4. Each inch is the space between two successive marks. The crayon spans three such spaces.
+
+{{fig:crayon}}
 
 If an adult carefully aligns the left edge of every object with 0 whenever a child practices measurement, the child can answer every question correctly simply by reading the right-hand number. Under those conditions, neither the adult nor the child has an opportunity to discover whether length is understood as a count of intervals rather than an endpoint label.
 
@@ -78,7 +89,9 @@ In light of this, I divided [Line Up](/en/education/math/queue/play/) into expli
 
 One question still remains: if writing out 13 through 17 and counting them works, why learn to write an equation at all? Try changing ticket 18 to ticket 180.
 
-The interactive figure above used "Subtract 10 from both" to demonstrate translation invariance: as long as the relative difference stays fixed, tickets 2 to 8 and tickets 12 to 18 have the exact same number of waiting people. When the gap reaches 180 and drawing every circle becomes impractical, we shift to a cumulative-count perspective: assuming the ticket machine starts from ticket 1, issuing up to ticket 179 produces 179 tickets in total, and issuing up to ticket 12 earlier produced 12 tickets. The number of tickets from 13 through 179 is simply the difference between those two cumulative counts: 179 − 12. Returning to the original numbers, we often write 18 − 12 − 1; rewriting it as (18 − 1) − 12 makes the purpose of subtracting 1 transparent—`18 − 1` identifies the last waiting customer ahead of me, and subtracting the 12 already served leaves those still waiting.
+{{fig:cumulative}}
+
+The interactive figure above used "Subtract 10 from both" to demonstrate translation invariance: as long as the relative difference stays fixed, tickets 2 to 8 and tickets 12 to 18 have the exact same number of waiting people. When my ticket is 180 and drawing every circle becomes impractical, we shift to a cumulative-count perspective: assuming the ticket machine starts from ticket 1, issuing up to ticket 179 produces 179 tickets in total, and issuing up to ticket 12 earlier produced 12 tickets. The number of tickets from 13 through 179 is simply the difference between those two cumulative counts: 179 − 12. Returning to the original numbers, we often write 18 − 12 − 1; rewriting it as (18 − 1) − 12 makes the purpose of subtracting 1 transparent—`18 − 1` identifies the last waiting customer ahead of me, and subtracting the 12 tickets already called leaves those still waiting.
 
 Later in that same chapter, Tao writes:
 
@@ -89,6 +102,8 @@ Over two years ago I wrote a post titled [A Wrong Map Is Better Than No Map](/en
 The companion app includes a role-swap activity, [You Ask, I Guess](/en/education/math/queue/play/#together): when she highlights tickets 13 through 17, I try to reconstruct the question she had in mind. At the same time, I can offer a variation that tests the assumptions behind our model:
 
 Suppose one customer pressed the button twice by mistake and took both tickets 15 and 16, while everyone else took a single ticket. How many people are waiting ahead of me now?
+
+{{fig:ticket-owners}}
 
 The ticket machine made no error, and 17 − 12 still equals 5. The mismatch arises because we assumed one ticket represents one person, whereas the machine counts slips of paper dispensed—5 tickets now correspond to 4 people. If my daughter circles 15 and 16 together and explains that they belong to the same person, she has recognized the boundary between a mathematical model and the real situation, and there is no need to add a 60th question type.
 
