@@ -87,11 +87,12 @@
       <img alt="" src="/img/works/education-cover.svg" width="320" height="180">
     </header>
     <section class="eduSubject" id="math" aria-labelledby="subject-math">
-      <h2 id="subject-math">数学</h2>
+      <div class="eduSubjectTitle"><h2 id="subject-math">数学</h2><a href="/education/math/">小学数学认知地图<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></svg>
+</a></div>
       <ol role="list">
     <li class="eduItem" id="topic-queue">
       <article aria-labelledby="heading-queue">
-        <div class="eduIndex">01<span>数感</span></div>
+        <div class="eduIndex">01<span>次序与参照</span></div>
         <div class="eduBody">
           <a class="eduRead" href="/education/math/queue/">
             <div class="eduQuestion">
@@ -121,12 +122,16 @@
 .eduCatalog svg{width:18px;height:18px;flex:none}
 .eduCatalog .eduBack:hover{color:var(--primary)}
 .eduCatalog .eduSubject{margin-top:40px;scroll-margin-top:28px}
+.eduCatalog .eduSubjectTitle{display:flex;align-items:center;gap:14px}
+.eduCatalog .eduSubjectTitle h2{flex:1}
+.eduCatalog .eduSubjectTitle a{font-size:15px;display:inline-flex;align-items:center;min-height:44px;gap:4px}
+.eduCatalog .eduSubjectTitle a svg{transform:rotate(180deg)}
 .eduCatalog h2{font-size:24px;line-height:1.45;color:var(--on);font-weight:600;margin:0;display:flex;align-items:center;gap:20px}
 .eduCatalog h2:after{content:'';flex:1;border-bottom:1px solid var(--line)}
 .eduCatalog ol{list-style:none;padding:0;margin:0}
 .eduCatalog .eduItem{padding:24px 0 2px;scroll-margin-top:24px}
 .eduCatalog .eduItem+.eduItem{border-top:1px solid var(--line);margin-top:20px}
-.eduCatalog .eduItem article{display:grid;grid-template-columns:112px minmax(0,1fr)}
+.eduCatalog .eduItem article{display:grid;grid-template-columns:132px minmax(0,1fr)}
 .eduCatalog .eduIndex{color:var(--muted);font:500 16px/32px var(--mono);font-variant-numeric:tabular-nums;display:flex;align-items:baseline;gap:10px;padding-right:16px}
 .eduCatalog .eduIndex span{font:500 15px/1.5 var(--sans)}
 .eduCatalog:lang(en) .eduIndex{flex-direction:column;gap:0}
@@ -145,7 +150,7 @@
 .eduCatalog a:focus-visible{outline:2px solid var(--primary);outline-offset:4px;border-radius:4px}
 @media(max-width:780px){
  .eduCatalog .eduIntro{gap:24px}
- .eduCatalog .eduItem article{grid-template-columns:96px minmax(0,1fr)}
+ .eduCatalog .eduItem article{grid-template-columns:124px minmax(0,1fr)}
  .eduCatalog .eduRead{gap:12px}
  .eduCatalog .eduRead > span{font-size:14px}
 }

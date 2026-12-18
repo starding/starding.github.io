@@ -15,6 +15,7 @@
 
 ## 文章
 
+- [小学一年级的排队问题到底难在哪儿？](https://xinghua.space/education/math/queue/index.md)：2026-12-18，学习与认知
 - [在场就足够了[Memos]](https://xinghua.space/2024/04/17/presence-is-enough/index.md)：2024-04-17，生活与写作（[English](https://xinghua.space/en/2024/04/17/presence-is-enough/index.md)）
 - [精力充沛是好好生活的前提](https://xinghua.space/2024/04/06/vigor-is-the-premise-of-live/index.md)：2024-04-06，生活与写作（[English](https://xinghua.space/en/2024/04/06/vigor-is-the-premise-of-live/index.md)）
 - [一幅错误的地图好过没有地图](https://xinghua.space/2024/04/04/error-map-is-better-than-no-map/index.md)：2024-04-04，学习与认知（[English](https://xinghua.space/en/2024/04/04/error-map-is-better-than-no-map/index.md)）
