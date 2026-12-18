@@ -74,12 +74,15 @@
 <div class="frame cols">
   <main>
 <article class="paper eduEssay">
-  <header class="post-head">
-    <p class="eduMeta"><a href="/works/education/">女儿的教育</a>　/　数学 01　·　排排看</p>
-    <h1>小学一年级的排队问题到底难在哪儿？</h1>
-    <div class="eduLinks"><a class="btn" href="play/">开始玩排排看</a><a href="play/#together">亲子出题</a><a href="#table">用几支笔试试</a></div>
-  </header>
-  <div class="prose"><p>我女儿今年上小学一年级，之前的数学课一直理解得挺好，碰到排队问题卡住了。</p>
+    <header class="post-head">
+      <nav class="eduPath" aria-label="专题目录">
+        <a href="/works/education/">女儿的教育</a>
+        <span aria-hidden="true">/</span>
+        <span>数学 01 · 数感</span>
+      </nav>
+      <h1>小学一年级的排队问题到底难在哪儿？</h1>
+    </header>
+    <div class="prose"><p>我女儿今年上小学一年级，之前的数学课一直理解得挺好，碰到排队问题卡住了。</p>
 <p>举个例子。</p>
 <blockquote>
 <p>去银行办理业务，窗口已经叫到了 12 号，我拿的是 18 号，问我前面还有几个人在排队？</p>
@@ -154,13 +157,22 @@
 <p>取号机没数错，17 减去 12 也仍然等于 5。问题出在我一直想当然地认为取号机在帮我数人，实际上人家数的是自己吐出来多少张纸。5 张纸，4 个人。</p>
 <p>她要是拿笔把刚才画的那几个圈里面的 15 和 16 连一下，告诉我这俩是一个人，那第 60 种问法我就不用做了。</p>
 <section class="footnotes"><ol><li id="fn-1">Fuchs 等人对 391 名有数学学习困难风险的一年级学生做过一个<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7989819/" rel="noopener">随机对照实验</a>。其中专门练习数的大小、顺序和运算等基础知识的一组，算术成绩比对照组好，应用题上没有显著优势。学习分析应用题里数量关系的两组，在应用题上都有优势，其中额外讲解题目中语言含义的一组效果更好。 <a href="#fnref-1" class="fn-back" aria-label="返回正文">↩</a></li></ol></section></div>
-  <div class="eduLinks"><a class="btn" href="play/">去数小动物</a><a href="/works/education/">回到「女儿的教育」</a></div>
-</article>
+<div class="eduAfter">
+      <div><strong>配套游戏 · 排排看</strong><p>数小动物、画圈，最后自己列算式。</p></div>
+      <a class="btn" href="/education/math/queue/play/">和孩子一起玩</a>
+    </div>
+  </article>
+<style>
+.eduEssay .eduPath{display:flex;flex-wrap:wrap;align-items:center;gap:10px;color:var(--muted);font-size:14px;margin:-8px 0 10px}
+.eduEssay .eduPath a{display:inline-flex;align-items:center;min-height:40px}
+.eduEssay .eduAfter{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);margin-top:32px;padding-top:24px}
+.eduEssay .eduAfter strong{color:var(--on);font-weight:600}
+.eduEssay .eduAfter p{font-size:15px;color:var(--muted);margin:4px 0 0}
+.eduEssay .eduAfter .btn{color:var(--paper);min-height:44px;border-radius:24px}
+.eduEssay .eduPath a:focus-visible,.eduEssay .eduAfter a:focus-visible{outline:2px solid var(--primary);outline-offset:4px}
+</style>
 
 <style>
-.eduMeta{color:var(--muted);font-size:14px;margin:0 0 14px}
-.eduLinks{display:flex;gap:14px 20px;align-items:center;flex-wrap:wrap;margin:24px 0 0;font-size:15px}
-.eduLinks .btn{padding:0 18px;color:var(--paper)}
 .eduEssay #table{scroll-margin-top:60px}
 #queue-demo{margin:30px 0;background:var(--tone);padding:22px 20px;border-radius:var(--r-m);font-variant-numeric:tabular-nums}
 #queue-demo button{font:inherit;font-size:15px;background:var(--paper);color:var(--text);border:1px solid var(--line);border-radius:8px;cursor:pointer;padding:9px 5px;line-height:1.5}
@@ -184,7 +196,7 @@
   #queue-demo .changeQ{grid-template-columns:repeat(2,1fr)}
   #queue-demo .numbers small{font-size:12px}
   #queue-demo #answerRead{font-size:15px}
-  .eduLinks{gap:12px;font-size:14px}
+
 }
 </style>
 <script>
