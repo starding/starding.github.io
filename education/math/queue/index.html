@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>孩子说“6”时，她数的是谁？ | 结绳以渔</title>
+<title>小学一年级的排队问题到底难在哪儿？ | 结绳以渔</title>
 <meta name="description" content="这是兴华的独立博客，主要内容是投资、计算机、科学哲学以及其他通识内容，也会写一些日常，总之这是记录一个普通人类学习，思考和经历的地方">
 <meta name="author" content="XingHua">
 <meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
-<meta property="og:title" content="孩子说“6”时，她数的是谁？">
+<meta property="og:title" content="小学一年级的排队问题到底难在哪儿？">
 <meta property="og:description" content="这是兴华的独立博客，主要内容是投资、计算机、科学哲学以及其他通识内容，也会写一些日常，总之这是记录一个普通人类学习，思考和经历的地方">
 <meta property="og:image" content="https://xinghua.space/brand/logo-512.png">
 <meta property="og:locale" content="zh_CN">
@@ -76,57 +76,142 @@
 <article class="paper eduEssay">
   <header class="post-head">
     <p class="eduMeta"><a href="/works/education/">女儿的教育</a>　/　数学 01　·　排排看</p>
-    <h1>孩子说“6”时，她数的是谁？</h1>
-    <div class="eduLinks"><a class="btn" href="play/">开始玩排排看</a><a href="play/#together">亲子出题</a><a href="#table">离屏实验</a></div>
+    <h1>小学一年级的排队问题到底难在哪儿？</h1>
+    <div class="eduLinks"><a class="btn" href="play/">开始玩排排看</a><a href="play/#together">亲子出题</a><a href="#table">用几支笔试试</a></div>
   </header>
-  <div class="prose"><p>银行窗口正在给 12 号办业务。假设一人一号，按顺序叫，没人离开。我拿着 18 号，前面还有几个人在排队等候？</p>
-<p>我想给女儿讲这道题时，最先冒出来的也是一句口诀。大数减小数，再减一。仔细一想，难讲的恰恰是那个“一”。</p>
-<p>假如她说“6”，我想先把“再减一”咽回去，问她一句，<strong>“你能把这六个指给我看吗？”</strong></p>
+  <div class="prose"><p>我女儿今年上小学一年级，之前的数学课一直理解得挺好，碰到排队问题卡住了。</p>
+<p>举个例子。</p>
+<blockquote>
+<p>去银行办理业务，窗口已经叫到了 12 号，我拿的是 18 号，问我前面还有几个人在排队？</p>
+</blockquote>
+<p>我最开始的想法是搞个能交互的动画，把排队的这些人都给她画出来，挨个儿数一下也就明白了。后来想既然都要花时间做这个事情了，索性把这一类问题一网打尽算了，前前后后整理出来 59 种问法，搞了个<a href="/education/math/queue/play/">小游戏</a>。</p>
+<p>搞完之后发现有个问题。</p>
+<p>假如我把 12 号和 18 号画出来，让她自己把中间的几个人补上，那她得画几个？</p>
+<p>她要是知道画几个，这道题也就做完了。反过来我把中间的 5 个人都给她画好了，让她数一下有几个人，那我怎么知道她搞明白了排队问题，还是仅仅又数了一遍数？</p>
+<h2 id="数数">数数</h2>
+<p>仔细想想，我这个「她得画几个」问得也挺奇怪的。难道我写一段 for 循环之前，还得先算一下这个循环一共要执行多少次？</p>
+<p>从 12 号开始，往后画一个圈写个 13，再画一个写个 14，依次类推，发现下一个就是已经画好的 18 号了，停下来。然后再回过头来数一下中间一共画了几个圈。</p>
+<p>这个过程中实际上<strong>数了两遍</strong>。</p>
+<p>第一遍，13、14、15、16、17。第二遍，1、2、3、4、5。</p>
+<p>平时我们教小朋友数数，桌子上放几个苹果，让她从左往右数，1、2、3、4、5。数完问她一共几个苹果，5 个。假如我接着问她，刚才从 1 数到 5，你一共说了几个数？</p>
+<p>乍一看这两个问题似乎没啥区别。换成从 13 数到 17，就比较容易理解我想表达的意思了。</p>
+<p>平时我们拿数去数苹果，这次被数的东西恰好也是数。用手指头比划一下就很清楚了，嘴里念叨着 13、14、15、16、17，手指头却是从 1 开始伸的。</p>
+<p>从 37 数到 53，一共数了几个数？</p>
+<p>我估计相当一部分人得犹豫一下，53 减去 37，到底要不要再加个 1？写过代码的同学对这个问题应该相当熟悉，for 循环的结束条件到底用小于还是小于等于？</p>
+<p>当然最开始的题目本身也有歧义。正在窗口办业务的人算不算排在我前面？算的话就是 6 个人。假定一人一号，连续发号，按顺序叫号，中间也没人离开。只考虑排在我前面还在等着叫号的人，就是 5 个了。</p>
 <div id="queue-demo"></div>
-<h2 id="一个得数藏得下三种想法">一个得数，藏得下三种想法</h2>
-<p>她可能从 12 指到 17。她数了所有排在自己前面的人，连窗口那位也算了进去。她也可能从 13 指到 18。恰好六次叫号，最后一次叫到自己。还有一种可能，她从 12 开始往前跳，每跳一次念一个数，跳到 18 刚好六步。</p>
-<p>三个“6”，第一次数的是人，第二次数的是叫号的次数，第三次数的是两个号码之间的间隔。<strong>如果我只看答案，就分不清她心里装着哪一道题。</strong></p>
-<p>原题问的是“还在等候”。12 号已经在办，18 号是我，留下 13 到 17，五个人。写成 18 − 12 − 1，最后减掉的是哪一个？得先知道前面的减法数了谁。若先数了 13 到 18，去掉的是我。若先数了 12 到 17，去掉的就是窗口那位。</p>
-<p>这也提醒我，大人有责任把问题说清楚。若只问“我前面还有几个人”，孩子把正在办业务的人也算进去，她完全有理由为自己的答案辩护。</p>
-<h2 id="抽象的第一步是决定什么可以忘掉">抽象的第一步，是决定什么可以忘掉</h2>
-<p>把排队的兔子换成一只小熊，结果会变吗？把 15 号拿走呢？</p>
-<p>纸上的圆圈很有意思。它忘了兔子的长耳朵，也忘了衣服的颜色，却留下了一个位置。只要问题关心谁在谁前面，这样画就够了。换个问题，问队伍里有几只兔子，这张图立刻就不够用了。</p>
-<p>我希望女儿早点发现，<strong>一张好图，得看它能不能回答眼前的问题。</strong> 她可以用圆圈，也可以画竖线。能告诉我每一笔代表什么，哪一笔不能擦掉，她就已经在做一件很重要的数学工作了。</p>
-<p>这也是我做《排排看》的初衷。一个孩子将来遇到没见过的题，身边未必有人告诉她该套哪条口诀。我希望她有办法把事情摆到自己面前，想出一种画法，再拿原来的事情检查自己的画。</p>
-<h2 id="为什么游戏里的小动物会消失">为什么游戏里的小动物会消失</h2>
-<p>第一章答对后，小动物缩成圆圈。稍后，连圆圈也要孩子自己画。到了列算式的时候，画好的图先留在上方，最后只留一张随时能打开的草稿纸。</p>
-<p>我想逐步交给孩子三个决定。先是“哪些要数”，然后是“我该怎样把它画下来”，最后是“我写的这个数代表什么”。如果每道题都配好一支队伍，孩子可能一直会点，却没有机会练习从一句话里画出一支队伍。</p>
-<p>这里也有个值得警惕的地方。游戏要求把圈画在一排，还要按程序认得的方式列式。假如她把七个号码画成七级台阶，或者想出了一种程序没认出的算法，我愿意先听她讲完。<strong>程序能检查一部分答案，判断一种新画法有没有道理，得回到题目本身。</strong></p>
-<h2 id="让孩子出一道能难住大人的题">让孩子出一道能难住大人的题</h2>
-<p>打开<a href="/education/math/queue/play/#together">「你出题，我来猜」</a>，请孩子悄悄点亮六个号码。大人根据亮着的位置编一道题，孩子当裁判。假如她选了 12 到 17，而我问“还要叫几次号才叫到我”，我们虽然都得到 6，她可以指出我把 12 换成了 18。</p>
-<p>这时我最想听到的一句话是，“你算出来跟我一样，可是你数错人了。”她有一幅两个人都能检查的图，也就有了不同意大人的理由。</p>
+<h2 id="小朋友是怎么学会数数的">小朋友是怎么学会数数的？</h2>
+<p>平时说一个小孩子已经会数数了，紧接着很自然地就会问一句，能数到多少了？</p>
+<p>其实光是能从 1 数到 5 这件事，就有不少值得深究的地方。比如一个小孩子可以非常流利地从 1 背到 5，跟背一首唐诗差不多。给她一堆苹果，让她从里面拿 5 个给你，未必就能拿得出来。</p>
+<p>那假如她已经能指着苹果挨个儿数，1、2、3、4、5，数完之后你问她一共有几个，她也能回答 5 个，这总该算会了吧？</p>
+<p>我翻了一下发展心理学方面的资料，还真有人专门研究这个事情。Sarnecka 和 Carey 在 2008 年发表的<a href="https://uvadmt.github.io/docs/sarnecka2008.pdf" rel="noopener">一篇论文</a>里提到，在她们研究的 2 到 4 岁的小朋友中，有些孩子还没理解数数时最后说的那个数代表了这一堆东西的数量（也即所谓的「基数原则」），就已经知道问一共几个的时候，把最后那个数重复一遍就可以了。</p>
+<p>这里面我觉得更有意思的是另外一个问题。假定我已经数完了，一共 5 个苹果，当着小朋友的面再放进去 1 个，不让她重新数，她怎么知道现在苹果的数量恰好就是之前背的那一串数里，紧挨着 5 后面的那个数？</p>
+<p>看起来这个问题问得相当莫名其妙。5 后面不就是 6 吗？</p>
+<p>问题在于，<strong>5 的后面紧挨着 6，是关于那一串数的一个描述，多放了一个苹果，是关于苹果的一个描述。</strong> 这两个风马牛不相及的事情怎么就联系到一起了？更进一步，我把苹果换成香蕉、板凳，甚至于把数苹果换成数拍手的次数，这个对应关系居然都成立。</p>
+<p>上述研究里专门考察了这个问题。有些小朋友已经知道了往里面加东西，数就得往后走，至于加一个东西数就得不多不少地往后走一位，倒还没掌握。</p>
+<p>现在再回过头来看银行排队的例子。为什么我知道了两个人手里拿的纸条上分别写着 12 和 18，就可以推断出来中间有几个人？假如我和我女儿分别穿了件 12 号和 18 号的球衣，去银行排队，中间有几个人？</p>
+<p>鬼才知道。</p>
+<p>银行的取号机实际上替我们做了一遍数苹果的事情。每多来一个人，号码就往后走一位，顺手还把数到几给打印出来了。取完号之后人随便找个地方坐着就行了，银行大厅里压根儿就不用排队。</p>
+<p><strong>我们居然可以根据这两张纸条，把一支在银行大厅里根本就看不到的队伍给恢复出来。</strong></p>
+<p>假如我在数一排苹果的时候也这么干，数到几就给这个苹果贴上一个几的标签，然后把其中两个苹果拿给你，问这两个苹果之间原来还有几个苹果，这个问题就跟银行排队没啥区别了。</p>
+<h2 id="之前学得挺好怎么到这里就不会了">之前学得挺好，怎么到这里就不会了？</h2>
+<p>有个<a href="https://www.mdpi.com/2079-3200/12/7/62" rel="noopener">拿尺子量蜡笔的实验</a>挺有意思。研究人员给小学二年级的学生看一张图，上面是一支蜡笔，下面是一把尺子，让他们回答蜡笔有多长。</p>
+<p>举例来说，蜡笔的左端对齐 0，右端对齐 3，长度为 3。把蜡笔往右挪一下，左端对齐 2，右端对齐 5。这时候就有小朋友回答 5 了，还有回答 4 的，后者把 2、3、4、5 这几条刻度线挨个儿数了一遍。</p>
+<p>假如每次量东西的时候我都很细心地帮我女儿把左边对齐 0，她只需要看一眼右边的数字就可以把所有的题目都做对。我怎么知道她到底会不会量长度？甚至于她自己也没机会发现这里面有什么问题。</p>
+<p>数苹果的时候也有这么个巧合。从 1 开始数，数到第 5 个苹果，连带手里的这个苹果，一共正好数了 5 个。「手里拿的是第几个」和「到目前为止一共数了几个」，一个问的是次序，一个问的是数量。两个完全不同的问题，答案在数数的整个过程中却一直都一样。</p>
+<p>到了银行，拿着 13 号的这个人，恰好是我要数的第 1 个人。</p>
+<p>我觉得这里面有个挺麻烦的事情。一个数学问题对于我来说难度如何，我很自然地会根据解决这个问题所需要用到的数学知识来做判断。比如这道题，20 以内的加减法而已。</p>
+<p>但是要判断出来这个问题只需要用到 20 以内的加减法，我得先知道取号机是怎么工作的，根据两个号码把队伍恢复出来，还得根据那句含糊不清的「前面还有几个人」判断出来具体从哪个人开始数，数到哪个人为止。</p>
+<p><strong>等我能判断出来这道题只需要用到 20 以内的加减法的时候，这道题对于我来说基本上已经做完了。</strong></p>
+<p>当然仅凭这么一道题，我也没办法知道我女儿具体卡在了什么地方。比如我拿的是 13 号，12 号正在办理业务，再叫一次就轮到我了，我前面还有几个人在等？这个问题里连计算都可以省掉了。如果我俩对「排在前面」的理解都不一致，那我给她讲半天减法也没啥用。<sup class="fn"><a href="#fn-1" id="fnref-1">1</a></sup></p>
 <div id="table"></div>
-<h2 id="放下屏幕试试四支笔">放下屏幕，试试四支笔</h2>
-<p>把四支笔平行摆在桌上，像四根栅栏。请孩子摸摸每支笔，再点一点相邻两支笔之间的空隙。只把笔挪远一点，空隙会变多吗？拿掉中间一支呢？</p>
-<p>先让她猜，再动手。要是她说“变大了”，我想接着问，“你说的是空隙变宽了，还是空隙变多了？”这句话能把长度和个数分开。</p>
-<p>等她能用自己的办法说服我，今天就可以停了。哪怕只玩了一关。</p>
-<hr>
-<p>「女儿的教育」从这一题开始。以后每做一个专题，我都想先问自己，<strong>等大人走开，屏幕熄灭，孩子还能自己做成哪件事？</strong></p></div>
+<p>拿几支笔在桌子上摆一排，最左边一支代表正在办业务的人，最右边一支代表我，让她把排在我前面还在等着的都拿给我。假如拿对了，至少这次我俩对这个问题的理解是一致的。然后原样摆回去，从 12 开始挨个儿编上号。把笔全收起来，只留下两头的号码，让她自己把队伍摆回来。为了防止她记住了有几支，还可以顺手把我的号码改一下。</p>
+<p>假如前一次她很轻松就能搞定，后一次却不知道从何下手，那我大概就知道最开始那个动画帮她把哪部分的事情给干了。</p>
+<h2 id="59-种问法">59 种问法</h2>
+<p>最近陶哲轩出了本新书 <a href="https://terrytao.wordpress.com/2026/11/10/six-math-essentials-now-available/" rel="noopener">Six Math Essentials</a>，在出版社放出来的<a href="https://academic.macmillan.com/academictrade/9780374621797/sixmathessentials/" rel="noopener">第二章试读</a>里，讲代数的时候举了个例子。</p>
+<p>已知 6 棵树产 20 蒲式耳的水果，问 13 棵树产多少？在代数方法普及之前，得学习一条解决这类问题的规则。现在稍微改一下，问产 30 蒲式耳的水果需要几棵树？又得学一条新的规则。</p>
+<p>当然，对于学过代数的同学来说，假定每棵树的产量一样，知道了每棵树的产量乘以树的棵数等于总产量，这两个问题就成了同一个问题。至于已知其中哪两个量，要求剩下的哪个量，倒是无关紧要了。</p>
+<p>看到这里我才发现，我自己不就干了这么件事情么？费了半天劲儿把排队问题整理出来 59 种问法，假如每种问法再配上一个解题方法，光记住这 59 个解题方法就够我女儿受的了。</p>
+<p>回到最开始的问题，搞这么个动画到底有啥用？</p>
+<p>对于我自己来说，做这个游戏花了不少心思的地方，恰好是怎么把已经做好的动画再一点点去掉。最开始小动物排好队，她挨个儿点。后来把小动物换成圆圈，再后来连圆圈也去掉，留块空白的地方让她自己画。</p>
+<p>到这里还有个问题。既然从 13 开始画，画到 17 停下来，再数一下就行了，干嘛还要学着列算式？</p>
+<p>把 18 号换成 180 号试试。</p>
+<p>这时候再回过头来看取号机就有意思了。假定它从 1 号开始发，发到 17 号的时候一共发了 17 张，之前发到 12 号的时候一共发了 12 张。原来我想知道的 13 到 17 这一段发了多少张，拿取号机前后两次数数的结果相减就可以了，17 − 12 = 5。换成 180 号，无非是把 17 改成 179。</p>
+<p>平时我们很容易就把式子写成了 18 − 12 − 1。把它写成 (18 − 1) − 12，前面这个减 1 的来龙去脉就相当清楚了，我想知道的是发到我前面那个人为止，取号机一共发了多少张票。</p>
+<p>陶哲轩在这一章后面还提到一句话。</p>
+<blockquote>
+<p>But it’s better to try to fix a bad model than to not model a problem at all.</p>
+</blockquote>
+<p>两年多前我写过一篇博客，叫<a href="/2024/04/04/error-map-is-better-than-no-map/">一幅错误的地图好过没有地图</a>。翻译一下上面这句话，把模型替换成地图，基本上就是这篇博客的标题了。</p>
+<p>不过当时写那篇博客的时候我考虑的更多的是我自己作为一个学生，怎么能尽早搞到一幅这样的地图。现在轮到我给我女儿讲一道小学一年级的数学题，才发现还有个之前没怎么考虑过的问题。</p>
+<p>我把地图画好了，怎么知道她自己会不会画？</p>
+<p>小游戏里有个<a href="/education/math/queue/play/#together">你出题，我来猜</a>的功能，假如她把 13 到 17 号这几个人都点亮了，我大概会猜她想问的是我前面还有几个人在等着办业务。</p>
+<p>顺便我也可以给她出个题。</p>
+<p>假如其中有个人手快，取号的时候多按了一下，拿了 15 号和 16 号两张票，其他人都只拿了一张。现在我前面还有几个人在等？</p>
+<p>取号机没数错，17 减去 12 也仍然等于 5。问题出在我一直想当然地认为取号机在帮我数人，实际上人家数的是自己吐出来多少张纸。5 张纸，4 个人。</p>
+<p>她要是拿笔把刚才画的那几个圈里面的 15 和 16 连一下，告诉我这俩是一个人，那第 60 种问法我就不用做了。</p>
+<section class="footnotes"><ol><li id="fn-1">Fuchs 等人对 391 名有数学学习困难风险的一年级学生做过一个<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7989819/" rel="noopener">随机对照实验</a>。其中专门练习数的大小、顺序和运算等基础知识的一组，算术成绩比对照组好，应用题上没有显著优势。学习分析应用题里数量关系的两组，在应用题上都有优势，其中额外讲解题目中语言含义的一组效果更好。 <a href="#fnref-1" class="fn-back" aria-label="返回正文">↩</a></li></ol></section></div>
   <div class="eduLinks"><a class="btn" href="play/">去数小动物</a><a href="/works/education/">回到「女儿的教育」</a></div>
 </article>
+
 <style>
-.eduMeta{color:var(--muted);font-size:14px;margin:0 0 14px}.eduLinks{display:flex;gap:14px 20px;align-items:center;flex-wrap:wrap;margin:24px 0 0;font-size:15px}.eduLinks .btn{padding:0 18px;color:var(--paper)}
-.eduEssay #table{scroll-margin-top:60px}.eduEssay #queue-demo{margin:28px 0 32px;background:var(--tone);padding:20px;border-radius:var(--r-m)}.eduEssay .changeQ{display:flex;gap:6px;flex-wrap:wrap}.eduEssay .changeQ button{flex:1 1 110px;font:inherit;font-weight:500;font-size:15px;background:var(--paper);color:var(--text);border:1px solid var(--line);border-radius:8px;cursor:pointer;padding:8px 4px}.eduEssay .changeQ [aria-pressed=true]{background:var(--primary);color:var(--paper)}.eduEssay .numbers{display:flex;justify-content:space-around;align-items:center;margin:44px 0 28px}.eduEssay .numbers span{flex:1;position:relative;text-align:center}.eduEssay .numbers small{position:absolute;bottom:calc(100% + 2px);font-size:13px;white-space:nowrap;left:50%;transform:translateX(-50%);color:var(--muted)}
-.eduEssay .numbers b{display:inline-grid;place-items:center;border-radius:100%;border:2px solid var(--faint);width:min(85%,45px);aspect-ratio:1;font-size:18px}.eduEssay .numbers .chosen b{color:var(--paper);background:var(--primary);border-color:var(--primary)}.eduEssay .numbers .gap:after{content:'→';position:absolute;left:100%;transform:translateX(-50%);bottom:-25px;color:var(--primary);font-weight:700}.eduEssay #answerRead{font-size:16px;line-height:1.7}.eduEssay #answerRead b{color:var(--tok-n)}.eduEssay #queue-demo h3{margin:0 0 14px;font-size:18px}
-@media(max-width:600px){.eduEssay #queue-demo{padding:14px 10px}.eduEssay .numbers b{font-size:15px}.eduEssay .changeQ button{font-size:14px}.eduEssay .numbers small{font-size:11px}.eduLinks{gap:12px;font-size:14px}.eduEssay .numbers{margin-top:38px}.eduEssay #queue-demo h3{font-size:17px}}
+.eduMeta{color:var(--muted);font-size:14px;margin:0 0 14px}
+.eduLinks{display:flex;gap:14px 20px;align-items:center;flex-wrap:wrap;margin:24px 0 0;font-size:15px}
+.eduLinks .btn{padding:0 18px;color:var(--paper)}
+.eduEssay #table{scroll-margin-top:60px}
+#queue-demo{margin:30px 0;background:var(--tone);padding:22px 20px;border-radius:var(--r-m);font-variant-numeric:tabular-nums}
+#queue-demo button{font:inherit;font-size:15px;background:var(--paper);color:var(--text);border:1px solid var(--line);border-radius:8px;cursor:pointer;padding:9px 5px;line-height:1.5}
+#queue-demo button:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+#queue-demo .changeQ{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#queue-demo .changeQ [aria-pressed=true]{background:var(--primary);color:var(--paper);border-color:var(--primary)}
+#queue-demo .numbers{display:flex;justify-content:center;gap:2px;margin:18px 0 12px}
+#queue-demo .numbers span{position:relative;display:grid;gap:5px;flex:1;max-width:90px;justify-items:center;min-width:0}
+#queue-demo .numbers small{font-size:13px;white-space:nowrap;color:var(--muted);line-height:1.7;height:1.7em}
+#queue-demo .numbers b{display:grid;place-items:center;border-radius:50%;border:1px solid var(--faint);width:min(100%,45px);aspect-ratio:1;box-sizing:border-box;font-size:18px;line-height:1;background:var(--paper);font-weight:500}
+#queue-demo .numbers .chosen b{color:var(--paper);background:var(--primary);border-color:var(--primary)}
+#queue-demo .numbers i{font-size:17px;line-height:1.6;color:var(--primary);font-style:normal;font-weight:600;height:1.6em}
+#queue-demo .numbers .gap i{position:relative;left:calc(50% + 1px)}
+#queue-demo #answerRead{font-size:16px;line-height:1.75;text-align:center}
+#queue-demo .adjustQ{display:flex;justify-content:center;flex-wrap:wrap;gap:5px 18px;margin-top:10px}
+#queue-demo .adjustQ button{font-size:14px;border:none;background:transparent;color:var(--primary);padding:7px 2px;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:600px){
+  #queue-demo{padding:14px 10px 10px}
+  #queue-demo .numbers b{font-size:15px}
+  #queue-demo .numbers i{font-size:15px}
+  #queue-demo .changeQ{grid-template-columns:repeat(2,1fr)}
+  #queue-demo .numbers small{font-size:12px}
+  #queue-demo #answerRead{font-size:15px}
+  .eduLinks{gap:12px;font-size:14px}
+}
 </style>
 <script>
 (()=>{
 const el=document.getElementById('queue-demo')
-const types=[['还在等候','5 人','数 13 到 17。正在办的和我都不算。'],['在我前面','6 人','数 12 到 17。这次把窗口那位也算上。'],['叫到我','6 次','从下一次开始叫 13、14、15、16、17、18。'],['走了几步','6 步','从 12 跳到 18，数的是箭头。']]
-el.innerHTML='<h3>同一排号码，换个问题试试</h3><div class="changeQ">'+types.map(x=>'<button type="button">'+x[0]+'</button>').join('')+'</div><div class="numbers" aria-hidden="true"></div><div id="answerRead" aria-live="polite"></div>'
-const buttons=el.querySelectorAll('button')
-function choose(k){
-buttons.forEach((b,i)=>b.setAttribute('aria-pressed',k===i))
-el.querySelector('.numbers').innerHTML=Array.from({length:7},(_,i)=>'<span class="'+(k===3?(i<6?'gap':''):((i>0||k===1)&&(i<6||k===2)?'chosen':''))+'"><small>'+(i===0?'窗口':i===6?'我':'')+'</small><b>'+(i+12)+'</b></span>').join('')
-el.querySelector('#answerRead').innerHTML='<b>'+types[k][1]+'</b>　'+types[k][2]
+const labels=['我前面等着的','加上窗口那位','再叫几次到我','相差几个号']
+el.innerHTML='<div class="changeQ" role="group" aria-label="换个问题">'+labels.map(x=>'<button type="button">'+x+'</button>').join('')+'</div><div class="numbers" aria-hidden="true"></div><div id="answerRead" aria-live="polite" aria-atomic="true"></div><div class="adjustQ"><button type="button"></button><button type="button"></button></div>'
+const buttons=el.querySelectorAll('.changeQ button'),[shift,next]=el.querySelectorAll('.adjustQ button')
+let start=12,steps=6,k=0
+function draw(){
+  buttons.forEach((b,i)=>b.setAttribute('aria-pressed',k===i))
+  let count=0
+  const end=start+steps
+  el.querySelector('.numbers').innerHTML=Array.from({length:steps+1},(_,i)=>{
+    const gap=k===3 && i<steps
+    const chosen=k!==3 && (i>0||k===1) && (i<steps||k===2)
+    const index=gap?'→':chosen?++count:''
+    return '<span class="'+(gap?'gap':chosen?'chosen':'')+'"><small>'+(i===0?'窗口':i===steps?'我':'')+'</small><b>'+(i+start)+'</b><i>'+index+'</i></span>'
+  }).join('')
+  const seq=Array.from({length:count},(_,i)=>start+i+(k===1?0:1)).join('、')
+  const answer=[count?seq+' 号，共 '+count+' 个人在等。':'下一个就是我，前面有 0 个人在等。',seq+' 号，共 '+count+' 个人。','再叫 '+count+' 次，最后一次叫到我。','两个号码相差 '+steps+'，中间有 '+steps+' 个箭头。'][k]
+  el.querySelector('#answerRead').textContent=answer
+  shift.textContent=start===12?'号码都减 10':'号码都加 10'
+  next.textContent=steps===6?'我改拿 '+(start+1)+' 号':'我改拿 '+(start+6)+' 号'
+  el.querySelector('#answerRead').setAttribute('aria-label','窗口正在办理 '+start+' 号，我是 '+end+' 号。'+answer)
 }
-buttons.forEach((b,i)=>b.onclick=()=>choose(i));choose(1)
+buttons.forEach((b,i)=>b.onclick=()=>{k=i;draw()})
+shift.onclick=()=>{start=start===12?2:12;draw()}
+next.onclick=()=>{steps=steps===6?1:6;draw()}
+draw()
 })()
 </script>
 
