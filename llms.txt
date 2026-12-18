@@ -2,12 +2,12 @@
 
 > 这是兴华的独立博客，主要内容是投资、计算机、科学哲学以及其他通识内容，也会写一些日常，总之这是记录一个普通人类学习，思考和经历的地方
 
-作者：XingHua。每篇文章的 Markdown 原文在文章网址后加 index.md；英文版在 /en/ 下（35 篇）。
+作者：XingHua。每篇文章的 Markdown 原文在文章网址后加 index.md；英文版在 /en/ 下（36 篇）。
 
 ## 作品
 
 - [产品×金融×AI](https://xinghua.space/product-finance-ai/)：AI 时代的金融产品，交互式网页书 · 连载中
-- [女儿的教育](https://xinghua.space/works/education/)：陪女儿学习时碰到的一些问题，亲子学习系列
+- [女儿的教育](https://xinghua.space/works/education/)：陪伴女儿学习过程中遇到的认知问题，亲子学习系列 · 中英双语
 - [专题研究](https://xinghua.space/studies/)：一个专题一组幻灯，中英双语，专题研究合集 · 持续更新
 - [PitBus](https://xinghua.spacehttps://github.com/starding/pitbus)：给 Agent 用的事件总线，macOS 菜单栏应用 · 开源
 - [LessonML](https://xinghua.spacehttps://github.com/starding/lessonml)：写给语言模型的互动课程剧本语言，编程语言 · 开源 · 早期草案
@@ -15,7 +15,7 @@
 
 ## 文章
 
-- [小学一年级的排队问题到底难在哪儿？](https://xinghua.space/education/math/queue/index.md)：2026-12-18，学习与认知
+- [小学一年级的排队问题，难点究竟在哪里](https://xinghua.space/education/math/queue/index.md)：2026-12-18，学习与认知（[English](https://xinghua.space/en/education/math/queue/index.md)）
 - [在场就足够了[Memos]](https://xinghua.space/2024/04/17/presence-is-enough/index.md)：2024-04-17，生活与写作（[English](https://xinghua.space/en/2024/04/17/presence-is-enough/index.md)）
 - [精力充沛是好好生活的前提](https://xinghua.space/2024/04/06/vigor-is-the-premise-of-live/index.md)：2024-04-06，生活与写作（[English](https://xinghua.space/en/2024/04/06/vigor-is-the-premise-of-live/index.md)）
 - [一幅错误的地图好过没有地图](https://xinghua.space/2024/04/04/error-map-is-better-than-no-map/index.md)：2024-04-04，学习与认知（[English](https://xinghua.space/en/2024/04/04/error-map-is-better-than-no-map/index.md)）

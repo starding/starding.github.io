@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>小学数学认知地图 | 结绳以渔</title>
-<meta name="description" content="从一年级排队题出发，沿九条线索看孩子如何理解数、单位、空间、关系与不确定性。每个节点有一组可以在家试的问题。">
+<meta name="description" content="从一年级排队问题出发，沿九条线索梳理小学六年在数、单位、空间、关系与不确定性上的核心认知节点，每个节点均配有家庭可操作的思考题。">
 <meta name="author" content="XingHua">
 <meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
 <meta property="og:title" content="小学数学认知地图">
-<meta property="og:description" content="从一年级排队题出发，沿九条线索看孩子如何理解数、单位、空间、关系与不确定性。每个节点有一组可以在家试的问题。">
+<meta property="og:description" content="从一年级排队问题出发，沿九条线索梳理小学六年在数、单位、空间、关系与不确定性上的核心认知节点，每个节点均配有家庭可操作的思考题。">
 <meta property="og:image" content="https://xinghua.space/brand/logo-512.png">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:site_name" content="结绳以渔">
@@ -18,7 +18,9 @@
 <link rel="canonical" href="https://xinghua.space/education/math/">
 
 <link rel="alternate" type="application/atom+xml" title="结绳以渔" href="/atom.xml">
-
+<link rel="alternate" hreflang="zh-CN" href="https://xinghua.space/education/math/">
+<link rel="alternate" hreflang="en" href="https://xinghua.space/en/education/math/">
+<link rel="alternate" hreflang="x-default" href="https://xinghua.space/education/math/">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
@@ -41,7 +43,7 @@
   <div class="appbar-in">
     <a class="brand" href="/"><img src="/brand/logo.svg" alt="" width="80" height="80"><span><b>结绳以渔</b><small>临渊羡鱼，不如退而结网</small></span></a>
     <div class="theme-pick">
-      <a class="lang-btn" href="/en/" hreflang="en" lang="en" title="English version">EN</a>
+      <a class="lang-btn" href="/en/education/math/" hreflang="en" lang="en" title="English version">EN</a>
       <button type="button" class="theme-btn" id="themeBtn" aria-haspopup="menu" aria-expanded="false" title="外观"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="currentColor" d="M12 3.5a8.5 8.5 0 0 1 0 17z"/></svg>
 </button>
       <div class="theme-menu" id="themeMenu" role="menu" hidden>
@@ -68,7 +70,7 @@
       <a href="/works/" aria-current="page">作品</a>
       <a href="/about/">关于我</a>
     </nav>
-    <a class="lang-btn" href="/en/" hreflang="en" lang="en" title="English version">EN</a>
+    <a class="lang-btn" href="/en/education/math/" hreflang="en" lang="en" title="English version">EN</a>
   </div>
 </div>
 <div class="frame wide">
@@ -77,350 +79,350 @@
   <header>
     <nav aria-label="系列"><a href="/works/education/#math">女儿的教育</a><span aria-hidden="true"> / </span>数学</nav>
     <h1>小学数学认知地图</h1>
-    <p>女儿上一年级，我才发现自己有道题讲不明白。排队这点事，往前跟数苹果有关系，往后还能一路讲到六年级。索性把这六年里我想和她一起琢磨的问题，先画在一张图上。</p>
+    <p>女儿进入小学一年级后，一道看似简单的排队问题让我意识到其中隐藏着多层认知前提。往前追溯，它与最初的实物计数直接相连；往后延伸，可以一直贯通到六年级的统计与建模。这里将这六年里值得共同探讨的关键问题整理为一张认知地图。</p>
   </header>
   <div class="mapLayout" id="overview">
     <div class="overview">
       <h2>九条线索，三个学段</h2>
-      <p>横着看同一个想法怎么长大。点开一个问题，看看它还连着哪几条线。年级只作参考。</p>
+      <p>横向阅读同一认知概念如何随年级递进；点击任意节点可查看具体思考题与关联线索。学段划分仅作参考。</p>
       <table class="pathGrid" aria-label="不同学段可以探索的问题">
         <thead><tr><th scope="col">思考线索</th><th scope="col">一二年级</th><th scope="col">三四年级</th><th scope="col">五六年级</th></tr></thead>
-        <tbody><tr data-thread="给东西配数，给一组东西起个名字，再把一个单位拆成更小的单位。"><th scope="row">数与单位</th><td><a href="#count">一个对一个</a></td><td><a href="#fraction">把一份当作数</a></td><td><a href="#rational">分数、小数与百分数</a></td></tr><tr data-thread="同样多的东西可以换一种数法，换好单位，许多运算会简单得多。"><th scope="row">计数与运算</th><td><a href="#ten">十个一与一个十</a></td><td><a href="#decimal">位值与小数</a></td><td><a href="#divisibility">因数与倍数</a></td></tr><tr data-thread="先选从哪儿算起，再区分位置、距离和方向。"><th scope="row">次序与参照</th><td><a href="#queue">排队问题</a></td><td><a href="#time">时刻与经过时间</a></td><td><a href="#signed">零点与方向</a></td></tr><tr data-thread="同一个量可以有不同的写法。这条关系还能支撑心算、逆推和一般化。"><th scope="row">相等与推理</th><td><a href="#equal">等号的两边</a></td><td><a href="#laws">拆分与运算律</a></td><td><a href="#variable">用字母说关系</a></td></tr><tr data-thread="从逐个加，走到按组数，再走到比较两种量怎样一起变化。"><th scope="row">分组与倍数</th><td><a href="#group">一组有几个</a></td><td><a href="#times">多几个与几倍</a></td><td><a href="#proportion">比与比例</a></td></tr><tr data-thread="先确定究竟在量什么，再看用的是一段、一片还是一块。"><th scope="row">测量与维度</th><td><a href="#ruler">刻度与间隔</a></td><td><a href="#area">周长与面积</a></td><td><a href="#volume">面积与体积</a></td></tr><tr data-thread="由看着像什么，到找出不随摆法、视角改变的关系，再据此推理。"><th scope="row">形状与空间</th><td><a href="#shape">形状与特征</a></td><td><a href="#transform">平移、旋转与对称</a></td><td><a href="#solid">视图与立体</a></td></tr><tr data-thread="把一次次观察变成能回答问题的记录，再分清规律、差异和偶然。"><th scope="row">数据与可能性</th><td><a href="#data">分类与记录</a></td><td><a href="#mean">平均与差异</a></td><td><a href="#chance">可能性与证据</a></td></tr><tr data-thread="先把故事里的量和关系画出来，算完还要问，答案在原来的情境里成立吗？"><th scope="row">建模与检验</th><td><a href="#parts">部分与整体</a></td><td><a href="#rate">每份与总量</a></td><td><a href="#wait">假设与检验</a></td></tr></tbody>
+        <tbody><tr data-thread="给物品配数，将一组物品定义为新单位，再将一个单位等分为更小的单位。"><th scope="row">数与单位</th><td><a href="#count">一一对应</a></td><td><a href="#fraction">把一份当作数</a></td><td><a href="#rational">分数、小数与百分数</a></td></tr><tr data-thread="同样多的物品可以换一种计数单位，选定合适单位后，许多运算会简明得多。"><th scope="row">计数与运算</th><td><a href="#ten">十个一与一个十</a></td><td><a href="#decimal">位值与小数</a></td><td><a href="#divisibility">因数与倍数</a></td></tr><tr data-thread="先确定从何处起算，再区分位置、距离和方向。"><th scope="row">次序与参照</th><td><a href="#queue">排队问题</a></td><td><a href="#time">时刻与经过时间</a></td><td><a href="#signed">零点与方向</a></td></tr><tr data-thread="同一个量可以有多种等价写法，这一关系支撑心算、逆推和一般化表达。"><th scope="row">相等与推理</th><td><a href="#equal">等号的两边</a></td><td><a href="#laws">拆分与运算律</a></td><td><a href="#variable">用字母表达关系</a></td></tr><tr data-thread="从逐个相加，走向按组计数，再走向比较两个量如何同步变化。"><th scope="row">分组与倍数</th><td><a href="#group">一组有几个</a></td><td><a href="#times">多几个与几倍</a></td><td><a href="#proportion">比与比例</a></td></tr><tr data-thread="先明确究竟在测量哪种属性，再确认对应使用的是一段、一片还是一块。"><th scope="row">测量与维度</th><td><a href="#ruler">刻度与间隔</a></td><td><a href="#area">周长与面积</a></td><td><a href="#volume">面积与体积</a></td></tr><tr data-thread="从外观直觉，过渡到识别不随摆放角度和视角变化的性质，并据此推理。"><th scope="row">形状与空间</th><td><a href="#shape">形状与特征</a></td><td><a href="#transform">平移、旋转与对称</a></td><td><a href="#solid">视图与立体</a></td></tr><tr data-thread="将重复观察转化为可回答问题的记录，再区分规律、波动与偶然。"><th scope="row">数据与可能性</th><td><a href="#data">分类与记录</a></td><td><a href="#mean">平均与差异</a></td><td><a href="#chance">可能性与证据</a></td></tr><tr data-thread="先用图示明确情境中的数量与关系，算出结果后再检验它在现实中是否成立。"><th scope="row">建模与检验</th><td><a href="#parts">部分与整体</a></td><td><a href="#rate">每份与总量</a></td><td><a href="#wait">假设与检验</a></td></tr></tbody>
       </table>
       <p class="mapHint" aria-live="polite"></p>
     </div>
     <div class="reading" aria-label="问题详解"><section id="count" class="idea" tabindex="-1" aria-labelledby="question-count">
       <p class="strand">数与单位　/　一二年级</p>
-      <h3 id="question-count">换个顺序数，怎么还是五个？</h3>
-      <p>从背出一串数，到每个东西只配一个数，最后说的那个数才管得了整堆东西。</p>
+      <h3 id="question-count">换个顺序数，为什么还是五个？</h3>
+      <p>从背诵数列，过渡到每个物品只配一个数，最后念出的数字代表整组物品的数量。</p>
 
       <h4>一起试试</h4><p>摆 5 个杯子，给每个杯子配一把勺。把勺子排得很长，哪边多？不许重数，怎么证明？</p>
-      <details class="answer"><summary>听听孩子怎么想</summary><p>都一样多。能把勺子一一放回杯子里，就有了不依赖队伍长短的证据。若她又数了一遍，也可以请她试试配对。</p></details>
-      <h4>和哪些问题相通？</h4><p>给杯子配勺、给人配号码，都靠一一对应。下一步可以倒过来，只给号码，问有多少人。</p>
+      <details class="answer"><summary>听听孩子怎么想</summary><p>两边一样多。把勺子一一放回杯子里，就有了不依赖排列长度的证据。如果她又数了一遍，可以请她尝试直接配对。</p></details>
+      <h4>和哪些问题相通？</h4><p>给杯子配勺、给人配号码，都依靠一一对应。下一步可以逆向思考：只给出号码，推断有多少人。</p>
       <nav aria-label="相关问题" class="neighbors"><a href="#queue">排队问题</a><a href="#ten">十个一与一个十</a><a href="#data">分类与记录</a></nav>
 
       <a class="toOverview" href="#overview">回到全图</a>
     </section><section id="fraction" class="idea" tabindex="-1" aria-labelledby="question-fraction">
       <p class="strand">数与单位　/　三四年级</p>
       <h3 id="question-fraction">三分之一，究竟是谁的三分之一？</h3>
-      <p>先约定一个整体，等分得到一小份。把这一份当成计数单位，就能数到超过一个整体。</p>
+      <p>先确定一个整体，等分得到一小份；将这一份作为计数单位，便可以数出超过一个整体。</p>
 
-      <h4>一起试试</h4><p>一条 12 厘米长的纸带和一条 9 厘米长的纸带，各取三分之一，哪段长？再把第一条当成 1，四个三分之一到哪儿？</p>
-      <details class="answer"><summary>听听孩子怎么想</summary><p>分别是 4 厘米和 3 厘米。用同一把 4 厘米的小纸尺接着量，第四步到 16 厘米，也就是 4/3。看她是否始终用同样长的一份。</p></details>
-      <h4>和哪些问题相通？</h4><p>尺子上的一格可以自己造。把 0 到 1 等分，也就有了在数轴上放分数的办法。</p>
+      <h4>一起试试</h4><p>一条 12 厘米长的纸带和一条 9 厘米长的纸带，各取三分之一，哪段更长？再把第一条当成 1，四个三分之一落在何处？</p>
+      <details class="answer"><summary>听听孩子怎么想</summary><p>分别是 4 厘米和 3 厘米。用同一段 4 厘米的小纸尺连续测量四次，第四步到达 16 厘米，也就是 4/3。留意她是否始终保持单位长度一致。</p></details>
+      <h4>和哪些问题相通？</h4><p>直尺上的单位间隔可以自行定义。将 0 到 1 等分，便建立了在数轴上表示分数的方法。</p>
       <nav aria-label="相关问题" class="neighbors"><a href="#ruler">刻度与间隔</a><a href="#group">一组有几个</a><a href="#rational">分数、小数与百分数</a></nav>
 
       <a class="toOverview" href="#overview">回到全图</a>
     </section><section id="rational" class="idea" tabindex="-1" aria-labelledby="question-rational">
       <p class="strand">数与单位　/　五六年级</p>
-      <h3 id="question-rational">为什么 50% 有时候还不如 40% 多？</h3>
-      <p>区分一个比率、用来比较的整体和实际数量。相同的数还有几种写法，可以换一种来检验。</p>
+      <h3 id="question-rational">为什么 50% 有时候不如 40% 多？</h3>
+      <p>区分比率、作为参照的整体与实际数量。同一数值的不同写法可以互相校验。</p>
 
-      <h4>一起试试</h4><p>甲盒 10 颗糖，拿走 50%。乙盒 20 颗，拿走 40%。哪盒拿得多？把 1/2、0.5 和 50% 标在同一条数轴上。</p>
-      <details class="answer"><summary>听听孩子怎么想</summary><p>分别拿了 5 颗和 8 颗。三个数在数轴上重合，乘上不同的总量，结果可以不同。让她指出图上哪一段才代表整盒。</p></details>
-      <h4>和哪些问题相通？</h4><p>从等大的单位分数出发，可以解释通分、小数和百分数。换了整体，还得重新算实际的量。</p>
+      <h4>一起试试</h4><p>甲盒 10 颗糖，拿走 50%。乙盒 20 颗糖，拿走 40%。哪盒拿得多？把 1/2、0.5 和 50% 标在同一条数轴上。</p>
+      <details class="answer"><summary>听听孩子怎么想</summary><p>分别拿了 5 颗和 8 颗。三个数在数轴上重合，但作用于不同的总量，结果可以不同。请她指出图上哪一段代表各自的一整盒。</p></details>
+      <h4>和哪些问题相通？</h4><p>从等大的单位分数出发，可以解释通分、小数和百分数。更换参照整体后，必须重新计算实际数量。</p>
       <nav aria-label="相关问题" class="neighbors"><a href="#fraction">把一份当作数</a><a href="#decimal">位值与小数</a><a href="#proportion">比与比例</a></nav>
 
       <a class="toOverview" href="#overview">回到全图</a>
     </section><section id="ten" class="idea" tabindex="-1" aria-labelledby="question-ten">
       <p class="strand">计数与运算　/　一二年级</p>
       <h3 id="question-ten">扎一根皮筋，十根小棒怎么就成了一个？</h3>
-      <p>数的对象可以换。一根和一捆都能叫一个，十进制把这种换法固定下来。</p>
+      <p>计数的单位可以变换。一根和一捆都可以记作一个，十进制将这种换算固定下来。</p>
 
-      <h4>一起试试</h4><p>24 根小棒扎成两捆零四根。拆开其中一捆，还有几捆几根？现在拿走 8 根，哪些地方变了？</p>
-      <details class="answer"><summary>听听孩子怎么想</summary><p>拆开后是 1 个十和 14 个一，总数仍是 24。拿走后剩 16。要是她肯把捆拆开，竖式里的退位就有了来历。</p></details>
-      <h4>和哪些问题相通？</h4><p>成捆数和成盒数是一个想法。把一米拆成十份，还能往小数点右边走。</p>
-      <nav aria-label="相关问题" class="neighbors"><a href="#count">一个对一个</a><a href="#group">一组有几个</a><a href="#decimal">位值与小数</a></nav>
+      <h4>一起试试</h4><p>24 根小棒扎成两捆零四根。拆开其中一捆，还有几捆几根？现在拿走 8 根，哪些地方发生了变化？</p>
+      <details class="answer"><summary>听听孩子怎么想</summary><p>拆开后是 1 个十和 14 个一，总数仍是 24。拿走 8 根后剩 16。只要她愿意把整捆拆开，竖式退位就有了直观依据。</p></details>
+      <h4>和哪些问题相通？</h4><p>成捆计数与成盒计数是同一原理。将一米等分为十份，便延伸至小数点右侧。</p>
+      <nav aria-label="相关问题" class="neighbors"><a href="#count">一一对应</a><a href="#group">一组有几个</a><a href="#decimal">位值与小数</a></nav>
 
       <a class="toOverview" href="#overview">回到全图</a>
     </section><section id="decimal" class="idea" tabindex="-1" aria-labelledby="question-decimal">
       <p class="strand">计数与运算　/　三四年级</p>
-      <h3 id="question-decimal">0.4 米和 0.35 米，哪根长？</h3>
-      <p>整数每向左一位，单位变成原来的十倍。这个约定往右延伸，个位右边也能继续分。</p>
+      <h3 id="question-decimal">0.4 米和 0.35 米，哪根更长？</h3>
+      <p>整数每向左一位，单位变为原来的十倍；这一规则向右延伸，个位右侧也可按十分之一逐级细分。</p>
 
-      <h4>一起试试</h4><p>先不比数字，分别在一米长的纸带上标出 4 分米、35 厘米。再写成以米为单位的小数。</p>
-      <details class="answer"><summary>听听孩子怎么想</summary><p>40 厘米比 35 厘米长。0.4 和 0.40 落在同一点。请她说说 0.4 米里的 4 表示几个几分之一米，再说 0.04 米在哪里。</p></details>
-      <h4>和哪些问题相通？</h4><p>写大数时把十个千看作一万，写小数时把十个百分之一看作十分之一。单位变了，进率没变。</p>
+      <h4>一起试试</h4><p>先不比较数字，分别在一米长的纸带上标出 4 分米和 35 厘米，再写成以米为单位的小数。</p>
+      <details class="answer"><summary>听听孩子怎么想</summary><p>40 厘米比 35 厘米长，0.4 与 0.40 落在同一点。请她说明 0.4 米中的 4 表示几个十分之一米，以及 0.04 米位于何处。</p></details>
+      <h4>和哪些问题相通？</h4><p>写大数时将十个千记作一万，写小数时将十个百分之一记作十分之一。单位改变，十进制规则不变。</p>
       <nav aria-label="相关问题" class="neighbors"><a href="#ten">十个一与一个十</a><a href="#fraction">把一份当作数</a><a href="#rational">分数、小数与百分数</a></nav>
 
       <a class="toOverview" href="#overview">回到全图</a>
     </section><section id="divisibility" class="idea" tabindex="-1" aria-labelledby="question-divisibility">
       <p class="strand">计数与运算　/　五六年级</p>
-      <h3 id="question-divisibility">怎样分，每组一样多又一个不剩？</h3>
-      <p>从算出某一次除法，走到找出所有分法，再看两个数共同的结构。</p>
+      <h3 id="question-divisibility">怎样分组，才能每组一样多且没有剩余？</h3>
+      <p>从完成某一次除法，走向找出全部可行分法，并观察两个数的共同结构。</p>
 
-      <h4>一起试试</h4><p>12 颗红珠、18 颗蓝珠。每包红珠一样多，蓝珠也一样多，全部分完，最多装几包？如果两盏灯从现在起分别每 12 秒、18 秒亮一次，多久又一起亮？</p>
-      <details class="answer"><summary>听听孩子怎么想</summary><p>最多 6 包，每包 2 红 3 蓝。灯要等 36 秒。让她解释为什么一道题找两个数都能分成的份数，另一道找两种周期都能到达的时刻。</p></details>
-      <h4>和哪些问题相通？</h4><p>排成整齐的长方形可以找因数。想把两种分数都改用同一种小份来数，会用到公倍数。</p>
+      <h4>一起试试</h4><p>12 颗红珠、18 颗蓝珠。每包红珠一样多，蓝珠也一样多，全部分完，最多装几包？如果两盏灯从现在起分别每 12 秒、18 秒亮一次，多久后再次同时亮起？</p>
+      <details class="answer"><summary>听听孩子怎么想</summary><p>最多 6 包，每包 2 红 3 蓝；两盏灯需等待 36 秒。请她解释为何前者求共同的份数，后者求两种周期共同到达的时刻。</p></details>
+      <h4>和哪些问题相通？</h4><p>排列成完整长方形有助于识别因数；把两种分数转换为同一小单位，则会用到公倍数。</p>
       <nav aria-label="相关问题" class="neighbors"><a href="#group">一组有几个</a><a href="#laws">拆分与运算律</a><a href="#rational">分数、小数与百分数</a></nav>
 
       <a class="toOverview" href="#overview">回到全图</a>
     </section><section id="queue" class="idea" tabindex="-1" aria-labelledby="question-queue">
       <p class="strand">次序与参照　/　一二年级</p>
-      <h3 id="question-queue">13 号怎么成了第一个人？</h3>
-      <p>数苹果时，数到第 5 个，刚好数了 5 个。现在要先从两个票号还原一支看不见的队伍，再为其中几个人从 1 重新数起。</p>
+      <h3 id="question-queue">13 号怎么成了第一个需要数的人？</h3>
+      <p>从 1 开始数苹果时，数到第 5 个恰好也数了 5 个。到了排队问题，需要先根据两个票号还原不可见的队伍，再为其中几人从 1 重新起算。</p>
       <table class="tickets" aria-label="同一个人对应两个数"><tbody>
         <tr><th scope="row">票号</th><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td><td>17</td><td>18</td></tr>
         <tr><th scope="row">数人</th><td>办</td><td><b>1</b></td><td><b>2</b></td><td><b>3</b></td><td><b>4</b></td><td><b>5</b></td><td>我</td></tr>
       </tbody></table>
-      <h4>一起试试</h4><p>一个窗口按顺序连续叫号，一人一号，没人离开。12 号正在办，我拿 18 号。我前面还有几个人在等？再叫几次才轮到我？</p>
-      <details class="answer"><summary>听听孩子怎么想</summary><p>假如她答 6，先让她指给你看。圈了 12 到 17 号，连正在办的也算进去了。圈了 13 到 18 号，恰好是还要叫的 6 个号，最后一个是我。只数前面还在等的人，就剩 13 到 17 号，共 5 人。</p></details>
-      <h4>和哪些问题相通？</h4><p>前面靠一一对应和选出一部分。往后，同一排记号可以拿来量长度、算时间。再往后，还得怀疑一张票到底能不能代表一个人。</p>
-      <nav aria-label="相关问题" class="neighbors"><a href="#count">一个对一个</a><a href="#parts">部分与整体</a><a href="#ruler">刻度与间隔</a><a href="#time">时刻与经过时间</a><a href="#wait">假设与检验</a></nav>
-      <p class="essayLink">系列文章　<a href="/education/math/queue/">小学一年级的排队问题到底难在哪儿？</a></p>
+      <h4>一起试试</h4><p>一个窗口按顺序连续叫号，一人一号，无人离队。12 号正在办理，我拿 18 号。我前面还有几个人在等？再叫几次才轮到我？</p>
+      <details class="answer"><summary>听听孩子怎么想</summary><p>如果她回答 6，先请她指出来。圈出 12 到 17 号，是把正在办理的人也算进去了；圈出 13 到 18 号，对应的是还要叫的 6 个号（含自己）。仅数前面仍在等候的人，是 13 到 17 号，共 5 人。</p></details>
+      <h4>和哪些问题相通？</h4><p>前面依托一一对应与划定子集；往后，同一排记号可用来测量长度、计算时间；再往后，还要检验一张票是否必然代表一个人。</p>
+      <nav aria-label="相关问题" class="neighbors"><a href="#count">一一对应</a><a href="#parts">部分与整体</a><a href="#ruler">刻度与间隔</a><a href="#time">时刻与经过时间</a><a href="#wait">假设与检验</a></nav>
+      <p class="essayLink">系列文章　<a href="/education/math/queue/">小学一年级的排队问题，难点究竟在哪里</a></p>
       <a class="toOverview" href="#overview">回到全图</a>
     </section><section id="time" class="idea" tabindex="-1" aria-labelledby="question-time">
       <p class="strand">次序与参照　/　三四年级</p>
-      <h3 id="question-time">从 9 点到 12 点，怎么只过了三小时？</h3>
-      <p>一个时刻是位置。一段时间是从一个位置走到另一个位置经过的间隔，还可能跨过整点。</p>
+      <h3 id="question-time">从 9 点到 12 点，为什么只过了三小时？</h3>
+      <p>时刻代表位置，经过时间是从一个位置到另一个位置之间的间隔，有时还会跨越整点。</p>
 
-      <h4>一起试试</h4><p>9 点、10 点、11 点、12 点各响一次铃。响了几次？从第一次到最后一次过了多久？改成 9 点 45 分到 10 点 15 分呢？</p>
-      <details class="answer"><summary>听听孩子怎么想</summary><p>响 4 次，过 3 小时。跨整点时可以分成两个 15 分钟。看看她画的是四个点，还是把三段时间一起描了出来。</p></details>
-      <h4>和哪些问题相通？</h4><p>钟面、直尺和数轴上都有位置和间隔。知道经过的时间，还能比较谁做得更快。</p>
+      <h4>一起试试</h4><p>9 点、10 点、11 点、12 点各响一次铃。一共响了几次？从第一次到最后一次经过了多久？换成 9 点 45 分到 10 点 15 分呢？</p>
+      <details class="answer"><summary>听听孩子怎么想</summary><p>响 4 次，经过 3 小时。跨越整点可拆分为两个 15 分钟。观察她标出的是四个时间点，还是三段经过时间。</p></details>
+      <h4>和哪些问题相通？</h4><p>钟面、直尺和数轴上都同时存在位置与间隔。能够准确计算经过时间，才能进一步比较快慢。</p>
       <nav aria-label="相关问题" class="neighbors"><a href="#queue">排队问题</a><a href="#ruler">刻度与间隔</a><a href="#signed">零点与方向</a><a href="#rate">每份与总量</a></nav>
 
       <a class="toOverview" href="#overview">回到全图</a>
     </section><section id="signed" class="idea" tabindex="-1" aria-labelledby="question-signed">
       <p class="strand">次序与参照　/　五六年级</p>
-      <h3 id="question-signed">比零还小的数放在哪里？</h3>
-      <p>选定参照和正方向，位置就有了正负。换一个参照，两个位置之间的距离仍可保持不变。</p>
+      <h3 id="question-signed">比零还小的数应当放在哪里？</h3>
+      <p>选定参照零点与正方向后，位置就有了正负。更换参照点会改变读数，但两点间的距离保持不变。</p>
 
-      <h4>一起试试</h4><p>甲在校门西边 3 米，乙在东边 2 米。向东为正，先把校门当 0，再把甲当 0。两个人换地方了吗？</p>
-      <details class="answer"><summary>听听孩子怎么想</summary><p>第一次标 −3 和 2，第二次标 0 和 5。两人一直相隔 5 米。让她做一把能左右移动的纸尺，不急着教带符号的运算。</p></details>
-      <h4>和哪些问题相通？</h4><p>换一套编号，人数不变。平移坐标原点，点的位置读数变了，点与点的距离没变。</p>
+      <h4>一起试试</h4><p>甲在校门西边 3 米，乙在东边 2 米。规定向东为正，先把校门当作 0，再把甲当作 0。两个人换位置了吗？</p>
+      <details class="answer"><summary>听听孩子怎么想</summary><p>第一次标作 −3 和 2，第二次标作 0 和 5，两人始终相隔 5 米。可以让她制作一把可左右平移的纸尺，不必急于讲授符号运算。</p></details>
+      <h4>和哪些问题相通？</h4><p>更换一套编号，队伍人数不变；平移坐标原点，点的位置读数改变，但点与点之间的距离不变。</p>
       <nav aria-label="相关问题" class="neighbors"><a href="#queue">排队问题</a><a href="#time">时刻与经过时间</a><a href="#transform">平移、旋转与对称</a></nav>
 
       <a class="toOverview" href="#overview">回到全图</a>
     </section><section id="equal" class="idea" tabindex="-1" aria-labelledby="question-equal">
       <p class="strand">相等与推理　/　一二年级</p>
-      <h3 id="question-equal">等号后面为什么还有一道算式？</h3>
-      <p>从顺着符号往下算，走到同时看两边。相等是一种可以来回读的关系。</p>
+      <h3 id="question-equal">等号右边为什么还有一道算式？</h3>
+      <p>从把等号理解为“算出结果”，过渡到同时审视左右两侧，将相等视为可双向读取的关系。</p>
 
-      <h4>一起试试</h4><p>8＋4＝□。换成 8＋4＝□＋5 呢？再把左右两边对调，空里还一样吗？</p>
-      <details class="answer"><summary>听听孩子怎么想</summary><p>先填 12，换题后填 7。可以把两排各 12 颗珠子摆齐，右边遮住一部分，只露出 5 颗。等号说的是两边一样多。</p></details>
-      <h4>和哪些问题相通？</h4><p>能接受等号右边也是算式，才方便解释为什么换一种算法仍然对，或用未知量表达条件。</p>
-      <nav aria-label="相关问题" class="neighbors"><a href="#parts">部分与整体</a><a href="#laws">拆分与运算律</a><a href="#variable">用字母说关系</a></nav>
+      <h4>一起试试</h4><p>8＋4＝□。换成 8＋4＝□＋5 呢？再将左右两边对调，空里填的数是否仍然相同？</p>
+      <details class="answer"><summary>听听孩子怎么想</summary><p>先填 12，换题后填 7。可将两排各 12 颗珠子对齐摆放，遮住右侧一部分仅露出 5 颗，说明等号表示两侧数量相等。</p></details>
+      <h4>和哪些问题相通？</h4><p>接受等号右侧同样可以是算式，后续才容易解释为何变换算法结果不变，以及如何用未知量列式。</p>
+      <nav aria-label="相关问题" class="neighbors"><a href="#parts">部分与整体</a><a href="#laws">拆分与运算律</a><a href="#variable">用字母表达关系</a></nav>
 
       <a class="toOverview" href="#overview">回到全图</a>
     </section><section id="laws" class="idea" tabindex="-1" aria-labelledby="question-laws">
       <p class="strand">相等与推理　/　三四年级</p>
-      <h3 id="question-laws">算 19×6，怎么敢先算 20×6？</h3>
-      <p>先认出哪些部分不变，才能有根据地重组。估一估，还能帮忙发现离谱的结果。</p>
+      <h3 id="question-laws">计算 19×6 时，为什么可以先算 20×6？</h3>
+      <p>先识别哪些结构不变，再有依据地拆分或重组。配合估算，也能及时发现不合理的结果。</p>
 
-      <h4>一起试试</h4><p>把 19 排、每排 6 颗的点阵补成 20 排。算完要减 1 还是减 6？拆成 10 排和 9 排会怎样？</p>
-      <details class="answer"><summary>听听孩子怎么想</summary><p>补的是一整排，120−6＝114。另一种拆法得 60＋54。结果应略小于 120。让她指给你看两道算式里的每一块。</p></details>
-      <h4>和哪些问题相通？</h4><p>同一片长方形可以拆开算，也可以补齐算。这个解释换一组数仍然有效，才有了运算律。</p>
-      <nav aria-label="相关问题" class="neighbors"><a href="#group">一组有几个</a><a href="#equal">等号的两边</a><a href="#area">周长与面积</a><a href="#variable">用字母说关系</a></nav>
+      <h4>一起试试</h4><p>把 19 排、每排 6 颗的点阵补充成 20 排。算完要减 1 还是减 6？拆成 10 排和 9 排又会怎样？</p>
+      <details class="answer"><summary>听听孩子怎么想</summary><p>补充的是一整排 6 颗，因此 120−6＝114；另一种拆法得 60＋54＝114。请她在点阵中指出算式每一部分对应的区域。</p></details>
+      <h4>和哪些问题相通？</h4><p>同一个长方形点阵既可以拆分计算，也可以补全后再减去多余部分。当这一解释对任意数字成立时，便成为运算律。</p>
+      <nav aria-label="相关问题" class="neighbors"><a href="#group">一组有几个</a><a href="#equal">等号的两边</a><a href="#area">周长与面积</a><a href="#variable">用字母表达关系</a></nav>
 
       <a class="toOverview" href="#overview">回到全图</a>
     </section><section id="variable" class="idea" tabindex="-1" aria-labelledby="question-variable">
       <p class="strand">相等与推理　/　五六年级</p>
-      <h3 id="question-variable">换一排号码，还要重新想一遍吗？</h3>
-      <p>把某一个数换成可以变的量，分清哪件事永远成立、哪件事依赖假设。</p>
+      <h3 id="question-variable">换一组号码，还需要重新思考一遍吗？</h3>
+      <p>将具体数字替换为可变字母，分清哪些结论普遍成立、哪些结论依赖前提假设。</p>
 
-      <h4>一起试试</h4><p>目前办到 a 号，我是后面的 b 号。沿用一人一号、连续、无人离开的规则。能写出前面还在等的人数吗？用相邻的两个号检验。</p>
-      <details class="answer"><summary>听听孩子怎么想</summary><p>最后一个要数的是 b−1，所以是 (b−1)−a。若 b＝a＋1，恰好是 0。有人拿了两张票，式子仍能数票，却未必能数人。</p></details>
-      <h4>和哪些问题相通？</h4><p>原来的画圈方法解释了字母式。倒过来，知道等候人数和当前票号，也能还原自己的号。</p>
+      <h4>一起试试</h4><p>目前办理到 a 号，我是后面的 b 号。沿用一人一号、连续发号、无人离队的规则，能否写出前面还在等的人数？用相邻两个号码检验。</p>
+      <details class="answer"><summary>听听孩子怎么想</summary><p>最后一位等候者是 b−1，因此为 (b−1)−a。若 b＝a＋1，结果恰好为 0。但如果有人拿了两张票，式子仍能统计票数，却未必等于人数。</p></details>
+      <h4>和哪些问题相通？</h4><p>最初的画圈模型直接解释了字母算式；反过来，已知等候人数和当前票号，也能逆推出自己的号码。</p>
       <nav aria-label="相关问题" class="neighbors"><a href="#queue">排队问题</a><a href="#equal">等号的两边</a><a href="#laws">拆分与运算律</a><a href="#wait">假设与检验</a></nav>
 
       <a class="toOverview" href="#overview">回到全图</a>
     </section><section id="group" class="idea" tabindex="-1" aria-labelledby="question-group">
       <p class="strand">分组与倍数　/　一二年级</p>
-      <h3 id="question-group">把盒盖合上，还知道有多少颗糖吗？</h3>
-      <p>把同样多的几个看成一组。总量、组数、每组多少，三个数各管一件事。</p>
+      <h3 id="question-group">合上盒盖，还能知道一共有多少颗糖吗？</h3>
+      <p>把数量相同的若干个视为一组。总量、组数与每组数量三者各司其职。</p>
 
-      <h4>一起试试</h4><p>3 盒糖，每盒 4 颗。12 颗糖平均装进 3 盒，每盒几颗？12 颗糖，每盒放 3 颗，要几盒？</p>
-      <details class="answer"><summary>听听孩子怎么想</summary><p>两次都是 12÷3＝4。前一个 4 是颗数，后一个 4 是盒数。让她摆出两种装法，看看能否说清各自的单位。</p></details>
-      <h4>和哪些问题相通？</h4><p>十个一捆只是分组的一种。认出了整组，就能理解乘法、两种除法和每行几格。</p>
+      <h4>一起试试</h4><p>3 盒糖，每盒 4 颗。12 颗糖平均装进 3 盒，每盒几颗？12 颗糖，每盒装 3 颗，需要几盒？</p>
+      <details class="answer"><summary>听听孩子怎么想</summary><p>两次算式都是 12÷3＝4，但前一个 4 表示颗数，后一个 4 表示盒数。请她摆出两种分装方式并说明各自单位。</p></details>
+      <h4>和哪些问题相通？</h4><p>十根一捆只是等额分组的特例。建立整组观念，便能贯通乘法、两种除法和点阵行数。</p>
       <nav aria-label="相关问题" class="neighbors"><a href="#ten">十个一与一个十</a><a href="#times">多几个与几倍</a><a href="#area">周长与面积</a><a href="#divisibility">因数与倍数</a></nav>
 
       <a class="toOverview" href="#overview">回到全图</a>
     </section><section id="times" class="idea" tabindex="-1" aria-labelledby="question-times">
       <p class="strand">分组与倍数　/　三四年级</p>
-      <h3 id="question-times">同样多了 4 颗，怎么倍数变了？</h3>
-      <p>相差多少看多出的部分，是几倍要先选一份作参照。</p>
+      <h3 id="question-times">同样多了 4 颗，为什么倍数变了？</h3>
+      <p>相差多少看多出的部分，是几倍则需先选定一份作为比较基准。</p>
 
-      <h4>一起试试</h4><p>4 和 8 相差几颗，又是几倍？两堆都添 4 颗，成了 8 和 12。再试着给原来的两堆各翻一倍。</p>
-      <details class="answer"><summary>听听孩子怎么想</summary><p>同添 4 颗仍差 4，却已不到两倍。两堆都翻倍得到 8 和 16，保持两倍，差变成了 8。用小棒圈出作参照的那堆。</p></details>
-      <h4>和哪些问题相通？</h4><p>看见加同一个数和乘同一个数分别保留什么，才容易理解配方和比例尺。</p>
+      <h4>一起试试</h4><p>4 和 8 相差几颗，又是几倍？两堆同时增加 4 颗变成 8 和 12，差和倍数分别如何变化？如果将原来的两堆各自翻倍呢？</p>
+      <details class="answer"><summary>听听孩子怎么想</summary><p>同加 4 颗后仍差 4，但已不足两倍；各自翻倍得到 8 和 16，保持两倍，差变为 8。用小棒圈出作为参照的那一堆。</p></details>
+      <h4>和哪些问题相通？</h4><p>看清同时相加与同时相乘各自保持什么不变，是理解配方和比例尺的基础。</p>
       <nav aria-label="相关问题" class="neighbors"><a href="#parts">部分与整体</a><a href="#group">一组有几个</a><a href="#proportion">比与比例</a></nav>
 
       <a class="toOverview" href="#overview">回到全图</a>
     </section><section id="proportion" class="idea" tabindex="-1" aria-labelledby="question-proportion">
       <p class="strand">分组与倍数　/　五六年级</p>
       <h3 id="question-proportion">果汁和水各多加两杯，味道会变吗？</h3>
-      <p>把两个量放在一起看。要保持同一配方，两个量需要按同一倍数变化。</p>
+      <p>将两个量关联观察。要保持同一配方，两个量必须按相同倍数同步变化。</p>
 
-      <h4>一起试试</h4><p>两杯原汁兑三杯水。换成四杯原汁，兑五杯还是六杯水才能保持配方？如果只做原来的一半呢？</p>
-      <details class="answer"><summary>听听孩子怎么想</summary><p>兑 6 杯水，恰好是两份原配方。做一半用 1 杯原汁和 1.5 杯水。比较 4∶5 和 4∶6 时，看她保留的是差还是比。</p></details>
-      <h4>和哪些问题相通？</h4><p>每份配方相同、每分钟的路程相同，都是在不同总量间找不变的比。长度翻倍时，面积却未必跟着翻倍。</p>
+      <h4>一起试试</h4><p>两杯原汁兑三杯水。换成四杯原汁，应当兑五杯还是六杯水才能保持配方？如果只做原来的一半呢？</p>
+      <details class="answer"><summary>听听孩子怎么想</summary><p>兑 6 杯水恰好是两份原配方；做一半则用 1 杯原汁兑 1.5 杯水。对比 4∶5 与 4∶6，看她保留的是差值还是比值。</p></details>
+      <h4>和哪些问题相通？</h4><p>固定配方与匀速行走，本质上都是在不同总量间保持比值不变。但几何图形边长翻倍时，面积并不会只翻一倍。</p>
       <nav aria-label="相关问题" class="neighbors"><a href="#times">多几个与几倍</a><a href="#rational">分数、小数与百分数</a><a href="#rate">每份与总量</a><a href="#volume">面积与体积</a></nav>
 
       <a class="toOverview" href="#overview">回到全图</a>
     </section><section id="ruler" class="idea" tabindex="-1" aria-labelledby="question-ruler">
       <p class="strand">测量与维度　/　一二年级</p>
       <h3 id="question-ruler">尺子断了，剩下的半截还能用吗？</h3>
-      <p>从认末端数字到把等长的一段当成一个单位。刻度线是边界，两条线之间才是一格。</p>
+      <p>从直接读取末端数字，过渡到以等长线段作为测量单位。刻度线是边界，两条线之间才是一格。</p>
 
-      <h4>一起试试</h4><p>尺子断了一截，最左边剩下 2 厘米这条线。铅笔从 2 量到 5，连两端有几条整厘米刻度线？笔长几厘米？把左端挪到 4，右端落在哪儿？</p>
-      <details class="answer"><summary>听听孩子怎么想</summary><p>4 条线，3 个间隔，长度 3 厘米。挪到 4，右端就到了 7。换一把完整的尺子，从 0 再量一次。若答 5，先请她说说这个 5 指的是哪儿。</p></details>
-      <h4>和哪些问题相通？</h4><p>银行数的是选出来的人，尺子量的是格。只换所问的对象，就能发现同一张图有几种读法。</p>
+      <h4>一起试试</h4><p>尺子断了一截，最左端剩下 2 厘米刻度线。铅笔从 2 量到 5，连两端有几条整厘米刻度线？笔长几厘米？把左端移到 4，右端落在哪里？</p>
+      <details class="answer"><summary>听听孩子怎么想</summary><p>4 条刻度线，3 个间隔，长度 3 厘米。移到 4 后右端落在 7。可用完整直尺从 0 复测。如果她回答 5，请她先说明这个 5 指的是什么位置。</p></details>
+      <h4>和哪些问题相通？</h4><p>银行排队数的是选定的人，直尺测量的是长度间隔。仅变换计数对象，就能看出同一幅图存在不同读法。</p>
       <nav aria-label="相关问题" class="neighbors"><a href="#queue">排队问题</a><a href="#time">时刻与经过时间</a><a href="#fraction">把一份当作数</a><a href="#area">周长与面积</a></nav>
 
       <a class="toOverview" href="#overview">回到全图</a>
     </section><section id="area" class="idea" tabindex="-1" aria-labelledby="question-area">
       <p class="strand">测量与维度　/　三四年级</p>
-      <h3 id="question-area">同一根绳子能围出大小不同的菜地吗？</h3>
-      <p>沿着边走一圈和用小方块铺满是两种测量。面积公式把一格格数变成按行数。</p>
+      <h3 id="question-area">同一根绳子能围出大小不同的图形吗？</h3>
+      <p>沿边线环绕一周与用单位小方格铺满内部属于两种不同的度量。面积公式把逐格计数转化为按行计数。</p>
 
-      <h4>一起试试</h4><p>拿一根长 12 厘米的线，在边长 1 厘米的方格纸上围出 1×5 的长方形，再围成 3×3 的正方形。围一圈一样长吗？里面各能铺几格？</p>
-      <details class="answer"><summary>听听孩子怎么想</summary><p>两圈周长都是 12 厘米，各能铺 5 格和 9 格。问她式子里哪个数表示每行几格，哪个数表示有几行。</p></details>
-      <h4>和哪些问题相通？</h4><p>从线段换成小方格，再把方格立起来一层一层摞，就有了体积单位。</p>
+      <h4>一起试试</h4><p>取一根长 12 厘米的线，在边长 1 厘米的方格纸上先围出 1×5 的长方形，再围成 3×3 的正方形。周长是否相同？内部各能铺几格？</p>
+      <details class="answer"><summary>听听孩子怎么想</summary><p>两次周长都是 12 厘米，内部面积分别是 5 格和 9 格。请她说明算式中哪个数表示每行格数，哪个数表示行数。</p></details>
+      <h4>和哪些问题相通？</h4><p>从线段单位扩展到面积方格，再将方格向上逐层叠加，便自然过渡到体积单位。</p>
       <nav aria-label="相关问题" class="neighbors"><a href="#ruler">刻度与间隔</a><a href="#group">一组有几个</a><a href="#laws">拆分与运算律</a><a href="#volume">面积与体积</a></nav>
 
       <a class="toOverview" href="#overview">回到全图</a>
     </section><section id="volume" class="idea" tabindex="-1" aria-labelledby="question-volume">
       <p class="strand">测量与维度　/　五六年级</p>
-      <h3 id="question-volume">边长变成两倍，盒子能多装多少？</h3>
-      <p>由长度到面积再到体积，每多一个独立方向，就多一次按组计数。</p>
+      <h3 id="question-volume">边长变为两倍，盒子能多装多少？</h3>
+      <p>由长度到面积再到体积，每增加一个独立维度，就增加一次按组计数。</p>
 
-      <h4>一起试试</h4><p>用小方块搭棱长 2 和 4 的正方体。一个面的面积是原来的几倍？总共用了几倍的小方块？</p>
-      <details class="answer"><summary>听听孩子怎么想</summary><p>每面从 4 格到 16 格，是 4 倍。层数也翻倍，体积从 8 到 64，是 8 倍。请她把看不见的内层也算给你看。</p></details>
-      <h4>和哪些问题相通？</h4><p>图形相似时，长度、面积和体积有各自的变化规律。并非每个量都与边长成正比。</p>
+      <h4>一起试试</h4><p>用小正方体分别搭出棱长为 2 和 4 的正方体。一个面的面积是原来的几倍？总共用了几倍的小正方体？</p>
+      <details class="answer"><summary>听听孩子怎么想</summary><p>单面从 4 格变为 16 格，是 4 倍；层数同步翻倍，体积从 8 变为 64，是 8 倍。请她把看不见的内部一层也算进去。</p></details>
+      <h4>和哪些问题相通？</h4><p>相似图形缩放时，长度、面积和体积各自遵循不同的倍增规律，并非所有量都与边长成正比。</p>
       <nav aria-label="相关问题" class="neighbors"><a href="#area">周长与面积</a><a href="#solid">视图与立体</a><a href="#proportion">比与比例</a></nav>
 
       <a class="toOverview" href="#overview">回到全图</a>
     </section><section id="shape" class="idea" tabindex="-1" aria-labelledby="question-shape">
       <p class="strand">形状与空间　/　一二年级</p>
-      <h3 id="question-shape">把正方形转一个角，它还是正方形吗？</h3>
-      <p>从认熟悉的样子，走向用边和角的性质识别图形。</p>
+      <h3 id="question-shape">把正方形旋转一个角度，它还是正方形吗？</h3>
+      <p>从依赖常见摆放姿态，转向依据边与角的几何性质识别图形。</p>
 
-      <h4>一起试试</h4><p>剪两个大小不同的正方形，斜着放一个，再放一个斜斜的、四边等长但没有直角的菱形。哪个能跟原来的正方形归为一类？</p>
-      <details class="answer"><summary>听听孩子怎么想</summary><p>若按正方形分，大小和朝向都不妨碍。可拿一张纸的角贴一贴。再按四边等长分，第三个也进来了。先听她用了哪条规则。</p></details>
-      <h4>和哪些问题相通？</h4><p>先约定比较的性质，就能解释为什么同一批图形会有不同分法。</p>
+      <h4>一起试试</h4><p>剪出两个大小不同的正方形，斜放其中一个，再放一个四边等长但没有直角的菱形。哪些图形可以归为一类？</p>
+      <details class="answer"><summary>听听孩子怎么想</summary><p>若按正方形定义分类，大小和朝向都不影响，可用纸角检验直角；若按四边等长分类，菱形也会归入。先听她采用的分类标准。</p></details>
+      <h4>和哪些问题相通？</h4><p>先约定比较性质，就能说明为何同一批图形会存在多种合理分法。</p>
       <nav aria-label="相关问题" class="neighbors"><a href="#data">分类与记录</a><a href="#transform">平移、旋转与对称</a><a href="#solid">视图与立体</a></nav>
 
       <a class="toOverview" href="#overview">回到全图</a>
     </section><section id="transform" class="idea" tabindex="-1" aria-labelledby="question-transform">
       <p class="strand">形状与空间　/　三四年级</p>
-      <h3 id="question-transform">左右手套，转个方向就能重合吗？</h3>
-      <p>分清物体的位置、朝向与形状。用对应点追踪一次变换。</p>
+      <h3 id="question-transform">左右手套，只靠转动能完全重合吗？</h3>
+      <p>区分物体的位置、朝向与形状，通过对应点追踪一次变换。</p>
 
-      <h4>一起试试</h4><p>描出一只不对称的左手轮廓和它的镜像。把透明纸沿桌面滑动、转动，能完全盖住吗？允许翻面再试。</p>
-      <details class="answer"><summary>听听孩子怎么想</summary><p>单靠平移和旋转不够，翻面才能重合。每次都把手腕对齐，指尖朝上。看看两只手的拇指分别在哪边。怎样才能让手腕、指尖、拇指同时对上？</p></details>
-      <h4>和哪些问题相通？</h4><p>换一个位置看物体，与翻转图形不同。接下来可用多个方向看到的形状，还原一个立体。</p>
+      <h4>一起试试</h4><p>描出一只不对称的左手轮廓及其镜像。将透明纸沿桌面滑动或旋转，能否完全盖住？允许翻面后再试一次。</p>
+      <details class="answer"><summary>听听孩子怎么想</summary><p>仅靠平移和旋转无法重合，必须翻面（轴对称）。将手腕对齐、指尖朝上，观察两只手的拇指分别位于哪一侧。</p></details>
+      <h4>和哪些问题相通？</h4><p>改变观察位置不同于翻转图形。下一步可结合多方向视图还原三维立体。</p>
       <nav aria-label="相关问题" class="neighbors"><a href="#shape">形状与特征</a><a href="#signed">零点与方向</a><a href="#solid">视图与立体</a></nav>
 
       <a class="toOverview" href="#overview">回到全图</a>
     </section><section id="solid" class="idea" tabindex="-1" aria-labelledby="question-solid">
       <p class="strand">形状与空间　/　五六年级</p>
-      <h3 id="question-solid">看到同一张俯视图，就能知道用了几块积木吗？</h3>
-      <p>一幅图只保留了部分信息。能找出两个都符合条件的物体，就能说明条件不够。</p>
+      <h3 id="question-solid">仅看一张俯视图，就能确定用了几块积木吗？</h3>
+      <p>单一视图只保留了部分信息。构造出两种都满足条件的立体，即可说明现有信息不足。</p>
 
-      <h4>一起试试</h4><p>把三块积木排成一排，从上面描出三个方格。悄悄在中间再摞一块，俯视图变了吗？从正面看呢？</p>
-      <details class="answer"><summary>听听孩子怎么想</summary><p>从上面看仍是三格，正面中间高了一层。让她搭出第三种可能，再商量添哪个方向的图可以排除它。</p></details>
-      <h4>和哪些问题相通？</h4><p>从两张票还原队伍也依赖条件。知道什么没画在图上，和看懂画了什么一样重要。</p>
+      <h4>一起试试</h4><p>将三块积木排成一排，从上方描出三个方格。在中间再叠放一块积木，俯视图变了吗？正面视图呢？</p>
+      <details class="answer"><summary>听听孩子怎么想</summary><p>俯视图仍是三格，正面视图中间高出一层。请她搭出第三种可能，并讨论补充哪个方向的视图才能排除它。</p></details>
+      <h4>和哪些问题相通？</h4><p>根据两张票号还原队伍同样依赖隐藏前提。识别一幅图省去了哪些信息，与读懂画出的信息同等重要。</p>
       <nav aria-label="相关问题" class="neighbors"><a href="#transform">平移、旋转与对称</a><a href="#volume">面积与体积</a><a href="#wait">假设与检验</a></nav>
 
       <a class="toOverview" href="#overview">回到全图</a>
     </section><section id="data" class="idea" tabindex="-1" aria-labelledby="question-data">
       <p class="strand">数据与可能性　/　一二年级</p>
-      <h3 id="question-data">统计大家怎么来学校，怎么会比全班人数还多？</h3>
-      <p>先问清楚一笔记录代表一个人、一次出行，还是一种交通方式。</p>
+      <h3 id="question-data">统计全班上学方式，记录数为何会超过全班人数？</h3>
+      <p>先界定清楚一笔记录究竟代表一个人、一次出行，还是一种交通方式。</p>
 
-      <h4>一起试试</h4><p>甲步行，乙坐车再步行，丙骑车。每人用过的方式都记一次，共几笔？改为只记最后一段呢？</p>
-      <details class="answer"><summary>听听孩子怎么想</summary><p>前一种有 4 笔，后一种有 3 笔。都能画成图，回答的问题不同。问她乙应该出现几次，为什么。</p></details>
-      <h4>和哪些问题相通？</h4><p>统计表也有一人多票的问题。先定规则，再谈哪一类最多或平均数是多少。</p>
-      <nav aria-label="相关问题" class="neighbors"><a href="#count">一个对一个</a><a href="#queue">排队问题</a><a href="#shape">形状与特征</a><a href="#mean">平均与差异</a></nav>
+      <h4>一起试试</h4><p>甲步行，乙乘车后再步行，丙骑车。如果每人用过的每种方式都记一次，共几笔？若改为只记最后一段，共几笔？</p>
+      <details class="answer"><summary>听听孩子怎么想</summary><p>前一种口径有 4 笔，后一种有 3 笔，二者回答的是不同问题。请她说明乙在两种规则下各自应当出现几次。</p></details>
+      <h4>和哪些问题相通？</h4><p>统计表同样会遇到“一人对应多条记录”的情形。先明确统计口径，再讨论众数或平均数。</p>
+      <nav aria-label="相关问题" class="neighbors"><a href="#count">一一对应</a><a href="#queue">排队问题</a><a href="#shape">形状与特征</a><a href="#mean">平均与差异</a></nav>
 
       <a class="toOverview" href="#overview">回到全图</a>
     </section><section id="mean" class="idea" tabindex="-1" aria-labelledby="question-mean">
       <p class="strand">数据与可能性　/　三四年级</p>
-      <h3 id="question-mean">两个窗口平均都是三分钟，你愿意选哪个？</h3>
-      <p>把总量均分得到一个代表值。把数据还原成一个个观察值，就会发现平均数没留下的差异。</p>
+      <h3 id="question-mean">两个窗口平均都是三分钟，你更愿意选哪一个？</h3>
+      <p>将总量均分可得到一个代表值；把数据还原为逐次观察值，才能看见平均数掩盖的波动。</p>
 
-      <h4>一起试试</h4><p>甲窗口最近五次用了 3、3、3、3、3 分钟，乙用了 1、1、1、1、11 分钟。用积木把每组五堆移得一样高。</p>
-      <details class="answer"><summary>听听孩子怎么想</summary><p>两组都能移成每堆 3 块。就这五次看，甲更稳定，乙有四次更快。只报平均数，能猜到乙出现过 11 分钟吗？</p></details>
-      <h4>和哪些问题相通？</h4><p>一个代表值能简化比较，也会掩盖波动。回到排队题，就知道估计多久与承诺几点叫号有多远。</p>
+      <h4>一起试试</h4><p>甲窗口最近五次用时为 3、3、3、3、3 分钟，乙窗口为 1、1、1、1、11 分钟。用积木把两组各五堆移成一样高。</p>
+      <details class="answer"><summary>听听孩子怎么想</summary><p>两组都能移成每堆 3 块。但甲更稳定，乙四次较快、一次明显偏慢。仅报平均数，无法看出乙曾出现 11 分钟。</p></details>
+      <h4>和哪些问题相通？</h4><p>单一代表值便于横向比较，也会隐藏离散程度，这正是平均估计与确定承诺之间的距离。</p>
       <nav aria-label="相关问题" class="neighbors"><a href="#data">分类与记录</a><a href="#group">一组有几个</a><a href="#chance">可能性与证据</a><a href="#wait">假设与检验</a></nav>
 
       <a class="toOverview" href="#overview">回到全图</a>
     </section><section id="chance" class="idea" tabindex="-1" aria-labelledby="question-chance">
       <p class="strand">数据与可能性　/　五六年级</p>
-      <h3 id="question-chance">连续摸到三次红球，下次就该是蓝球了吗？</h3>
-      <p>把看见的结果与产生结果的规则分开，允许少量试验与长期趋势有差异。</p>
+      <h3 id="question-chance">连续摸到三次红球，下一次就更可能是蓝球吗？</h3>
+      <p>将已观察到的结果与产生结果的机制分开，允许小样本结果偏离长期比例。</p>
 
-      <h4>一起试试</h4><p>袋里装 3 个红球、1 个蓝球，球除颜色外相同。每次随机摸一个，放回摇匀。连续三次红，下次哪种更可能？如果一直不放回呢？</p>
-      <details class="answer"><summary>听听孩子怎么想</summary><p>放回后红球依旧更多，仍可能摸到蓝球。不放回且已摸走三个红球，下一次只能是蓝球。先让她画出两种操作后袋里各剩什么。</p></details>
-      <h4>和哪些问题相通？</h4><p>判断下一次，先看过程有没有改变。不能把过去的平均或次数直接当成下一次的保证。</p>
+      <h4>一起试试</h4><p>袋中有 3 个红球、1 个蓝球，除颜色外完全相同。每次随机摸一球后放回摇匀，连续三次摸到红球，下一次哪种颜色更可能？如果一直不放回呢？</p>
+      <details class="answer"><summary>听听孩子怎么想</summary><p>放回条件下，袋中红球仍占多数，但仍可能摸到蓝球；不放回且已取出三个红球后，下一次必然是蓝球。请她画出两种操作后袋内剩余情况。</p></details>
+      <h4>和哪些问题相通？</h4><p>推断下一次结果前，须先确认过程本身是否改变。不能把过往均值或频次直接当作下一次的保证。</p>
       <nav aria-label="相关问题" class="neighbors"><a href="#data">分类与记录</a><a href="#mean">平均与差异</a><a href="#wait">假设与检验</a></nav>
 
       <a class="toOverview" href="#overview">回到全图</a>
     </section><section id="parts" class="idea" tabindex="-1" aria-labelledby="question-parts">
       <p class="strand">建模与检验　/　一二年级</p>
-      <h3 id="question-parts">同样是五只小鸭，这次该用加法还是减法？</h3>
-      <p>找出整体、部分和未知量。故事往前讲，求的却可能是先前的状态。</p>
+      <h3 id="question-parts">同样出现五只小鸭，为什么一题用加法、一题用减法？</h3>
+      <p>分清整体、部分与未知量。故事按时间向前叙述，但所求的可能是先前的状态。</p>
 
-      <h4>一起试试</h4><p>池塘里有 5 只鸭子，又游来 2 只，现在几只？换一句，游来 2 只以后有 5 只，原来几只？两道题都出现了“游来”。</p>
-      <details class="answer"><summary>听听孩子怎么想</summary><p>第一题 7 只，第二题 3 只。请她画个框圈住现在的全部，再圈出新来的。只照着“游来”选加法，第二题就行不通了。</p></details>
-      <h4>和哪些问题相通？</h4><p>排队要先圈出要数的人。应用题也要先选集合，再看是在求整体，还是找缺的一部分。</p>
-      <nav aria-label="相关问题" class="neighbors"><a href="#count">一个对一个</a><a href="#queue">排队问题</a><a href="#equal">等号的两边</a><a href="#times">多几个与几倍</a></nav>
+      <h4>一起试试</h4><p>池塘里有 5 只鸭子，又游来 2 只，现在有几只？换一种说法：游来 2 只后现在有 5 只，原来有几只？两题都出现了“游来”。</p>
+      <details class="answer"><summary>听听孩子怎么想</summary><p>第一题 7 只，第二题 3 只。请她画框表示现在的整体，再标出新来的 2 只。仅凭“游来”二字机械选择加法，第二题便会出错。</p></details>
+      <h4>和哪些问题相通？</h4><p>排队题需先界定要数的集合；应用题同样须先厘清整体与部分关系，再选择运算。</p>
+      <nav aria-label="相关问题" class="neighbors"><a href="#count">一一对应</a><a href="#queue">排队问题</a><a href="#equal">等号的两边</a><a href="#times">多几个与几倍</a></nav>
 
       <a class="toOverview" href="#overview">回到全图</a>
     </section><section id="rate" class="idea" tabindex="-1" aria-labelledby="question-rate">
       <p class="strand">建模与检验　/　三四年级</p>
-      <h3 id="question-rate">走得远，就一定走得快吗？</h3>
-      <p>两个人走的时间不同，先把时间换成相同的一份，才方便比较。</p>
+      <h3 id="question-rate">走得更远，就一定走得更快吗？</h3>
+      <p>当两个过程耗时不同，须先折算为相同的单位时间，再进行比较。</p>
 
-      <h4>一起试试</h4><p>甲 3 分钟走 180 米，乙 4 分钟走 200 米。只看总路程谁多？按平均每分钟走的路程比呢？</p>
-      <details class="answer"><summary>听听孩子怎么想</summary><p>乙走得远，甲平均每分钟走 60 米，乙走 50 米。按这个速度走 12 分钟，分别是 720 米和 600 米。</p></details>
-      <h4>和哪些问题相通？</h4><p>单价、平均速度、每分钟办几件事都要说清楚每一份是什么。推广到下一段时间还需要条件。</p>
+      <h4>一起试试</h4><p>甲 3 分钟走 180 米，乙 4 分钟走 200 米。按总路程比较谁走得远？按平均每分钟路程比较谁更快？</p>
+      <details class="answer"><summary>听听孩子怎么想</summary><p>乙总路程更远，但甲平均每分钟 60 米，乙为 50 米。按此速度行走 12 分钟，分别为 720 米和 600 米。</p></details>
+      <h4>和哪些问题相通？</h4><p>单价、平均速度与窗口办理速率都需要明确每单位对应的量，外推到下一时段还须检验速率是否稳定。</p>
       <nav aria-label="相关问题" class="neighbors"><a href="#group">一组有几个</a><a href="#time">时刻与经过时间</a><a href="#proportion">比与比例</a><a href="#wait">假设与检验</a></nav>
 
       <a class="toOverview" href="#overview">回到全图</a>
     </section><section id="wait" class="idea" tabindex="-1" aria-labelledby="question-wait">
       <p class="strand">建模与检验　/　五六年级</p>
-      <h3 id="question-wait">前面五个人，十五分钟以后一定轮到我吗？</h3>
-      <p>把已知量、还缺的量和为估算暂时作的假设分开。一个反例足以推翻“一定”。</p>
+      <h3 id="question-wait">前面有五个人，十五分钟后一定轮到我吗？</h3>
+      <p>将已知量、缺失信息以及估算时引入的临时假设区分开来。一个反例便足以推翻“一定”。</p>
 
-      <h4>一起试试</h4><p>一个窗口，12 号正在办，13 到 17 号都在等，我是 18 号。过去每人平均办 3 分钟。先假定后面五人每人恰好办 3 分钟，12 号还需 2 分钟。再撤掉这两个假定。</p>
-      <details class="answer"><summary>听听孩子怎么想</summary><p>假定成立且没有其他耽搁，需 2＋5×3＝17 分钟。撤掉假定，15 分钟只是对五人用时的粗估。还缺 12 号剩余时间，后来每个人也不一定恰好用 3 分钟。</p></details>
-      <h4>和哪些问题相通？</h4><p>把算式交还给现实。同一支队伍里，我们可以数清有几个人在等，却说不准自己要等多久。</p>
-      <nav aria-label="相关问题" class="neighbors"><a href="#queue">排队问题</a><a href="#rate">每份与总量</a><a href="#mean">平均与差异</a><a href="#variable">用字母说关系</a><a href="#chance">可能性与证据</a></nav>
+      <h4>一起试试</h4><p>一个窗口，12 号正在办理，13 到 17 号都在等，我是 18 号。过往每人平均办理 3 分钟。先假定后面五人每人恰好用 3 分钟且 12 号还剩 2 分钟；再撤掉这两个假定。</p>
+      <details class="answer"><summary>听听孩子怎么想</summary><p>假定成立且无意外耽搁时，共需 2＋5×3＝17 分钟。撤掉假定后，15 分钟只是对五人用时的粗略估计，既缺少 12 号剩余时间，也无法保证后续每人恰好用 3 分钟。</p></details>
+      <h4>和哪些问题相通？</h4><p>让算式回到现实情境检验。在同一支队伍中，我们可以精确数清等候人数，却无法确定等待时长。</p>
+      <nav aria-label="相关问题" class="neighbors"><a href="#queue">排队问题</a><a href="#rate">每份与总量</a><a href="#mean">平均与差异</a><a href="#variable">用字母表达关系</a><a href="#chance">可能性与证据</a></nav>
 
       <a class="toOverview" href="#overview">回到全图</a>
     </section></div>
   </div>
-  <div class="prose moreIdeas"><h2 id="小学六年反反复复在学什么">小学六年，反反复复在学什么？</h2>
-<p>我原来以为女儿学会数数，这件事情也就算完了。后来发现，光是弄清楚她嘴里的一个，前前后后就得花上好几年。</p>
-<p>十根小棒扎起来，问她几个，她得先问我数根还是数捆。到了三年级，拿一张纸撕掉三分之一，剩下的两份合起来，也可以重新当作一整个。再过两年，假如去年每个月有 9 块钱零花钱，今年比去年多了三分之一，每个月就有 12 块。明年再比今年少三分之一，还能回到 9 块么？前一个三分之一是 3 块钱，后一个怎么就成了 4 块钱？</p>
-<p>这里面有个有意思的地方。最开始拿小棒帮她想明白 10 是多少。过了一阵子，10 本身又可以拿来当作一个单位，帮她想明白 100 是多少。好不容易搞明白了三分之一，又可以拿三分之一当单位，数到四个三分之一。小学数学有好些地方都是这么往前走的。</p>
-<p>还有一件事我以前容易忽略。我拿 12 根小棒摆成三排，每排四根，她能写出 3 × 4。把小棒收走，只给她看 3 × 4，能不能请她给我编两道题，一道问一共有几根小棒，另一道问一张长方形的纸有多少平方厘米？</p>
-<p>从东西到图，从图到算式，来这一趟省掉了好多细节。倒过来走一遍，才知道哪些东西给省掉了。一张俯视图没告诉我积木摞了几层，一个平均数没告诉我上回排队等了多久。想到这里，几何、统计跟一年级这道排队题也就有了点关系。</p>
-<h2 id="为什么把排队放在这里">为什么把排队放在这里？</h2>
-<p>给她五个苹果，苹果已经摆在桌上了。让她数，做的是给苹果挨个儿配数。到了银行，给她两张写着 12 和 18 的纸条，她却得把这件事情倒过来做一遍，根据数去推断中间还有哪些人。</p>
-<p>假如 12 号正在办，18 号是我，我们只数前面还在等的人，拿着 13 号的恰好是第一个要数的人。一个人身上同时有两个数，一个是取号机发的，一个是我为了回答这个问题临时给他编的。要是从 1 号开始数，数到 5 号，恰好也数了五个人。两个数碰巧一样，很难发现把它们分开有啥用。</p>
-<p>怎么知道她卡在哪儿？我想先把 12 到 18 号都摆好，让她把还在等的人挑出来。挑对了，收走中间的五张，问的问题一个字也不改。头一回能答，第二回没办法了，那我再给她讲一遍减法大概没多大用。倒可以问问她，取号机发完 12 号，接下来会吐出哪张纸？</p>
-<p>再往下，有三个地方值得各走一步。</p>
+  <div class="prose moreIdeas"><h2 id="小学六年反复在建立什么能力">小学六年，反复在建立什么能力？</h2>
+<p>我原本以为，孩子学会从 1 数到 100，计数这件事便告一段落。随着女儿进入小学一年级，我才逐渐发现，仅仅是理解“一个”在不同语境下的含义，就需要贯穿整个小学阶段。</p>
+<p>将十根小棒捆在一起，问她共有几个，她必须先确认计数单位是“根”还是“捆”。到了三年级，将一张纸撕去三分之一，余下的两份合在一起也可以重新视为一个整体。再往后，假设去年每月零花钱为 9 元，今年增加三分之一后变为 12 元，明年再减少三分之一，能否回到 9 元？前一个三分之一对应 3 元，后一个三分之一为何变成了 4 元？</p>
+<p>这背后呈现出一个反复出现的递进规律：起初借助单根小棒建立对 10 的认识；随后将 10 本身作为新的计数单位，进而理解 100；掌握了三分之一之后，又将三分之一作为单位，去数出四个三分之一。小学数学中的许多关键跨越，都是在不断重新定义计数单位的过程中完成的。</p>
+<p>另一项此前容易被忽略的能力是逆向还原。将 12 根小棒摆成三行、每行四根，孩子能够写出 3 × 4；但如果收走小棒，只出示 3 × 4 这个算式，能否请她反过来编出两道结构不同的题目——一道询问小棒总数，另一道询问长方形纸片的面积？</p>
+<p>从实物到图示，再从图示到算式，每一步抽象都会舍去大量具体细节。只有尝试逆向还原，才能看清究竟哪些信息被略去了：一张俯视图无法说明积木叠放的层数，一个平均数无法反映单次排队的实际等待时长。从这一角度看，几何视图、统计均值与一年级的排队问题，共享着同一种建模与还原的思维结构。</p>
+<h2 id="为什么以排队问题作为起点">为什么以排队问题作为起点？</h2>
+<p>桌上摆着五个苹果时，孩子需要做的是按顺序为每个苹果配对数字；而到了银行排队，面对写着 12 和 18 的两张号码纸，她必须将这一过程逆向执行，依据两个数字推断出中间不可见的队列。</p>
+<p>假设 12 号正在办理业务、我持有 18 号，在仅统计前面等候人数的条件下，持有 13 号的顾客恰好是需要计数的第 1 个人。同一个人身上同时承载了两个数字：一个是取号机分配的固定票号，另一个是为回答当前问题临时赋予的计数次序。在以往从 1 开始数苹果的练习中，数到第 5 个苹果时恰好也数了 5 个，两个数字重合，因此孩子难以察觉区分次序与数量的必要性。</p>
+<p>要判断孩子究竟停留在哪一步，可以做一次分步观察：先将 12 至 18 号全部摆出，请她挑出仍在等候的人；如果挑选正确，再收走中间的五张号码纸，保持问题措辞不变。如果前一次能够准确作答，后一次却无从下手，反复讲解减法算式通常收效甚微，此时更适合引导她思考：取号机发出 12 号之后，下一张应当打印出几号？</p>
+<p>沿着排队问题继续延伸，有三个方向值得逐一展开：</p>
 <ul>
-<li><strong>哪些人要算？</strong> 把我的号码换成 13。再叫一次就轮到我，前面却有零个人还在等。要是我俩连“前面”的意思都没说到一块儿，先拿几支笔摆摆看。<a href="/education/math/queue/">回到排队题</a></li>
-<li><strong>数的是点还是一段？</strong> 把 12 到 18 写到尺子上。两头都算有七条整刻度线，跨了六格，两头都不算还剩五条线。等她能讲清三个答案各自回答了什么，再换成钟面试试。<a href="#ruler">试试断掉的尺子</a></li>
-<li><strong>用号码代替人，什么时候不管用？</strong> 一人拿走两张票，差还是原来的差。再过几年，就算知道确实有五个人在等，单凭平均用时也算不准几点轮到我。<a href="#wait">还能等多久</a></li>
+<li><strong>确定计数范围</strong>：将我的号码改为 13 号，再叫一次号便轮到我，但此时前面仍在等候的人数是 0。如果家长与孩子对“前面”的语义边界尚未达成一致，可先通过桌面摆笔确认题意。<a href="/education/math/queue/">阅读排队问题随笔</a></li>
+<li><strong>区分位置与间隔</strong>：将 12 至 18 对应到直尺刻度上，包含两端共有 7 条整厘米刻度线，中间跨越 6 格，不含两端则剩 5 条刻度线。待孩子能够清晰说明这三个数字各自对应的含义后，再迁移至钟面时刻与经过时间。<a href="#ruler">查看刻度与间隔</a></li>
+<li><strong>检验模型前提</strong>：如果有一位顾客连续取走两张票，两数之差保持不变，但实际人数已经减少。到了高年级，即便确认前方确有 5 人等候，仅凭历史平均用时也无法保证 15 分钟后一定轮到自己。<a href="#wait">查看假设与检验</a></li>
 </ul>
-<h2 id="接下来最想做的几个专题">接下来最想做的几个专题</h2>
-<p>选题时我想给自己加个限制。假如我把答案遮住，孩子用两种完全不同的办法都能做对，有没有办法只改动一个条件，让她自己发现这两个办法的区别？</p>
+<h2 id="后续优先规划的专题">后续优先规划的专题</h2>
+<p>规划后续专题时，我给自己设定了一条筛选标准：如果隐去最终答案，孩子采用两种本质不同的理解方式都能碰巧算对，能否仅改动一个条件，使这两种理解的差异立刻暴露出来？</p>
 <ol>
-<li><a href="#ruler">尺子断了一截，还能量吗？</a> 把同一支铅笔挪个地方。紧挨着排队题做，可以看看她能不能在另一个地方认出点和段的区别。</li>
-<li><a href="#ten">十根小棒扎起来，怎么又成了一个？</a> 把皮筋解开，小棒还是那么多。要是“一个”能指一根，也能指一捆，后面的退位、乘法和分数就有了共同的起点。</li>
-<li><a href="#equal">等号右边怎么还有一道题？</a> 拿同一组珠子换几种遮法，让孩子从两边都能把等式读通。以后式子里出现字母，等号仍然是这个意思。</li>
-<li><a href="#group">同样是 12 除以 3，怎么一个答案是 4 颗，另一个是 4 盒？</a> 让孩子装两次糖。算式写得一模一样，想象中做的事情却有区别。</li>
-<li><a href="#fraction">画得出三分之一，四个三分之一画在哪儿？</a> 把同样大小的三分之一接着往前摆。分数也可以一个一个地数过去。</li>
-<li><a href="#proportion">果汁和水各添两杯，味道还一样吗？</a> 把同加和同乘摆到一起。哪一种保留了差，哪一种保留了配方？</li>
+<li><a href="#ruler">尺子断了一截，还能量吗？</a> 将同一支铅笔的左端从 0 刻度向右平移。紧接排队问题展开，可以检验孩子能否在新情境中区分刻度点与长度间隔。</li>
+<li><a href="#ten">十根小棒扎起来，怎么又成了一个？</a> 解开皮筋后小棒总数不变。一旦理解“一个”既可以指代一根，也可以指代一捆，后续的退位减法、乘法与分数便有了统一的概念基础。</li>
+<li><a href="#equal">等号右边为什么还有一道算式？</a> 使用同一组珠子变换遮挡位置，帮助孩子从左右两个方向读懂等式。今后引入字母表达关系时，等号的含义保持一致。</li>
+<li><a href="#group">同样是 12 除以 3，为什么一个答案是 4 颗，另一个是 4 盒？</a> 通过两次不同的分装练习，让孩子看到相同的算式可以对应两种不同的数量结构。</li>
+<li><a href="#fraction">画得出三分之一，四个三分之一画在哪里？</a> 将等长的三分之一线段依次拼接，理解分数同样可以作为计数单位累加并超越整体 1。</li>
+<li><a href="#proportion">果汁和水各添两杯，味道还一样吗？</a> 将同时相加与同时相乘并置比较，明确哪一种操作保持差值不变，哪一种操作保持比例不变。</li>
 </ol>
-<p>这几题是选题设想。真跟孩子一起做时，如果她已经能自己举出一个反例，我倒想顺着她的题往下走。</p>
-<h2 id="这张图是怎么整理的">这张图是怎么整理的</h2>
-<p>我借用<a href="https://www.moe.gov.cn/srcsite/A26/s8001/202204/t20220420_619921.html" rel="noopener">教育部的数学课程标准（第 5 项）</a>和<a href="https://fxzx.qpedu.cn/wcm.files/upload/CMSfxzx/202603/202603180320047.pdf#page=19" rel="noopener">日常修订版的学段与内容表</a>检查遗漏。数与代数、图形与几何、统计与概率、综合与实践这些内容，在这里按孩子要想明白的事情重新组合。九条线索、题目和它们之间的联系是我自己的整理。学段只是大致的回访时间，同一件事可以提早碰到，也值得隔两年再问一次。</p>
-<p><a href="https://ies.ed.gov/ncee/wwc/PracticeGuide/18" rel="noopener">早期数学教学指南</a>把数、图形、测量和数据的学习放在发展过程中看。<a href="https://www.mdpi.com/2079-3200/12/7/62" rel="noopener">尺子实验</a>和<a href="https://cdn.vanderbilt.edu/vu-sub/wp-content/uploads/sites/280/2023/08/02222247/ATME_Mathews_BRJ_Taylor_McEldoon_InPress.pdf" rel="noopener">等号研究</a>给我的启发是，同一道题答对了，换个摆法或写法，才可能看出差别。<a href="https://ies.ed.gov/ncee/wwc/PracticeGuide/15" rel="noopener">分数教学指南</a>讨论怎样用数轴认识分数和比。<a href="https://www.amstat.org/docs/default-source/amstat-documents/gaiseiiprek-12_full.pdf#page=30" rel="noopener">统计教育指南 GAISE II</a>则把提出问题、收集数据、分析和解释放在一起，提醒我们留意每次结果之间的差别。</p></div>
+<p>以上为阶段性的选题规划。在实际陪伴女儿学习的过程中，如果她自己提出了更有价值的疑问或反例，也会依据她的思路调整顺序。</p>
+<h2 id="这张认知地图的整理依据">这张认知地图的整理依据</h2>
+<p>框架核对参考了教育部发布的<a href="https://www.moe.gov.cn/srcsite/A26/s8001/202204/t20220420_619921.html" rel="noopener">《义务教育数学课程标准（2022年版）》</a>，确保数与代数、图形与几何、统计与概率、综合与实践四个领域的关键概念无重大遗漏。页面中的九条认知线索、27 个具体问题及彼此间的关联均按儿童理解路径重新编排；学段划分仅作大致参考，同一概念既可以提早接触，也值得在后续年级反复回访。</p>
+<p>相关教学与实证参考包括：美国教育科学研究所（WWC）的<a href="https://ies.ed.gov/ncee/wwc/PracticeGuide/18" rel="noopener">早期数学教学指南</a>（从发展过程梳理数、图形、测量与数据的建立）、<a href="https://www.mdpi.com/2079-3200/12/7/62" rel="noopener">非零起点测尺研究</a>与<a href="https://cdn.vanderbilt.edu/vu-sub/wp-content/uploads/sites/280/2023/08/02222247/ATME_Mathews_BRJ_Taylor_McEldoon_InPress.pdf" rel="noopener">等号关系认知研究</a>（二者均强调通过变换呈现方式暴露表面正确下的理解偏差）、<a href="https://ies.ed.gov/ncee/wwc/PracticeGuide/15" rel="noopener">分数教学指南</a>（讨论以数轴建立分数与比例概念），以及美国统计学会的<a href="https://www.amstat.org/docs/default-source/amstat-documents/gaiseiiprek-12_full.pdf#page=30" rel="noopener">统计教育指南 GAISE II</a>（将提出问题、收集数据、分析与解释结合起来，强调观察变异性与模型前提）。</p></div>
 </article>
 <style>
 .mathAtlas{--gap:32px;overflow-wrap:anywhere}
@@ -436,6 +438,8 @@
 .mathAtlas .pathGrid th{font-weight:500;color:var(--text)}
 .mathAtlas .pathGrid thead th{font-size:14px;color:var(--muted);padding-bottom:10px}
 .mathAtlas .pathGrid th:first-child{text-align:left;width:20%}
+.mathAtlas:lang(en) .pathGrid th,.mathAtlas:lang(en) .pathGrid td{font-size:13.5px}
+.mathAtlas:lang(en) .pathGrid th:first-child{width:23%}
 .mathAtlas .pathGrid a{display:flex;justify-content:center;align-items:center;min-height:44px;border-radius:7px;padding:6px 4px;color:var(--primary);text-wrap:balance}
 .mathAtlas .pathGrid a:hover{background:var(--primary-soft);color:var(--on-primary-soft)}
 .mathAtlas .pathGrid a[aria-current]{color:var(--paper);background:var(--primary);font-weight:600}
@@ -469,6 +473,7 @@
  .mathAtlas{--gap:20px;padding:24px}
  .mathAtlas .idea{padding:18px}
  .mathAtlas .pathGrid td,.mathAtlas .pathGrid th{font-size:14px}
+ .mathAtlas:lang(en) .pathGrid td,.mathAtlas:lang(en) .pathGrid th{font-size:13px}
 }
 @media(max-width:850px){
  .mathAtlas .mapLayout{grid-template-columns:minmax(0,1fr)}
@@ -484,6 +489,7 @@
  .mathAtlas .overview p{font-size:14px}
  .mathAtlas .pathGrid{margin:15px 0 10px}
  .mathAtlas .pathGrid th,.mathAtlas .pathGrid td,.mathAtlas .pathGrid thead th{font-size:13px;padding:3px 1px}
+ .mathAtlas:lang(en) .pathGrid th,.mathAtlas:lang(en) .pathGrid td,.mathAtlas:lang(en) .pathGrid thead th{font-size:12px}
  .mathAtlas .pathGrid th:first-child{width:21%;text-wrap:balance}
  .mathAtlas .pathGrid a{padding:6px 2px;line-height:1.45}
  .mathAtlas .idea{font-size:16px;padding:18px}
@@ -541,7 +547,6 @@
  if(location.hash)readHash(true)
 })()
 </script>
-
   </main>
 
 </div>
