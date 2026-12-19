@@ -684,10 +684,25 @@ body:not(.travelling) main{display:block;margin:0 auto;padding:0}
  #journey .tPlay.resolved .line .face:has(.bubble:not(.none)){padding-bottom:calc(32px + 1.4dvh)}
 }
 
-.face .eye{transform-box:fill-box;transform-origin:center}
+/* Animal poses. The ticket, selection and name stay put, including on touch. */
+.pal{overflow:visible;pointer-events:none}
+.pal :is(.pa-closed,.pa-grin){opacity:0}
+:is(.chosen,[data-seat][aria-pressed=true]) .pal .pa-smile{opacity:0}
+:is(.chosen,[data-seat][aria-pressed=true]) .pal .pa-grin{opacity:1}
+#journey .tPlay .face .pal,#card #stage:not(.flat) .line .face .pal,.together .tg-row .pal{filter:none;translate:none;transform:none}
+#card #stage:not(.flat) .line .face.absent .pal{filter:grayscale(1)}
+.together .tg-row button[aria-pressed=true] .pal{transform:none}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ :is(.face,[data-seat]) .pa-gaze{transition:transform 150ms ease-out}
+ :is(.face,[data-seat]):is(:hover,:focus-visible):not(:disabled,.absent) .pa-gaze{transform:translate(-1.65px,-.7px)}
+}
+@media(prefers-reduced-motion:no-preference){
+ :is(.face,[data-seat]):active:not(:disabled,.absent) .pa-torso{transform:translateY(2px) scaleY(.98)}
+}
+
 #journey .tPlay.resolved .face .pic{transform-origin:50% 50%;translate:none}
 #journey .tPlay.resolved.reveal .line .node:not(:last-child):before,
-#journey .tPlay.resolved.reveal .mark{animation:showAnswer .2s ease .52s backwards}
+#journey .tPlay.resolved.reveal .mark{animation:showAnswer .18s ease var(--settle,.52s) backwards}
 @keyframes showAnswer{from{opacity:0}to{opacity:1}}
 #journey .quietTask #tripHint{margin:0 auto;max-width:96vw;padding:.25em .8em;font-size:inherit}
 #journey .quietTask #tripHint:not([hidden]) ~ #tripTip{display:none}
@@ -831,142 +846,207 @@ function pic(kind, i = 0, uid, facing = 0) {
     dot(50,42,36,36,mint,ink) + dot(50,42,30,30,milk) +
     pair(box(35,53,8,10,3,ink)) + box(31,21,38,36,7,'#ffcd63') +
     box(36,27,28,15,3,'#a9e6f3') + pair(dot(39,50,3,3,ink)))
-  // Side views have one leading foot, a trailing arm and a distinct profile.
-  if (kind === 'animal' && facing) {
-    const animal = ((i % 6) + 6) % 6
-    const fur = ['#ce9161', '#fff9f2', '#ffbd59', '#93cf78', '#fffdfa', '#ffb7ad'][animal]
-    const paw = animal === 4 ? '#574746' : fur
-    const cloth = ['#f6bd4d', '#f18383', '#52b0bf', '#ff9e61', '#ad9ddd', '#54bca4'][animal]
-    const seam = (d, color = ink, w = 3) => path(d, 'none', color, w)
-    const eye = (x, y) => '<g class="eye">'+dot(x, y, 4.6, 6.1, ink) + dot(x + 1, y - 2.5, 1.6, 1.6, '#fff')+'</g>'
-    const blush = (x, y) => dot(x, y, 8, 4.5, animal === 5 ? '#f07977' : pink)
-    const round = path('M16 50C17 29 34 18 53 18C72 18 84 29 85 46C91 48 94 54 92 61C90 71 77 78 53 78C27 78 15 67 16 50Z', fur)
-    const muzzle = tint('M57 69Q60 49 82 48C95 48 93 66 77 71Q64 76 57 69Z', milk) +
-      dot(87, 51, 6.4, 4.5, ink) + seam('M85 54Q84 66 74 61')
-    let tail = '', trim = '', face = ''
-    switch (animal) {
-      case 0:
-        tail = dot(24, 91, 8, 8, fur, ink)
-        trim = seam('M57 76L55 91', milk, 5) + dot(55, 92, 3, 3, ink) + box(53, 96, 12, 4, 2, '#dd8939', 'none')
-        face = dot(65, 26, 13, 14, fur, ink) + round +
-          path('M21 42C2 29 16 6 34 13Q43 15 44 25', fur) + dot(28, 27, 8, 8, '#945742') +
-          eye(65, 45) + blush(51, 58) + muzzle
-        break
-      case 1:
-        tail = dot(20, 91, 11, 11, milk, ink)
-        trim = tint('M58 98C39 85 53 79 58 87C64 79 78 85 58 98Z', milk)
-        face = path('M44 30C16 4 42 -11 61 26Z', '#f0ddcd') +
-          path('M28 36C-2 12 22 -11 43 27C68 21 83 31 85 47C98 60 84 79 54 79C17 79 9 56 28 36Z', fur) +
-          seam('M24 15Q31 20 35 30', '#f6a5a4', 6.6) + eye(66, 49) + blush(51, 61) +
-          dot(85, 53, 4.7, 3.5, '#e57e82') + seam('M84 58Q82 67 73 63')
-        break
-      case 2:
-        tail = path('M31 91Q16 93 15 78C14 69 3 70 4 80Q6 104 32 102Z', fur) +
-          seam('M7 87L14 84M13 95L19 90', '#ce7037', 3.6)
-        trim = seam('M33 86H68M34 94H68', milk, 4)
-        face = path('M48 24L67 9Q72 6 74 13L78 40Z', '#ee9846') +
-          path('M17 43L19 14Q20 7 26 10L45 23Q78 16 84 46C102 61 81 80 53 78C20 78 9 62 17 43Z', fur) +
-          tint('M24 19L37 28L23 35Z', pink) + seam('M53 25L55 33M64 26L65 31M19 47L27 48M19 55L24 55', '#d87b37', 4.6) +
-          eye(66, 45) + blush(49, 57) + muzzle +
-          seam('M60 58L43 54M61 63L44 65M87 58L96 57M87 62L95 66', ink, 2.4)
-        break
-      case 3:
-        trim = tint('M46 77L56 88L66 77Z', milk) + dot(57, 94, 3.2, 3.2, ink)
-        face = path('M15 52Q15 37 33 31C36 8 70 7 75 33Q78 39 77 43Q96 45 94 56C93 74 70 79 49 78Q14 76 15 52Z', fur) +
-          tint('M33 68Q75 68 90 56Q90 73 52 74Q40 74 33 68Z', '#ddf6a6') +
-          dot(57, 36, 14, 14, milk) + eye(63, 36) + dot(84, 50, 2.2, 2, ink) + blush(39, 55) +
-          seam('M53 58Q65 70 92 56', ink, 3.5)
-        break
-      case 4:
-        tail = dot(24, 91, 8.5, 8.5, fur, ink)
-        trim = tint('M57 80L60 86L67 87L62 92L63 99L57 95L51 99L52 92L47 87L54 86Z', '#fff6a6')
-        face = dot(65, 25, 14, 14, paw, ink) + round + dot(25, 26, 15, 15, paw, ink) +
-          tint('M47 52C48 43 56 34 65 34C83 35 72 60 54 60Q46 59 47 52Z', paw) +
-          dot(64, 46, 6.1, 7.1, milk) + "<g class='eye'>"+dot(66, 46, 4, 5.2, ink)+dot(67,44,1.5,1.5,'white')+'</g>'  + blush(48, 63) +
-          dot(88, 51, 6.3, 4.3, ink) + seam('M85 54Q84 66 74 61')
-        break
-      case 5:
-        tail = seam('M31 95C14 101 7 88 17 87C27 85 17 102 6 91', ink, 7.5) +
-          seam('M31 95C14 101 7 88 17 87C27 85 17 102 6 91', fur, 3.1)
-        trim = seam('M52 75L51 101', milk, 4.8) + dot(60, 91, 3.8, 3.8, '#ffe478')
-        face = path('M50 23Q73 0 73 36Z', '#fd9594') + round +
-          path('M38 22Q14 2 10 32Q10 51 23 44Z', '#f78e8f') +
-          tint('M17 26Q19 17 30 23L17 38Z', pink) + eye(61, 46) + blush(45, 58) +
-          dot(84, 55, 12, 10.5, '#ff9291', ink, 3) + dot(83, 55, 2.2, 3.9, ink) +
-          dot(91, 55, 2, 3.6, ink) + seam('M62 63Q66 70 74 66')
-    }
-    const stride = path('M29 92L20 101Q16 105 22 109L30 113Q35 115 39 111L48 99Z', paw) +
-      path('M47 98L54 108Q56 112 63 112L76 110Q83 108 80 102Q78 98 68 100L62 92Z', paw) +
-      path('M61 74Q68 81 77 79C88 77 90 91 78 93L62 94Z', paw)
-    const body = path('M37 68H58Q70 77 70 96Q71 104 61 104H35Q23 104 26 93Q29 77 37 68Z', cloth) +
-      trim + path('M33 79L24 88C17 98 31 104 38 95L44 86', paw)
-    const uid='portrait'+(++drawingNo)
-    const gradient=(name,light,base,deep)=>'<linearGradient id="'+uid+name+'" x1=".56" y1="0" x2=".22" y2="1"><stop stop-color="'+light+'"/><stop offset=".56" stop-color="'+base+'"/><stop offset="1" stop-color="'+deep+'"/></linearGradient>'
-    const skins=[['#f0b785','#b96e42'],['#fffefa','#f0d4c2'],['#ffd78d','#ee9846'],['#b4e082','#76b454'],['#fffefa','#efdbcc'],['#ffd0c5','#eb9693']]
-    const clothes=[['#ffe4a0','#f19c39'],['#ffa092','#df6964'],['#85d1ce','#379aa8'],['#ffc080','#e27d4b'],['#cbc1ff','#9682cc'],['#8bd7b2','#379781']]
-    const [glow,shade]=skins[animal], [collar,hem]=clothes[animal]
-    const defs='<defs>'+gradient('coat',glow,fur,shade)+gradient('fabric',collar,cloth,hem)+'</defs>'
-    const art=(tail+stride+body+face).replaceAll('fill="'+fur+'"','fill="url(#'+uid+'coat)"').replaceAll('fill="'+cloth+'"','fill="url(#'+uid+'fabric)"').replaceAll('stroke-width="3.6"','stroke-width="3.05"')
-    const animalArt=defs+dot(50,111,39,4.5,'#71513a26')+art
-    return svg(facing < 0 ? '<g transform="translate(100 0) scale(-1 1)">' + animalArt + '</g>' : animalArt)
-  }
-
-  const k = i % 6
-  const fur = ['#ce9161', '#fff9f2', '#ffbd59', '#93cf78', '#fffdfa', '#ffb7ad'][k]
-  const paw = k === 4 ? '#574746' : fur
-  const shirt = ['#f6bd4d', '#f18383', '#52b0bf', '#ff9e61', '#ad9ddd', '#54bca4'][k]
-  const tee = [
-    pair(path('M36 74V90','none',milk,5) + dot(36,91,3,3,ink)) + box(40,89,20,10,4,'#dc8438','none'),
-    tint('M50 99C28 85 45 79 50 88C56 79 72 85 50 99Z',milk),
-    path('M30 88H70M33 96H67','none',milk,4),
-    pair(tint('M50 79L42 90L31 78Z',milk)) + dot(50,94,3,3,ink),
-    tint('M50 82L54 88L61 89L56 94L57 100L50 97L43 100L44 94L39 89L46 88Z','#fff7b3'),
-    pair(path('M38 77L36 102','none',milk,4)) + dot(50,91,4,4,'#ffe478')
+  return queuePal(i, facing)
+}
+// The six animals share a ground plane and a skeleton. Keep labels outside
+// the drawing. Mirroring the parent flips the pose and all its local joints.
+function queuePal(index, direction, turnFrame=false) {
+  const k = (index % 6 + 6) % 6
+  const P = (d, fill) => `<path fill="${fill}" d="${d}"/>`
+  const L = (d, stroke, w) => `<path fill="none" stroke="${stroke}" stroke-width="${w}" d="${d}"/>`
+  const O = (x,y,a,b,c) => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${c}"/>`
+  const part = (name,x,y,s) => `<g class="pa-${name}" style="transform-origin:${x}px ${y}px">${s}</g>`
+  const ink='#30263b', white='#fff', milk='#fff6dc', blush='#ff958a', dark='#37314b'
+  const [fur, shade, deep, shirt, hem] = [
+    ['#c47a4a','#a65739','#823e33','#ffbb28','#eb8924'],
+    ['#fffdf6','#f3ddcd','#d9b9ae','#fc6972','#df485c'],
+    ['#ffa439','#ef7627','#d75020','#18b8b2','#139593'],
+    ['#88d63a','#54b737','#288845','#ff823b','#ed562b'],
+    ['#fffdf7','#e5dad9','#30273e','#9d85ed','#7052c9'],
+    ['#ffaaa5','#fb828d','#d75467','#2ac5ac','#119e92']
   ][k]
-  const body = pair(dot(35,105,11,8,paw,ink)) +
-    path('M29 73Q12 83 17 96Q21 103 27 99L32 80Z',paw) +
-    path('M71 73Q88 83 83 96Q79 103 73 99L68 80Z',paw) +
-    path('M35 69H65Q74 77 74 97Q74 104 64 104H36Q26 104 26 97Q26 77 35 69Z',shirt) + tee
-  const round = path('M50 19C75 19 90 33 90 54Q90 79 50 79Q10 79 10 54C10 33 25 19 50 19Z', fur)
-  const cheeks = pair(dot(24,61,6.5,4,k===5?'#ef7e72':pink))
-  const eyes = (x=33,y=51) => pair(dot(x,y,4.3,5.6,ink) + dot(x-1,y-2,1.4,1.5,'#fff'))
-  const smile = path('M43 63Q50 71 57 63','none',ink,3.2)
-  const snout = dot(50,62,12.5,10,milk) + dot(50,59,5.4,3.7,ink) +
-    path('M50 60V64Q47 68 44 65M50 64Q53 68 56 65','none',ink,2.3)
-  let head
-  switch(k){
-    case 0:
-      head = pair(dot(22,28,15,15,fur,ink) + dot(22,28,8,8,'#915642')) +
-        round + cheeks + eyes() + snout
+  const paw=k===4?dark:fur, sock=k===4?ink:shade
+  // Catchlights and eyelids travel with the eye, separately from the head.
+  function eye(x,y,w,h,far=false,light=false) {
+    const dx=w*(far?.14:.21), r=w*(far?.79:.75)
+    const pupil = O(x+dx,y+1,r,h*.8,ink) + O(x+dx-r*.31,y-h*.27,r*.31,r*.31,white)
+    return part('eye',x,y,
+      part('open',x,y,O(x,y,w,h,white)+part('gaze',x,y,pupil))+
+      part('closed',x,y,L(`M${x-w*.69} ${y+1}q${w*.66} ${-h*.82} ${w*1.38} 0`, light ? white : ink,3.6)))
+  }
+  const cheek = (x,y,c=blush) => O(x,y,7,4,c)
+  function smile(x,y,w=1) {
+    return `<g transform="translate(${x} ${y}) scale(${w})">`+
+      part('smile',0,3,L('M-7 0Q0 6 6 -1',ink,2.9))+
+      part('grin',0,3,P('M-8 0C-9 -3 -5 -2 0 -2S8 -4 8 -1Q7 9 0 9Q-6 9 -8 0',ink)+
+      P('M-5 6Q-2 2 5 6Q0 12 -5 6','#ff7988'))+'</g>'
+  }
+  const nose = (x,y,c=ink) => `<g transform="translate(${x} ${y})">`+
+    P('M-6 -1Q-6 -4 0 -4T6 -1C6 1 2 5 0 5S-6 1 -6 -1',c)+O(-1.5,-1.8,2,1,'#fff6e18c')+'</g>'
+  let tail='', rear='', skull='', features='', near='', applique=''
+  const mound = P('M17 66C17 40 34 24 61 24C86 24 102 39 104 58C113 77 99 94 64 94C35 94 17 87 17 66',shade)+
+    P('M21 60C21 39 38 23 62 23C88 23 103 39 104 58C115 78 94 90 68 90C39 90 21 81 21 60',fur)
+  const roundEar = (x,y,c,center) => O(x,y,15,15,c)+O(x,y,8.6,8.6,center)
+  switch (k) {
+    case 1: // A lop-sided pair of ears and a heart on a raspberry jersey.
+      rear=part('farEar',65,43,
+        P('M57 44C56 24 55 3 68 3C84 3 81 29 76 46Z',shade)+
+        P('M60 41C60 22 59 3 69 3C84 3 80 29 75 42Z',fur)+
+        P('M66 38C65 25 65 11 70 11C76 11 75 27 72 37Z','#ffa399'))
+      near=part('ear',41,46,
+        P('M27 50C13 38 7 15 19 10C32 4 46 24 49 39Z',shade)+
+        P('M31 52C16 36 10 14 21 9C32 4 46 23 50 43Z',fur)+
+        L('M36 38Q30 22 24 19','#ff9e9c',8))
+      skull=P('M16 70Q16 63 21 57C26 38 41 32 64 32C87 32 100 42 103 59C119 81 99 95 65 95C33 95 16 89 16 70',shade)+
+        P('M20 68Q20 62 23 58C27 39 44 31 65 31C87 31 101 43 103 59C118 78 99 91 66 91C39 91 20 84 20 68',fur)
+      features=cheek(44,74)+O(102,73,4.5,3.2,blush)+
+        L('M52 47q4 -3 8 -2M91 46l4 2','#cb9982',3)+eye(62,62,10,12)+eye(94,61,7.1,10,true)+
+        nose(83,68,'#ed666d')+smile(82,76,.88)
+      tail=O(20,109,12,11,deep)+O(19,107,12,11,shade)+O(17,104,10,8,fur)
+      applique=P('M70 115C65 111 59 108 59 103C59 98 66 96 70 101C74 96 80 98 80 103C80 108 74 112 70 115',milk)
       break
-    case 1:
-      head = path('M25 30C9 -2 36 -7 41 24Q50 22 59 24C64 -7 91 -2 75 30C98 49 95 80 50 80C5 80 2 49 25 30Z',fur) +
-        pair(path('M30 14L33 26','none','#f5a5a3',6)) + cheeks + eyes() +
-        dot(50,58,3.8,2.6,'#e37478') + smile
+    case 2: // Tabby. Broad orange bands continue onto the tail.
+      tail=L('M40 113Q11 122 10 91',shade,14)+L('M39 111Q12 119 10 91',fur,14)+
+        P('M4 100Q11 100 17 96L19 101Q12 106 6 105ZM11 113Q15 113 21 106L25 109Q22 114 17 117Z',shade)+
+        L('M10 91v-5',milk,14)
+      rear=part('farEar',86,47,P('M66 33L88 16Q97 10 99 22L101 54Z',shade)+
+        P('M78 34L91 22Q94 21 94 26L95 43Z','#ffbe8d'))
+      skull=P('M19 55L20 26Q20 12 32 18L52 27Q90 20 101 51L107 66Q114 96 63 96Q13 96 15 68Z',shade)+
+        P('M23 54L23 25Q23 13 33 18L53 27Q90 19 101 50L107 65Q114 92 64 92Q15 92 19 65Z',fur)+
+        P('M58 26.2Q62 25.7 67 25.8L67 35Q65 44 61 36ZM75 26.8L82 29L81 35Q78 41 76 36Z',shade)+
+        P('M21 56Q38 57 36 61Q35 65 19 64ZM19 69Q33 68 32 72Q31 76 21 76Z',shade)
+      near=part('ear',33,45,P('M23 52V25Q23 13 33 18L51 30Z',fur)+
+        P('M30 43L29 28Q29 25 32 26L44 34Z','#ee7153'))
+      features=P('M53 80C53 68 68 69 80 65C91 62 106 59 108 70Q110 88 83 91Q58 94 53 80',milk)+
+        eye(60,56,10.4,11.5)+eye(93,55,7,10,true)+cheek(44,72,'#ff8062')+
+        nose(82,67,'#904236')+smile(81,76)+L('M47 72l-13 -2M47 77l-11 4M101 72l12 -3M102 77l9 3','#954a31',2.4)
+      applique=P('M34 97Q63 102 84 97L86 104Q61 109 33 104ZM31 110Q59 115 87 110L87 116Q62 121 32 116Z',milk)
       break
-    case 2:
-      head = path('M14 42L15 13Q16 7 22 10L41 23Q50 21 59 23L78 10Q84 7 85 13L86 42C98 68 80 79 50 79C20 79 2 68 14 42Z',fur) +
-        pair(tint('M22 19L33 27L21 34Z',pink)) +
-        path('M50 26V37M39 28L40 34M61 28L60 34','none','#db8043',5) +
-        pair(path('M17 56L5 53M17 63L5 66','none',ink,2.8)) + cheeks + eyes() + snout
-      break
-    case 3:
-      head = path('M13 40C9 12 38 5 47 24H53C62 5 91 12 87 40Q95 50 90 62C83 85 17 85 10 62Q5 50 13 40Z',fur) +
-        pair(dot(31,34,13,13,milk)) + eyes(31,34) + pair(dot(45,48,1.6,2,ink)) +
-        pair(dot(21,54,7,4,pink)) + path('M33 59Q50 74 67 59','none',ink,3.5)
+    case 3: // Frog with a broad lower jaw, two eye turrets and a little kerchief.
+      rear=part('farEar',87,56,O(86,49,20,23,shade)+O(87,48,19.5,22,fur))
+      skull=P('M13 69C13 57 26 49 40 45L91 43C94 58 114 56 113 72C112 88 92 96 62 96C29 96 13 87 13 69',shade)+
+        P('M17 67C17 53 36 44 50 43L94 44C100 57 113 55 113 70C113 85 91 92 63 92C34 92 17 84 17 67',fur)+
+        O(50,47,24,25,shade)+O(52,47,23,25,fur)+
+        P('M36 80Q42 77 57 79Q89 82 112 69C112 86 88 93 61 92Q37 91 36 80','#e6f797')+
+        O(26,65,3.2,2.9,shade)+O(30,57,1.9,1.9,shade)+L('M35 37q2 -5 9 -8','#c0f673',3)
+      features=eye(53,48,15.4,17)+eye(90,49,12.2,14.8,true)+
+        cheek(43,70,'#ff9c72')+O(104,65,5,3,'#ff9c72')+O(74,64,1.8,2.1,deep)+O(82,64,1.8,2.1,deep)+
+        part('smile',80,75,L('M56 71Q79 86 102 69',ink,3.3))+
+        part('grin',80,75,P('M58 73Q56 69 60 70Q78 75 100 68Q102 68 101 71C94 90 69 93 58 73',ink)+
+          P('M67 82Q76 75 91 81Q78 90 67 82','#ff8c82'))
+      applique=P('M40 91L68 108L85 91',milk)+O(68,114,2.5,2.5,milk)
       break
     case 4:
-      head = pair(dot(23,25,15,15,paw,ink)) + round +
-        pair(tint('M21 53C27 33 48 42 42 55C36 67 17 66 21 53Z',paw) +
-          dot(33,51,4.6,5.2,'#fff') + dot(34,52,3.2,3.8,ink)) +
-        pair(dot(25,65,6,3.7,pink)) + dot(50,57,4.8,3.2,ink) + smile
+      tail=O(27,109,10.5,10,dark)
+      rear=part('farEar',87,37,roundEar(89,30,dark,'#61506a'))
+      skull=mound
+      near=part('ear',34,37,roundEar(29,32,dark,'#61506a'))
+      features=P('M38 66C39 54 53 41 62 42C79 42 76 61 66 70C55 80 36 80 38 66',dark)+
+        P('M85 52C87 39 99 44 103 53Q112 74 99 72Q85 69 85 52',dark)+
+        eye(60,58,9,10.5,false,true)+eye(95,57,6.4,9,true,true)+
+        nose(81,66)+smile(81,75)+cheek(43,77)+O(101,74,4,2.7,blush)
+      applique=P('M69 97Q70 95 72 98L75 103L81 104Q84 104 82 107L77 111L78 117Q78 120 75 118L69 115L63 118Q61 119 61 117L62 110L57 106Q55 104 58 104L65 103Z','#ffef91')
       break
     case 5:
-      head = round + pair(path('M13 40Q2 28 15 17Q29 9 34 21L21 39Q17 44 13 40Z','#f78e8f')) +
-        cheeks + eyes(30,49) + dot(50,61,15,11,'#ff8d91',ink,3) + pair(dot(44,61,2.4,3.8,ink))
+      tail=L('M33 113C6 114 16 92 23 101C30 111 6 116 7 98',shade,5.5)
+      rear=part('farEar',87,37,P('M72 31C89 1 116 32 106 44Q95 49 72 31',shade))
+      skull=mound
+      near=part('ear',37,32,
+        P('M50 25C31 6 7 26 13 46Q20 58 50 25',shade)+P('M47 23C30 9 6 27 14 42Q19 49 47 23','#ff999a')+
+        P('M36 26Q22 20 19 37Q21 40 36 26','#ed6978'))
+      features=eye(56,53,9,10.6)+eye(94,51,6.8,8.8,true)+cheek(40,71,'#f7727e')+smile(82,82,.83)+
+        part('snout',83,68,O(82,69,17.5,11.5,deep)+O(83,67,17.5,11.2,'#ff6f83')+
+          O(78,68,3.1,4.6,'#9e384e')+O(91,67,2.9,4.6,'#9e384e')+L('M76 60l6 -1','#ffb1ac',2.6))
+      applique=L('M50 92l4 15M78 92l3 15',hem,6)+O(54,104,3,3,milk)+O(81,104,3,3,milk)+
+        P('M60 107h15v3a7.5 6.5 0 0 1 -15 0',hem)
+      break
+    default:
+      tail=O(28,110,10,9.5,shade)
+      rear=part('farEar',87,36,roundEar(88,31,shade,'#ffbb82'))
+      skull=mound
+      near=part('ear',35,34,roundEar(30,32,fur,'#ffbc82'))
+      features=P('M59 74C58 53 101 53 105 66C112 83 92 89 78 87Q60 86 59 74','#ffdfb0')+
+        L('M47 39l7 -2M88 38l4 1',deep,3.6)+eye(55,54,10,11)+eye(93,52,7,9.4,true)+
+        O(82,67,9,6.3,ink)+O(79,64.5,3.4,1.5,'#ffffff70')+smile(83,77,.9)+cheek(41,71,'#f68e6d')
+      applique=L('M58 93v11M77 92v8',milk,3.4)+P('M56 117l5 -8h14l5 8',hem)
   }
-  return svg(body + head)
+  const body = P('M44 83C42 91 30 104 30 114Q28 125 50 125H77Q91 125 87 109L81 84Z',hem)+
+    P('M44 83C42 91 30 103 31 113Q33 120 45 120H77Q89 120 87 109L81 84Z',shirt)+applique
+  // A third, front-facing pose for the instant between left and right.
+  // Only the turning puzzle and the completion medal use this drawing.
+  if(!direction) {
+    const mirror = s=>s+'<g transform="translate(120 0) scale(-1 1)">'+s+'</g>'
+    let cheeks = mirror(cheek(29,72,k===5?'#ee7280':blush))
+    let frontFace=mirror(eye(39,k===5?52:57,9.8,11.6,false,k===4))
+    let snout=nose(60,66)+smile(60,76)
+    let before='', after=''
+    let frontSkull=mound
+    switch(k) {
+      case 1:
+        before=mirror(L('M41 45Q41 28 35 14',shade,23)+L('M42 45Q42 28 36 14',fur,22)+L('M42 38L36 14',blush,9))
+        snout=nose(60,67,'#ed666d')+smile(60,76,.88)
+        frontSkull=P('M14 70Q14 62 19 56Q26 30 60 30Q94 30 101 56Q106 62 106 70Q106 95 60 95Q14 95 14 70',shade)+
+          P('M17 68Q17 62 21 56Q27 29 60 29Q93 29 100 56Q105 62 105 68Q105 91 60 91Q17 91 17 68',fur)
+        after=mirror(L('M32 43l7 -2','#cb9982',3))
+        break
+      case 2:
+        after=mirror(P('M20 51L20 23Q20 12 29 17L53 32Z',fur)+P('M27 42L26 27Q26 24 29 25L41 32Z','#ee7153')+
+          P('M20 57Q34 58 32 61L19 63ZM20 68L31 68Q33 71 22 74ZM50 25L56 24Q53 41 50 25',shade))
+        snout=O(60,76,21,14,milk)+nose(60,67,'#904236')+smile(60,76)+
+          mirror(L('M28 71l-16 -2M28 76l-13 4','#954a31',2.5))
+        break
+      case 3:
+        frontSkull=O(60,69,49,27,shade)+O(61,68,48,24,fur)+
+          mirror(O(37,47,23,25,shade)+O(38,47,22.5,25,fur))+
+          P('M24 78Q60 86 96 78Q88 93 60 93Q32 93 24 78','#e6f797')
+        frontFace=mirror(eye(38,47,14.9,16.8))
+        snout=mirror(O(55,65,1.8,2,deep))+L('M37 72Q60 86 83 72',ink,3.2)
+        break
+      case 4:
+        after=mirror(roundEar(29,32,dark,'#61506a')+P('M19 64C21 55 34 41 42 42C58 42 56 62 45 70Q19 84 19 64',dark))
+        cheeks=mirror(cheek(27,77))
+        break
+      case 5:
+        after=mirror(P('M50 25C31 6 7 26 13 46Q20 58 50 25',shade)+P('M36 26Q22 20 19 37Q21 40 36 26','#ed6978'))
+        snout=O(60,68,18,12.5,deep)+O(60,66,18,12,'#ff6f83')+mirror(O(53,67,3.1,4.5,'#9e384e'))+smile(60,82,.8)
+        break
+      default:
+        after=mirror(roundEar(29,32,fur,'#ffbc82'))
+        snout=O(60,74,20,15,'#ffdfb0')+O(60,66,8.6,6,ink)+smile(60,77,.9)
+    }
+    const frontFeet=mirror(L('M47 118L42 127H34',sock,16)+L('M47 116L42 124H34',paw,16))
+    const frontArms=mirror(L('M40 92L25 105',sock,16)+L('M40 92L25 102',paw,16))
+    const bib='<g transform="translate('+(k===2?0:-9)+' 0)">'+applique+'</g>'
+    const front=frontFeet+frontArms+body.replace(applique,bib)+before+frontSkull+after+frontFace+cheeks+snout
+    if(turnFrame)return part('pivot',60,134,front)
+    return '<svg class="pic pal" viewBox="0 0 120 139.2" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">'+front+'</svg>'
+  }
+  const stride = part('frontFoot',75,115,
+    P('M65 114H83L87 121Q101 120 101 129Q101 135 94 135H76Q70 135 69 130Z',sock)+
+    P('M69 117L83 115L87 121Q101 120 101 128Q101 132 94 132H78Q75 132 73 129Z',paw))+
+    part('foot',44,115,P('M37 109L57 116L47 132Q44 137 38 135L23 129Q13 124 21 117Q24 114 32 117Z',sock)+
+      P('M38 111L54 114L44 130Q42 133 38 131L24 125Q16 122 22 117Q25 114 32 117Z',paw))
+  const feet = k===3
+    ? part('frontFoot',75,115,P('M65 117L83 115L87 123C105 119 111 133 99 135H78Q71 135 69 131Z',shade)+
+        P('M66 117L83 115L87 123C102 118 109 132 98 132H79Q74 132 72 129Z',fur)+O(91,124,3.2,2.2,'#acef51'))+
+      part('foot',44,115,P('M38 111L56 116L43 134Q33 138 15 128Q7 121 16 117Q25 115 31 121Z',shade)+
+        P('M38 111L55 116L42 131Q39 134 18 127Q10 123 16 117Q25 115 31 121Z',fur))
+    : k===0||k===4||k===5
+    ? part('frontFoot',75,115,L('M76 118L80 127H90',sock,16)+L('M76 116L80 124H90',paw,16))+
+      part('foot',44,115,L('M44 118L39 127L29 124',sock,16)+L('M44 117L39 124L29 121',paw,16))
+    : stride
+  const farArm = part('farArm',78,95,L('M78 94Q84 104 96 101',sock,16))
+  const arm = part('arm',42,96,L('M43 97Q39 106 29 108',k===1?deep:sock,18)+L('M43 96Q39 103 29 105',paw,17))
+  const poseArm = [6,-6,-10,0,13,-9][k]
+  const sleeve = `<g transform="rotate(${poseArm},43,96)">${arm}</g>`
+  const head = part('head',61,85,rear+skull+near+part('face',76,62,features))
+  const torso = part('torso',60,119,part('tail',37,110,tail)+farArm+body+sleeve+head)
+  return `<svg xmlns="http://www.w3.org/2000/svg" class="pic pal" data-pal="${k}" viewBox="0 0 120 139.2" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round">`+
+    part('shadow',60,133,O(60,133,47,5.3,'#78552930'))+
+    `<g transform="${direction<0?'translate(120 0) scale(-1 1)':'translate(0 0)'}">`+
+    part('body',60,134,feet+torso)+'</g></svg>'
 }
+
 function brand() {
   return `<svg class="brandPic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" stroke="#44362f" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round">
     <path d="M50 40V24M50 30C31 33 25 21 24 13Q43 10 50 30Z" fill="#bada68"/>
@@ -1883,14 +1963,14 @@ function showList() {
   $('summary').innerHTML = '<h2>' + L('错题本 · ' + list.length + ' 题', 'Review · ' + pl(list.length, 'question')) + '</h2><p class="note">' + (list.length ? L('重做原题时请先独立填数。答对后，该题会自动移出。', 'Solve each question independently first. Correct answers are removed automatically.') : L('当前没有错题。可以开始一轮混合挑战。', 'No missed questions yet. Start a Mixed Challenge to test yourself.')) + '</p>' + list.map(({ config: c }) => { let p = problem(c); return '<div class="bar review"><p>' + p.story + ' ' + p.ask + '</p><button onclick="retry(\'' + key(c) + '\')">' + L('再试一次', 'Retry') + '</button></div>' }).join('') + '<div class="wrap"><button class="green" onclick="launch()">' + L('开始混合挑战', 'Start Challenge') + '</button><small>' + (storage ? L('记录保存在当前浏览器中。', 'Saved locally in this browser.') : L('当前浏览器只支持临时记录。', 'Temporary session storage only.')) + '</small></div>'
 }
 function retry(id) { config = { ...record[id].config }; mode = 'review'; start(); window.scrollTo(0, 0) }
-function silence() { speechId++; window.speechSynthesis?.cancel() }
+function silence() { speechId++; stopVoice?.(); window.speechSynthesis?.cancel() }
 $('read').onclick = () => {
   silence(); const id = speechId
   const fail = () => { if (id === speechId) message(L('暂时无法朗读，可以请家人帮忙读题。', 'Speech output is unavailable on this device.'), true) }
   if (!window.speechSynthesis) return fail()
   const speech = new SpeechSynthesisUtterance(q.story + ' ' + q.ask)
   speech.lang = EN ? 'en-US' : 'zh-CN'; speech.rate = .85; speech.onerror = fail
-  speechSynthesis.speak(speech)
+  speakAsMe(speech,$('board'),id)
 }
 function select(id, label, arr, v, fn, parent) {
   const el = document.createElement('select'); el.id = id; el.setAttribute('aria-label', label)
@@ -1975,13 +2055,12 @@ function rects() { return new Map([...document.querySelectorAll('.node')].map(e 
 function animateChange(before) {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
   if (q.turn) {
-    document.querySelectorAll('#board .node .pic').forEach(el => el.animate(
-      [{transform:'scaleX(-1)'},{transform:'scaleX(.03)'},{transform:'scaleX(1)'}],
-      {duration:450,easing:'ease-in-out'}))
+    document.querySelectorAll('#board .node .pal').forEach(pivotPal)
     return
   }
   document.querySelectorAll('.node').forEach(el => {
     const left = before.get(el.dataset.id), dx = left === undefined ? 0 : left - el.getBoundingClientRect().left
+    walkPal(el,dx)
     el.animate([{ transform: 'translate(' + dx + 'px,' + (left === undefined ? '-20px' : '0px') + ')', opacity: left === undefined ? 0 : 1 }, { transform: 'translate(0,0)', opacity: 1 }], { duration: 650, easing: 'ease-out' })
   })
 }
@@ -2038,7 +2117,10 @@ function toggle(i) {
   statusLine()
 }
 function target(i, point = false) { return document.querySelector('[' + (q.arc && !point ? 'data-gap' : 'data-i') + '="' + i + '"]') }
-function success() { solved.add(0); solved.add(1); selected = new Set(q.aim); render() }
+function success() {
+  solved.add(0); solved.add(1); selected = new Set(q.aim); render()
+  if (tab===0) $('board').querySelectorAll('.chosen .pal').forEach(el=>playPal(el,'counted'))
+}
 function check() {
   if (playing) { stop(); phase = 1; draw() }
   stop()
@@ -2062,6 +2144,7 @@ function check() {
       : L('你数出了还要叫几次号。最后一次叫的是谁？', 'You counted how many calls remain. Who gets called on the last one?')
   }
   if (selected.size === q.aim.length) say = L('数量对了，选的位置还要再核对。', 'The total count matches, but check which exact positions are selected. ') + say
+  rethinkPal($('board'))
   message(say, true)
 }
 $('finish').onclick = check
@@ -2086,7 +2169,7 @@ $('demo').onclick = () => {
     steps.push(() => {
       document.querySelectorAll('.hot').forEach(e => e.classList.remove('hot'))
       const el = target(i, point)
-      if (el) { if (cl === 'peach' && q.raised) el.classList.add('raised'); if (cl) el.classList.add(cl); el.classList.add('hot'); bring(el) }
+      if (el) { if (cl === 'peach' && q.raised) el.classList.add('raised'); if (cl) el.classList.add(cl); el.classList.add('hot'); if(cl==='lit')selectMotion(el,true); bring(el) }
       message(s)
     })
   }
@@ -2258,7 +2341,7 @@ function travelRead() {
   silence(); if (!window.speechSynthesis) { tripMessage(L('这台设备暂时不能朗读。', 'Speech is unavailable on this device.'), true); return }
   const clue = !$('tripHint').hidden ? $('tripHint').innerText : $('tripMsg').textContent || $('tripTip').textContent
   const id = speechId, utter = new SpeechSynthesisUtterance(t.ok ? clue : t.p.story + ' ' + t.p.ask + ' ' + clue)
-  utter.lang = EN ? 'en-US' : 'zh-CN'; utter.rate = .85; utter.onerror = () => { if (id === speechId && $('tripMsg')) tripMessage(L('暂时无法朗读，可以请家人帮忙。', 'Speech playback failed.'), true) }; speechSynthesis.speak(utter)
+  utter.lang = EN ? 'en-US' : 'zh-CN'; utter.rate = .85; utter.onerror = () => { if (id === speechId && $('tripMsg')) tripMessage(L('暂时无法朗读，可以请家人帮忙。', 'Speech playback failed.'), true) }; speakAsMe(utter,$('playBox'),id)
 }
 // One persistent game menu. Opening it never resets the puzzle.
 function roundTool(id,icon,caption,fn){
@@ -2347,19 +2430,207 @@ function tripMessage(s, err=false, important=false) {
     $('tripTip').textContent= t.marks.size ? '' : currentTip()
   }
 }
-function selectMotion(el,on){
-  if (!el || !on || matchMedia('(prefers-reduced-motion: reduce)').matches) return
-  const character=el.querySelector('.pic')
-  const blink = character?.querySelector('.eye')
-  if(blink)blink.animate([{scale:'1 1'},{scale:'1 .095'},{scale:'1 1'}],{delay:125,duration:155,easing:'ease-in-out'})
-  if(character) character.animate([
-    {translate:'0 0',scale:'1 1'},
-    {translate:'0 1%',scale:'1.035 .965',offset:.15},
-    {translate:'0 -6%',scale:'.99 1.015',offset:.51},
-    {translate:'0 0',scale:'1.02 .985',offset:.83},
-    {translate:'0 0',scale:'1 1'}
-  ],{duration:365,easing:'ease-in-out'})
+// Values are in the 120-unit drawing, not screen pixels. Each track ends
+// at the rest pose, with no timers and no idle loop while the child counts.
+const stillPals = matchMedia('(prefers-reduced-motion: reduce)')
+function playPal(svg, action, delay=0) {
+  if (!svg || !svg.classList.contains('pal') || svg.closest('.absent') || stillPals.matches) return
+  const k=Number(svg.dataset.pal)
+  const defaultPose='translate(0px,0px) rotate(0deg) scale(1,1)'
+  const interrupted=new Map()
+  for (const a of svg.getAnimations({subtree:true})) {
+    if (a.id==='turn') {a.cancel();continue}
+    if (a.id!=='pal') continue
+    const target=a.effect.target
+    interrupted.set(target,getComputedStyle(target).transform)
+    a.cancel()
+  }
+  const each=(name,fn)=>svg.querySelectorAll('.pa-'+name).forEach(fn)
+  function run(node,frames,duration,wait=0) {
+    node.animate(frames,{id:'pal',duration,delay:delay+wait})
+  }
+  const pose=(x=0,y=0,r=0,sx=1,sy=1)=>`translate(${x}px,${y}px) rotate(${r}deg) scale(${sx},${sy})`
+  function move(name,ms,...keys) {
+    each(name, node=>{
+      const initial=interrupted.get(node)
+      interrupted.delete(node)
+      const terms=[[0,initial && initial!=='none'?initial:defaultPose],...keys,[1,defaultPose]]
+      run(node,terms.map(([offset,transform])=>({offset,transform,easing:'cubic-bezier(.35,0,.32,1)'})),ms)
+    })
+  }
+  function blink(at) {
+    each('open',node=>run(node,[{transform:'scaleY(1)'},{transform:'scaleY(.075)',offset:.48},{transform:'scaleY(1)'}],138,at))
+  }
+  function happyEyes() {
+    const ms=svg.closest('.resolved')?490:310
+    each('open',node=>run(node,[{opacity:1,transform:'scaleY(1)'},{opacity:0,transform:'scaleY(.1)',offset:75/ms},{opacity:0}],ms))
+    each('closed',node=>run(node,[{opacity:0},{opacity:1,offset:74/ms},{opacity:1}],ms))
+  }
+  if (action==='counted') {
+    // Only after the child confirms. The nod follows the counting direction.
+    happyEyes()
+    move('head',256,[.35,pose(0,-3,-5)],[.8,pose(0,3,5)])
+    move('arm',248,[.46,pose(0,0,17)])
+    move('ear',250,[.49,pose(0,0,-9)])
+  } else if (action==='think') {
+    move('head',650,[.35,pose(0,-1,-9)],[.64,pose(0,-1,-9)])
+    move('gaze',620,[.4,pose(-2,-1)],[.64,pose(-2,-1)])
+    blink(40)
+  } else if (action==='off') {
+    move('head',285,[.44,pose(-1,2,3)])
+    blink(8)
+  } else if (action==='on') {
+    // No arm rises above a shoulder. A raised hand is a mathematical clue.
+    move('grin',260,[.42,pose(0,0,0,1.08,1.19)])
+    switch(k) {
+      case 1:
+        move('torso',440,[.21,pose(0,3,2)],[.51,pose(0,-3,-3)],[.8,pose(0,1)])
+        move('ear',625,[.19,pose(0,0,-18)],[.47,pose(0,0,22)],[.72,pose(0,0,-8)],[.87,pose(0,0,3)])
+        move('farEar',552,[.29,pose(0,0,-9)],[.59,pose(0,0,14)],[.8,pose(0,0,-4)])
+        move('foot',435,[.43,pose(0,-1,21)])
+        move('tail',440,[.5,pose(-3,-4)])
+        blink(66)
+        break
+      case 2:
+        move('tail',610,[.16,pose(0,0,-12)],[.47,pose(0,0,23)],[.68,pose(0,0,-6)],[.85,pose(0,0,11)])
+        move('ear',450,[.37,pose(0,0,-14)],[.67,pose(0,0,6)])
+        move('head',525,[.22,pose(0,1,3)],[.57,pose(0,-2,-9)],[.84,pose(0,0,2)])
+        move('arm',460,[.5,pose(0,0,-21)])
+        blink(187)
+        break
+      case 3:
+        move('torso',530,[.22,pose(0,5,0,1.04,.95)],[.45,pose(0,-1,0,.99,1.02)],[.76,pose(0,4,0,1.03,.97)])
+        move('body',530,[.22,pose()],[.49,pose(0,-14,-2)],[.75,pose()],[.9,pose(0,-1)])
+        move('shadow',520,[.21,pose()],[.49,pose(0,0,0,.68,.73)],[.76,pose(0,0,0,1.06,1)])
+        move('foot',460,[.28,pose(0,-4)],[.58,pose(0,0,-20)])
+        move('frontFoot',460,[.28,pose(0,-4)],[.58,pose(0,0,13)])
+        move('arm',470,[.63,pose(0,0,20)])
+        blink(328)
+        break
+      case 4:
+        move('head',640,[.25,pose(-2,1,-10)],[.56,pose(2,0,6)],[.8,pose(0,0,-2)])
+        move('ear',590,[.39,pose(0,-2,0,1.11,1.11)],[.74,pose(0,0,0,.96,.96)])
+        move('arm',580,[.34,pose(0,0,-24)],[.73,pose(0,0,8)])
+        blink(70);blink(291)
+        break
+      case 5:
+        move('snout',530,[.22,pose(0,-3,0,1.08,.92)],[.43,pose()],[.68,pose(0,-3,0,1.08,.92)])
+        move('ear',565,[.28,pose(0,0,23)],[.56,pose(0,0,-10)],[.78,pose(0,0,12)])
+        move('farEar',518,[.34,pose(0,0,-20)],[.76,pose(0,0,7)])
+        move('head',525,[.51,pose(-1,-2,-5)])
+        blink(237)
+        break
+      default:
+        move('torso',545,[.17,pose(0,3,3)],[.47,pose(1,-2,-2)],[.77,pose(0,2,1)])
+        move('head',600,[.24,pose(0,2,5)],[.54,pose(0,-2,-6)],[.8,pose(0,1,2)])
+        move('frontFoot',465,[.41,pose(0,-3,-13)],[.8,pose(0,0,1)])
+        move('arm',480,[.46,pose(0,0,18)])
+        blink(71)
+    }
+  }
+  for(const [node,from] of interrupted) {
+    if(from!=='none') run(node,[{transform:from},{transform:defaultPose}],145)
+  }
 }
+function selectMotion(el,on) {
+  if (!el || stillPals.matches || el.classList.contains('absent')) return
+  const pic=el.querySelector('.pic')
+  if (pic?.classList.contains('pal')) playPal(pic,on?'on':'off')
+  else if (on && pic) pic.animate([{translate:'0 0'},{translate:'0 -5%'},{translate:'0 0'}],{duration:300,easing:'ease-in-out'})
+}
+function rethinkPal(root) {
+  const me=mePal(root)
+  if (me) playPal(me,'think')
+}
+
+// Speech belongs to the narrator tagged "Me". Voices vary in their support
+// for word boundaries. Start with one phrase, then follow actual events.
+let stopVoice=null
+function mePal(root) {
+  return Array.from(root.querySelectorAll('.face:not(.absent) .mark'))
+    .find(mark=>mark.textContent===ME)?.parentElement.querySelector('.pal')
+}
+function speakAsMe(utterance, root, id) {
+  const pal=mePal(root)
+  if (pal && !pal.closest('.resolved') && !stillPals.matches) {
+    const mouth=pal.querySelector('.pa-grin'), smile=pal.querySelector('.pa-smile')
+    let ended=false, last=-Infinity
+    const stop=()=>{
+      ended=true
+      if(stopVoice===stop)stopVoice=null
+      for(const a of pal.getAnimations({subtree:true})) if(a.id==='voice')a.cancel()
+    }
+    stopVoice=stop
+    function phrase(start) {
+      if (ended || speechId!==id || !pal.isConnected || stillPals.matches) return stop()
+      const now=performance.now()
+      if (now-last<165) return
+      last=now
+      const duration=start?580:246, beats=start?[.12,.9,.34,1,.2,.72,.08]:[.12,.8,.22]
+      const opt={duration,id:'voice'}
+      smile.animate([{opacity:0},{opacity:0}],opt)
+      mouth.animate(beats.map(y=>({opacity:1,transform:'scale('+(.72+y*.29)+','+y+')',easing:'ease-in-out'})),opt)
+      if(start)pal.querySelector('.pa-head').animate(
+        [{transform:'rotate(0deg)'},{transform:'rotate(-5deg)'},{transform:'rotate(0deg)'}],
+        {...opt,easing:'ease-in-out'})
+    }
+    utterance.onstart=()=>phrase(true)
+    utterance.onboundary=()=>phrase(false)
+    utterance.onend=stop
+    const onError=utterance.onerror
+    utterance.onerror=e=>{stop();onError?.(e)}
+  }
+  window.speechSynthesis.speak(utterance)
+}
+stillPals.addEventListener('change',()=>{
+  if (!stillPals.matches) return
+  stopVoice?.()
+  document.querySelectorAll('.pal').forEach(svg=>svg.getAnimations({subtree:true}).forEach(a=>a.cancel()))
+})
+
+// The feet pivot in the same slot. Change pose twice, never flattening
+// the animal into a paper-thin line or flipping the ticket with it.
+function pivotPal(svg) {
+  if (!svg || stillPals.matches) return
+  const body=svg.querySelector('.pa-body')
+  svg.insertAdjacentHTML('beforeend',queuePal(Number(svg.dataset.pal),0,true))
+  const front=svg.querySelector('.pa-pivot')
+  const opts={id:'turn',duration:560}
+  const ease='cubic-bezier(.4,0,.3,1)'
+  const mid=front.animate([
+    {opacity:0,offset:0},
+    {opacity:0,offset:.32},
+    {opacity:1,offset:.32,transform:'translateY(-4px) rotate(-3deg)',easing:ease},
+    {opacity:1,offset:.49,transform:'translateY(-7px) rotate(0deg)',easing:ease},
+    {opacity:1,offset:.65,transform:'translateY(-4px) rotate(3deg)'},
+    {opacity:0,offset:.65},
+    {opacity:0}
+  ],opts)
+  body.animate([
+    {transform:'scaleX(-1)',opacity:1},
+    {transform:'translateY(3px) scale(-1.02,.97)',opacity:1,offset:.17,easing:ease},
+    {transform:'translateY(-4px) scaleX(-.96)',opacity:1,offset:.32},
+    {opacity:0,offset:.32},
+    {opacity:0,offset:.65},
+    {transform:'translateY(-4px) scaleX(.96)',opacity:1,offset:.65,easing:ease},
+    {transform:'translateY(1px) scale(1.02,.98)',opacity:1,offset:.82,easing:ease},
+    {transform:'scaleX(1)',opacity:1}
+  ],opts)
+  const face=svg.querySelector('.pa-face')
+  const shift=Number(svg.dataset.pal)===3?2:9
+  face.animate([{transform:'translateX(0)'},{transform:'translateX(-'+shift+'px)',offset:.32},
+    {transform:'translateX(-'+shift+'px)',offset:.65},{transform:'translateX(0)'}],opts)
+  mid.onfinish=mid.oncancel=()=>front.remove()
+}
+function walkPal(node,dx) {
+  const pal=node.querySelector('.pal')
+  if(!pal||Math.abs(dx)<4||node.querySelector('.absent'))return
+  const timing={duration:310,iterations:2,easing:'ease-in-out',id:'walk'}
+  pal.querySelector('.pa-foot').animate([{transform:'translateY(0)'},{transform:'translateY(-7px) rotate(13deg)'},{transform:'translateY(0)'}],timing)
+  pal.querySelector('.pa-frontFoot').animate([{transform:'translateY(0)'},{transform:'translateY(-6px) rotate(-15deg)'},{transform:'translateY(0)'}],{...timing,delay:132})
+  pal.querySelector('.pa-torso').animate([{transform:'translateY(0)'},{transform:'translateY(-3px) rotate(-2deg)'},{transform:'translateY(0)'}],timing)
+}
+
 // Keep the coordinates fixed when an animal is represented by a dot.
 // The reader can repeat the mapping without changing the answer.
 function toDots(){
@@ -2372,6 +2643,7 @@ function toDots(){
     scene.getAnimations({subtree:true}).forEach(anim=>anim.cancel())
     scene.classList.remove('reveal')
     void scene.offsetWidth
+    scene.style.setProperty('--settle',380+(faces.length-1)*Math.min(95,500/faces.length)+'ms')
     scene.classList.add('reveal')
   }
   for(const [n,el] of faces.entries()){
@@ -2382,9 +2654,17 @@ function toDots(){
     if(reduce)continue
     const delay=(back?faces.length-i:n)*Math.min(95,500/faces.length)
 
-    const y=el.querySelector('.none') ? 0 : (el.clientHeight-animal.clientHeight)/2
-    animal.animate([{opacity:1,transform:'translateY(0) scale(1)'},{opacity:1,transform:'translateY(-2%) scale(.94)',offset:.25},{opacity:0,transform:'translateY('+y+'px) scale(.14)'}],{duration:440,delay,easing:'ease-in-out',fill:'backwards'})
-    dot.animate([{opacity:0,scale:'.34'},{opacity:1,scale:'1.08',offset:.78},{opacity:1,scale:'1'}],{duration:260,delay:delay+308,fill:'backwards'})
+    const counted=el.classList.contains('chosen')
+    if(counted)playPal(animal,'counted',delay)
+    const from=animal.getBoundingClientRect(), to=dot.getBoundingClientRect()
+    const y=(to.top+to.bottom-from.top-from.bottom)/2
+    animal.animate([
+      {opacity:1,transform:'translateY(0) scale(1)'},
+      {opacity:1,transform:'translateY(0) scale(1)',offset:.4},
+      {opacity:.93,transform:'translateY('+y*.68+'px) scale(.52)',offset:.79},
+      {opacity:0,transform:'translateY('+y+'px) scale(.17)'}
+    ],{duration:490,delay,easing:'ease-in-out',fill:'backwards'})
+    dot.animate([{opacity:0,scale:'.34'},{opacity:1,scale:'1.08',offset:.77},{opacity:1,scale:'1'}],{duration:255,delay:delay+334,fill:'backwards'})
   }
 }
 function countFeedback(){
@@ -2588,7 +2868,7 @@ function tripCheck() {
   $('tripHint').hidden=true; t.help=0; $('helpBtn').innerHTML=I('help'); $('helpBtn').classList.add('roundTool'); $('helpBtn').title=L('帮帮我','Hint'); $('helpBtn').setAttribute('aria-label',$('helpBtn').title)
   silence()
   const { task, p, c, marks, paint } = t
-  function fail(msg) { t.err++; tripMessage(msg, true); if (t.err >= 2) $('helpBtn').style.background = '#ffefbf' }
+  function fail(msg) { t.err++; if(task==='count') rethinkPal($('playBox')); tripMessage(msg, true); if (t.err >= 2) $('helpBtn').style.background = '#ffefbf' }
   if (task === 'count' || task === 'draw') {
     if (task === 'draw' && (paint === 'build' || paint === 'trace')) {
       if (t.n !== drawN()) { fail((t.n < drawN() ? L('圆圈数量偏少。', 'Too few dots. ') : L('圆圈数量偏多。', 'Too many dots. ')) + (paint === 'trace' ? L('每只小动物下面都要画一个圈。', 'Place one dot under each character.') : p.tip)); return }
@@ -2756,7 +3036,7 @@ function together() {
     const action = el.dataset.tg
     if (action === 'flip' && chosen.size) { revealed = !revealed; paint(); if (revealed) $('tgBack').scrollIntoView({ block: 'nearest' }); return }
     revealed = false
-    if (el.hasAttribute('data-seat')) { const n = +el.dataset.seat; chosen.has(n) ? chosen.delete(n) : chosen.add(n) }
+    if (el.hasAttribute('data-seat')) { const n = +el.dataset.seat; chosen.has(n) ? chosen.delete(n) : chosen.add(n); selectMotion(el,chosen.has(n)) }
     else {
       chosen.clear()
       if (action === 'left' || action === 'right') { for (let i = first + (action === 'right' ? 1 : 0); i < last + (action === 'right' ? 1 : 0); i++) chosen.add(i) }
