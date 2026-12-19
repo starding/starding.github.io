@@ -181,6 +181,230 @@ header{flex-wrap:wrap;gap:10px;justify-content:center;padding:11px 0}.brand{widt
 @view-transition{navigation:auto}
 @media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}
 
+/* Keep the reader's left and right separate from the direction of the line. */
+.line.turned{flex-direction:row-reverse}
+.flat .line.turned .node:not(:last-child):before{left:-50%}
+.legend:empty{display:none}
+.flowGuide{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;width:94%;margin:auto;gap:6px;font-weight:750;font-size:16px;color:#23594c;line-height:1.4;padding:0 0 .75em}
+.flowGuide>span:first-child{justify-self:start}
+.flowGuide>span:last-child{justify-self:end}
+.flowGuide>span:not(.flowCue){padding:.18em .7em;border-radius:2em;background:#ffffffe0;box-shadow:0 2px #52734822}
+.flowCue{display:flex;align-items:center;gap:.65em;color:#194f42}
+.flowArrow{display:block;position:relative;height:.18em;width:clamp(32px,8vw,6em);background:currentColor;border-radius:1em}
+.flowArrow:after{content:'';position:absolute;border:solid currentColor;border-width:.18em .18em 0 0;top:50%;right:0;width:.56em;height:.56em;transform:translateY(-50%) rotate(45deg);border-radius:.09em}
+.flowArrow.west{transform:rotate(180deg)}
+.flowGuide.both .flowArrow{width:clamp(16px,4vw,3em)}
+.node .face{touch-action:manipulation}
+#stage .legend:has(button){padding-top:4px}
+#stage .legend:has(button) button{min-width:4.4em}
+@media(max-width:600px){
+ .flowGuide{width:95%;font-size:14px;padding-bottom:12px;gap:0}
+ .flowGuide>span:not(.flowCue){padding:4px 9px}
+ .flowCue{gap:.44em}
+ .flowArrow{width:2.3em}
+ .line .face .pic{width:92%}
+ .tPlay .line .pic{max-width:112px}
+ .travelTask .question p{font-size:19px;line-height:1.45}
+ .travelTask .question h1{font-size:23px;line-height:1.4}
+ .travelTask .guideBox{font-size:16px}
+ .tPlay .line:not(.dotOnly){min-height:202px}
+ .tPlay .mark{font-size:14px}
+ .travelTask .tControl .gold,.travelTask .tControl .green{font-size:17px;min-height:46px}
+ .travelTask .tControl .counter,.tControl .msg{font-size:16px}
+ #stage .legend button,.tripBar>button,.travelTask .topline button{min-height:41px}
+ .opts{min-width:0}
+ .opts:has(#scene){display:flex;flex:1;min-width:0;gap:5px;flex-wrap:nowrap}
+ .opts:has(#scene) select{width:auto;max-width:54%;min-width:0;text-overflow:ellipsis;padding-right:2px}
+ .opts:has(#scene) #kind{flex:1 1 auto}
+ .topline:has(#scene) #read span{display:none}
+ .topline:has(#scene) #read{min-width:39px;min-height:39px}
+ .tPlay .booth~.mark{font-size:12px}
+ .flowGuide.both .flowArrow{width:1.15em}
+ .tPlay .dotOnly{height:130px}
+}
+@media(min-width:821px){
+ :root{--u:clamp(1px,min(.087vw,.122dvh),2.8px);--body:calc(18 * var(--u));--sheet: min(93vw,max(1100px,210dvh));--dot:calc(39 * var(--u))}
+ header,main,#journey,.familyBar{width:var(--sheet)}
+ body{font-size:calc(16 * var(--u))}
+ header{padding:calc(12 * var(--u)) 0}
+ .brand{font-size:calc(25 * var(--u))}
+ .brandPic{width:calc(43 * var(--u));height:calc(43 * var(--u))}
+ .brand small{font-size:calc(12 * var(--u))}
+ .ico{width:1.2em;height:1.2em}
+ .familyBar{margin:-3px auto calc(9 * var(--u))}
+ .familyBar a,.familyBar button{font-size:calc(14 * var(--u))}
+ .familyBar button{padding:6px 8px}
+ .familyBar .langLink{font-size:calc(13 * var(--u))}
+ .travelTask{max-width:none}
+ .journeyHome{grid-template-columns:clamp(225px,19vw,calc(290 * var(--u))) minmax(0,1fr);gap:calc(20 * var(--u))}
+ .travelRail .bar{font-size:var(--body)}
+ .travelRail button{font-size:calc(17 * var(--u));padding:calc(6 * var(--u)) 10px;gap:calc(10 * var(--u));margin:1px 0}
+ .travelRail small,.tierHead,.tierBadge,.stampMeter small,.underMap small,aside small{font-size:calc(14 * var(--u))}
+ .travelRail .pennant{width:calc(31 * var(--u));height:calc(31 * var(--u));flex:none;font-size:calc(16 * var(--u))}
+ .pathHead{padding:calc(14 * var(--u)) calc(26 * var(--u))}
+ .pathHead h1{font-size:calc(30 * var(--u))}
+ .pathHead p,.tripFoot p,.pathScene .meadow,.stampMeter b,.chapterLabel{font-size:calc(17 * var(--u))}
+ .pathScene{height:clamp(300px,43dvh,1040px)}
+ .pathScene .meadow{top:calc(14 * var(--u));left:calc(18 * var(--u))}
+ .pathScene .level{width:calc(68 * var(--u));height:calc(61 * var(--u));font-size:calc(26 * var(--u))}
+ .pathScene .level .pic{width:calc(66 * var(--u))}
+ .pathScene .sceneProp{width:calc(92 * var(--u))}
+ .tripFoot{padding:calc(15 * var(--u)) calc(26 * var(--u))}
+ .tripFoot .gold,.tControl .green,.tControl .gold{font-size:calc(21 * var(--u));padding:.52em 1.38em;border-radius:.72em}
+ .tripFoot h2{font-size:calc(23 * var(--u))}
+ .underMap button{font-size:calc(15 * var(--u))}
+ .underMap{padding:calc(10 * var(--u)) 1px}
+ main{grid-template-columns:clamp(206px,17vw,calc(258 * var(--u))) minmax(0,1fr);gap:calc(18 * var(--u))}
+ .tile{width:calc(39 * var(--u));height:calc(39 * var(--u))}
+ .tile svg{width:89%;height:89%}
+ aside button{font-size:calc(17 * var(--u));padding:calc(9 * var(--u)) 10px}
+ aside .guide button,#switches button,#switches select,#family,#config label{font-size:calc(15 * var(--u))}
+ .panel,.pathPanel{border-radius:calc(22 * var(--u))}
+ .travelTask .tripBar{margin:1px 4px calc(10 * var(--u))}
+ .tripBar button,.travelTask .topline button,.opts select,.opts button,#view button,#read,.sub,#stage .legend button{font-size:calc(16 * var(--u));padding:.43em .8em}
+ .railProgress{max-width:min(43%,calc(450 * var(--u)))}
+ .railProgress small,.travelTask .tripPill{font-size:calc(17 * var(--u))}
+ .travelTask .topline,.topline{padding:calc(13 * var(--u)) calc(26 * var(--u)) 0}
+ .travelTask .question,.question{padding:calc(9 * var(--u)) calc(28 * var(--u)) calc(13 * var(--u))}
+ .travelTask .question p,.question p{font-size:calc(25 * var(--u));line-height:1.42;margin-bottom:.2em}
+ .travelTask .question h1,.question h1{font-size:calc(32 * var(--u));line-height:1.34}
+ .travelTask .guideBox{font-size:calc(20 * var(--u));padding:calc(8 * var(--u)) calc(25 * var(--u));gap:.7em}
+ .guideBox .pic{width:calc(32 * var(--u))}
+ #stage .tools{padding:calc(12 * var(--u)) calc(21 * var(--u)) 0}
+ .tPlay .line,.line{min-height:calc(262 * var(--u));padding:calc(60 * var(--u)) 3% calc(17 * var(--u))}
+ .line .node{max-width:calc(231 * var(--u))}
+ .line .face{gap:calc(8 * var(--u))}
+ .line .face .pic,.tPlay .pic{width:86%;max-width:calc(139 * var(--u))}
+ .tPlay .line .face .pic{max-width:calc(146 * var(--u))}
+ .line .bubble{min-width:var(--dot);height:var(--dot);font-size:calc(23 * var(--u))}
+ .line .none,.flat .line .none,.grow .line .none{width:var(--dot);min-width:var(--dot);height:var(--dot)}
+ .flat .line,.tPlay .dotOnly{min-height:calc(177 * var(--u));height:auto;padding:calc(78 * var(--u)) 3% calc(48 * var(--u))}
+ .flat .line .node:not(:last-child):before,.grow .line .node:not(:last-child):before,.tPlay .dotOnly .node:not(:last-child):before{bottom:calc(var(--dot)/2 - 2px)}
+ .line .mark{font-size:calc(18 * var(--u));line-height:1.5;padding:.18em .6em}
+ .line .chosen .bubble:after,.line .none:after{font-size:calc(22 * var(--u))!important}
+ .flowGuide{font-size:calc(19 * var(--u));padding-bottom:.75em}
+ .legend,.tPlay .legend{font-size:calc(16 * var(--u))}
+ .gap .line{padding-bottom:calc(74 * var(--u))}
+ .line .arc{width:min(86%,calc(62 * var(--u)));height:calc(42 * var(--u));font-size:calc(23 * var(--u))}
+ #interaction,.tControl{padding:calc(14 * var(--u)) calc(25 * var(--u)) calc(17 * var(--u))}
+ #hint,#counter,.foot button,.tControl .msg,.tControl .counter,.tControl #tripClear,.tipsBox,.paper .drawTools,.paper .drawTools button,.scratch summary,.scratch button{font-size:var(--body)}
+ .tControl .msg{line-height:1.45;margin-bottom:.5em}
+ .tripMath{padding:calc(16 * var(--u))}
+ .tripMath .mathKeys,.keys{max-width:calc(830 * var(--u));gap:calc(9 * var(--u));margin-top:calc(16 * var(--u))}
+ .tripMath .mathKeys button,.keys button,.expr,.write,.tripMath .partial{font-size:calc(26 * var(--u));padding:.28em .1em}
+ .tripMath .bar>button,.tripMath .partial .hole,#digits{min-width:calc(76 * var(--u));font-size:calc(30 * var(--u));padding:.25em .52em}
+ .tripMath .partial .hole{min-width:1.75em}
+ .tripMath .bar>button.edit:after{height:1em}
+ .travelTask .paper{padding:calc(12 * var(--u))}
+ .drawSheet:not(.wheel){width:94%;min-height:calc(192 * var(--u));padding:calc(66 * var(--u)) 0}
+ .drawSheet .position{max-width:calc(152 * var(--u));height:calc(70 * var(--u))}
+ .drawSheet .cue,.drawSheet .spot{font-size:calc(23 * var(--u))}
+ .drawSheet .spot{width:min(85%,calc(60 * var(--u)))}
+ .drawSheet .tagTxt{bottom:calc(50% + 38 * var(--u));font-size:var(--body)}
+ .drawSheet .bridge{top:calc(50% + 36 * var(--u));height:calc(47 * var(--u));width:min(92%,calc(62 * var(--u)));font-size:calc(24 * var(--u))}
+ .drawSheet .position .pic{max-width:calc(85 * var(--u));bottom:calc(74 * var(--u))}
+ .drawSheet:has(.position .pic){margin-top:calc(64 * var(--u))}
+ .drawSheet.wheel{width:min(82%,calc(278 * var(--u)))}
+ .savedDrawing small,.tripMath .previous{font-size:var(--body)}
+ .drawingLine .miniDot{width:calc(38 * var(--u));height:calc(38 * var(--u));font-size:calc(19 * var(--u))}
+ .drawingLine i{width:calc(55 * var(--u))}
+ .scratch canvas{height:clamp(176px,25dvh,440px)}
+ .travelTask .firstEq{font-size:calc(27 * var(--u))}
+ dialog{width:min(94vw,calc(590 * var(--u)));font-size:calc(17 * var(--u))}
+ dialog h2{font-size:calc(22 * var(--u))}
+ .together .tg-row button{max-width:calc(87 * var(--u))}
+ .together .tg-row button b{width:min(92%,calc(40 * var(--u)));font-size:var(--body)}
+ .together .tg-top button,.together .tg-row button span{font-size:calc(15 * var(--u))}
+}
+@media(min-width:821px) and (max-height:860px){
+ header{padding:7px 0}
+ .travelTask .tripBar{margin-bottom:7px}
+ .travelTask .topline{padding-top:10px}
+ .travelTask .question,.question{padding-top:4px;padding-bottom:10px}
+ .travelTask .guideBox{padding-block:6px}
+ .line:not(.dotOnly),.tPlay .line:not(.dotOnly){min-height:230px}
+ .line .face .pic,.tPlay .line .face .pic{max-width:clamp(97px,16dvh,138px)}
+ .tControl,#interaction{padding-block:10px 12px}
+ .tControl .msg{margin-bottom:4px}
+ .travelRail button{padding-block:4px}
+ .pathScene{height:39dvh}
+ .pathHead{padding-block:10px}
+ .tripFoot{padding-block:12px}
+ #journey{padding-bottom:10px}
+ .familyBar{margin-bottom:5px}
+ .familyBar button{padding-block:4px}
+ .underMap{padding:4px}
+}
+@media(min-width:821px) and (max-width:1030px){
+ .journeyHome,main{grid-template-columns:186px minmax(0,1fr);gap:12px}
+ .travelRail button,aside button{font-size:15px;gap:6px;padding-inline:4px}
+ .travelRail small,aside small{font-size:12px}
+ .pathScene .level{width:54px;height:49px}
+}
+#journey .firstEq{padding:.35em;text-align:center;color:var(--green);background:#f2faf6;font-weight:750}
+.land circle{display:none}
+.land::after{content:'';position:absolute;inset:13% 10% auto auto;width:min(7%,7.8dvh);aspect-ratio:1;border-radius:50%;background:#ffdb72;box-shadow:0 0 0 min(.75vw,1dvh) #fff1b9b0;z-index:-1}
+@media(min-width:821px){
+ body.travelling:has(.travelTask),body:not(.travelling){display:flex;flex-direction:column}
+ body.travelling:has(.travelTask) .familyBar,body:not(.travelling) .familyBar{order:3;margin:10px auto}
+ body.travelling:has(.travelTask) #journey,main{padding-bottom:8px}
+ .travelTask .tControl{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:1em}
+ .tControl .bar{display:contents}
+ .tControl .msg{grid-area:1/2;margin:0;text-align:center}
+ .tControl .row{grid-area:1/1}
+ .tControl .bar>button{grid-area:1/3}
+ .tripMath .mathKeys button{min-height:2.05em}
+ .travelTask .topline{padding-top:calc(9 * var(--u))}
+ .travelTask .question{padding-top:calc(4 * var(--u))}
+ .tPlay .line:not(.dotOnly){padding-top:calc(53 * var(--u))}
+ .tPlay .line:has(.booth),.line:has(.booth){padding-top:max(72px,calc(60 * var(--u)))}
+ .line .booth~.mark{bottom:calc(100% + 24px)}
+ .line .mark{padding:.1em .55em}
+ .travelTask .question strong{font-size:1.06em}
+ .pathScene .meadow{left:auto;right:14px}
+ .tPlay .legend,.legend{padding-bottom:8px}
+ .drawSheet:has(.position .pic){min-height:calc(160 * var(--u));padding-block:calc(50 * var(--u)) calc(28 * var(--u))}
+ .drawSheet:has(.position .pic)::before{top:calc(50% + 11 * var(--u))}
+}
+@media(max-height:800px) and (min-width:821px){
+ .tPlay .line:has(.booth),.line:has(.booth){padding-top:63px}
+ .legend{padding-bottom:6px}
+ .tPlay .line,.line{padding-bottom:13px}
+ .tPlay .line .face .pic,.line .face .pic{max-width:clamp(96px,15.6dvh,132px)}
+ #stage .tools{padding-top:7px}
+ .tripFoot p{margin-top:0}
+}
+@media(max-width:820px){
+ body.travelling:has(.travelTask){display:flex;flex-direction:column}
+ body.travelling:has(.travelTask) .familyBar{order:3;margin:7px auto}
+ body.travelling:has(.travelTask) #journey{padding-bottom:5px}
+}
+@media(min-width:821px) and (max-height:755px){
+ .travelTask .topline{padding-top:4px}
+ .travelTask .question{padding-bottom:6px}
+ .travelTask .guideBox{padding-block:4px}
+ .travelTask .tripBar{margin-bottom:3px}
+ .travelTask .tripMath{padding-block:8px}
+ .travelTask .tripMath .mathKeys{margin-top:10px;gap:6px}
+ .travelTask .paper{padding-block:8px}
+ .travelTask .drawSheet.wheel{width:min(82%,240px)}
+ .travelTask .tControl{padding-block:6px}
+ .tPlay .line:not(.dotOnly){min-height:207px}
+ .tPlay .line,.tPlay .legend,.tPlay .flowGuide{padding-bottom:4px}
+}
+@media(max-width:600px){
+ html[lang="en"] body:has(.travelTask) .tripMath{padding-block:8px}
+ html[lang="en"] .travelTask .mathKeys{gap:5px;margin-top:9px}
+ html[lang="en"] .travelTask .mathKeys button{padding-block:6px;min-height:45px}
+ html[lang="en"] .travelTask .drawSheet.wheel{width:min(82%,218px);margin-block:7px}
+ html[lang="en"] .travelTask .tControl{padding-block:8px}
+ html[lang="en"] .travelTask .guideBox{padding-block:6px}
+ html[lang="en"] .question{padding-block:5px}
+ html[lang="en"] #interaction{padding-block:8px}
+ html[lang="en"] #stage .tools{padding-block:6px 0}
+ html[lang="en"] #stage .flowGuide{padding-bottom:6px}
+}
+
 </style></head>
 <body>
 <header><div class="brand"><span id="logo"></span><div><span id="brandName">排排看</span><small id="brandSub">一年级数学练习</small></div></div><nav id="nav"></nav></header>
@@ -208,7 +432,7 @@ header{flex-wrap:wrap;gap:10px;justify-content:center;padding:11px 0}.brand{widt
 <dialog id="modal"><div class="bar"><h2 id="modalTitle"></h2><button id="closeModal" onclick="$('modal').close()" aria-label="关闭">✕</button></div><div id="modalBody"></div></dialog>
 <script>
 
-function pic(kind, i = 0, uid) {
+function pic(kind, i = 0, uid, facing = 0) {
   const ink = '#493835', milk = '#fff8e8', pink = '#f59387', mint = '#55b79c'
   const path = (d, color = 'none', stroke = ink, w = 3.6) =>
     `<path d="${d}" fill="${color}" stroke="${stroke}" stroke-width="${w}"/>`
@@ -254,6 +478,79 @@ function pic(kind, i = 0, uid) {
     dot(50,42,36,36,mint,ink) + dot(50,42,30,30,milk) +
     pair(box(35,53,8,10,3,ink)) + box(31,21,38,36,7,'#ffcd63') +
     box(36,27,28,15,3,'#a9e6f3') + pair(dot(39,50,3,3,ink)))
+  // Side views have one leading foot, a trailing arm and a distinct profile.
+  if (kind === 'animal' && facing) {
+    const animal = ((i % 6) + 6) % 6
+    const fur = ['#ce9161', '#fff9f2', '#ffbd59', '#93cf78', '#fffdfa', '#ffb7ad'][animal]
+    const paw = animal === 4 ? '#574746' : fur
+    const cloth = ['#f6bd4d', '#f18383', '#52b0bf', '#ff9e61', '#ad9ddd', '#54bca4'][animal]
+    const seam = (d, color = ink, w = 3) => path(d, 'none', color, w)
+    const eye = (x, y) => dot(x, y, 4.6, 6.1, ink) + dot(x + 1, y - 2.5, 1.6, 1.6, '#fff')
+    const blush = (x, y) => dot(x, y, 8, 4.5, animal === 5 ? '#f07977' : pink)
+    const round = path('M16 50C17 29 34 18 53 18C72 18 84 29 85 46C91 48 94 54 92 61C90 71 77 78 53 78C27 78 15 67 16 50Z', fur)
+    const muzzle = tint('M57 69Q60 49 82 48C95 48 93 66 77 71Q64 76 57 69Z', milk) +
+      dot(87, 51, 6.4, 4.5, ink) + seam('M85 54Q84 66 74 61')
+    let tail = '', trim = '', face = ''
+    switch (animal) {
+      case 0:
+        tail = dot(24, 91, 8, 8, fur, ink)
+        trim = seam('M57 76L55 91', milk, 5) + dot(55, 92, 3, 3, ink) + box(53, 96, 12, 4, 2, '#dd8939', 'none')
+        face = dot(65, 26, 13, 14, fur, ink) + round +
+          path('M21 42C2 29 16 6 34 13Q43 15 44 25', fur) + dot(28, 27, 8, 8, '#945742') +
+          eye(65, 45) + blush(51, 58) + muzzle
+        break
+      case 1:
+        tail = dot(20, 91, 11, 11, milk, ink)
+        trim = tint('M58 98C39 85 53 79 58 87C64 79 78 85 58 98Z', milk)
+        face = path('M44 30C16 4 42 -11 61 26Z', '#f0ddcd') +
+          path('M28 36C-2 12 22 -11 43 27C68 21 83 31 85 47C98 60 84 79 54 79C17 79 9 56 28 36Z', fur) +
+          seam('M24 15Q31 20 35 30', '#f6a5a4', 6.6) + eye(66, 49) + blush(51, 61) +
+          dot(85, 53, 4.7, 3.5, '#e57e82') + seam('M84 58Q82 67 73 63')
+        break
+      case 2:
+        tail = path('M31 91Q16 93 15 78C14 69 3 70 4 80Q6 104 32 102Z', fur) +
+          seam('M7 87L14 84M13 95L19 90', '#ce7037', 3.6)
+        trim = seam('M33 86H68M34 94H68', milk, 4)
+        face = path('M48 24L67 9Q72 6 74 13L78 40Z', '#ee9846') +
+          path('M17 43L19 14Q20 7 26 10L45 23Q78 16 84 46C102 61 81 80 53 78C20 78 9 62 17 43Z', fur) +
+          tint('M24 19L37 28L23 35Z', pink) + seam('M53 25L55 33M64 26L65 31M19 47L27 48M19 55L24 55', '#d87b37', 4.6) +
+          eye(66, 45) + blush(49, 57) + muzzle +
+          seam('M60 58L43 54M61 63L44 65M87 58L96 57M87 62L95 66', ink, 2.4)
+        break
+      case 3:
+        trim = tint('M46 77L56 88L66 77Z', milk) + dot(57, 94, 3.2, 3.2, ink)
+        face = path('M15 52Q15 37 33 31C36 8 70 7 75 33Q78 39 77 43Q96 45 94 56C93 74 70 79 49 78Q14 76 15 52Z', fur) +
+          tint('M33 68Q75 68 90 56Q90 73 52 74Q40 74 33 68Z', '#ddf6a6') +
+          dot(57, 36, 14, 14, milk) + eye(63, 36) + dot(84, 50, 2.2, 2, ink) + blush(39, 55) +
+          seam('M53 58Q65 70 92 56', ink, 3.5)
+        break
+      case 4:
+        tail = dot(24, 91, 8.5, 8.5, fur, ink)
+        trim = tint('M57 80L60 86L67 87L62 92L63 99L57 95L51 99L52 92L47 87L54 86Z', '#fff6a6')
+        face = dot(65, 25, 14, 14, paw, ink) + round + dot(25, 26, 15, 15, paw, ink) +
+          tint('M47 52C48 43 56 34 65 34C83 35 72 60 54 60Q46 59 47 52Z', paw) +
+          dot(64, 46, 6.1, 7.1, milk) + dot(66, 46, 4, 5.2, ink) + blush(48, 63) +
+          dot(88, 51, 6.3, 4.3, ink) + seam('M85 54Q84 66 74 61')
+        break
+      case 5:
+        tail = seam('M31 95C14 101 7 88 17 87C27 85 17 102 6 91', ink, 7.5) +
+          seam('M31 95C14 101 7 88 17 87C27 85 17 102 6 91', fur, 3.1)
+        trim = seam('M52 75L51 101', milk, 4.8) + dot(60, 91, 3.8, 3.8, '#ffe478')
+        face = path('M50 23Q73 0 73 36Z', '#fd9594') + round +
+          path('M38 22Q14 2 10 32Q10 51 23 44Z', '#f78e8f') +
+          tint('M17 26Q19 17 30 23L17 38Z', pink) + eye(61, 46) + blush(45, 58) +
+          dot(84, 55, 12, 10.5, '#ff9291', ink, 3) + dot(83, 55, 2.2, 3.9, ink) +
+          dot(91, 55, 2, 3.6, ink) + seam('M62 63Q66 70 74 66')
+    }
+    const stride = path('M29 92L20 101Q16 105 22 109L30 113Q35 115 39 111L48 99Z', paw) +
+      path('M47 98L54 108Q56 112 63 112L76 110Q83 108 80 102Q78 98 68 100L62 92Z', paw) +
+      path('M61 74Q68 81 77 79C88 77 90 91 78 93L62 94Z', paw)
+    const body = path('M37 68H58Q70 77 70 96Q71 104 61 104H35Q23 104 26 93Q29 77 37 68Z', cloth) +
+      trim + path('M33 79L24 88C17 98 31 104 38 95L44 86', paw)
+    const animalArt = tail + stride + body + face
+    return svg(facing < 0 ? '<g transform="translate(100 0) scale(-1 1)">' + animalArt + '</g>' : animalArt)
+  }
+
   const k = i % 6
   const fur = ['#ce9161', '#fff9f2', '#ffbd59', '#93cf78', '#fffdfa', '#ffb7ad'][k]
   const paw = k === 4 ? '#574746' : fur
@@ -385,7 +682,96 @@ const groups = EN ? [
 const seq = (a, b) => Array.from({ length: Math.max(0, b - a + 1) }, (_, i) => a + i)
 const clamp = (a, x, b) => Math.max(a, Math.min(x, b))
 const pick = n => Math.floor(Math.random() * n)
-const fresh = g => ({ g, k: 0, sc: 0, x: [12, 7, 8, 2, 7, 3, 5][g], y: [18, 3, 4, 6, 4, 8, 0][g], z: [0, 0, 0, 8, 2, 0, 0][g] })
+const fresh = g => ({ g, k: 0, sc: 0, x: [12, 7, 8, 2, 7, 3, 5][g], y: [18, 3, 4, 6, 3, 8, 0][g], z: [0, 0, 0, 8, 2, 0, 0][g] })
+
+// A row uses the viewer's left and right. In a queue, rank 1 is at the front.
+// Changing the counting origin never turns a character around.
+const canChooseAxis = g => g >= 1 && g <= 3
+const isRow = c => canChooseAxis(c.g) && c.sc !== 1
+const queueLabels = groups.map(g=>g[2])
+const rowLabels = EN ? [
+  [], ['On my left','On my right','Count from left','Count from right','Change to right','Change to left','Leftmost group','Nth from left','Rightmost group','Nth from right'],
+  ['Left and right','Count both ways','Left rank and right side','Left side and right rank','How many on the right','How many on the left','In the middle'],
+  ['People between','Find the one on the right','Find the one on the left','Nth to the right','Total from both sides','Count from both sides','Reverse positions','Positions apart']
+] : [
+  [], ['左边有几个','右边有几个','从左数第几','从右数第几','换到右边数','换到左边数','左边几个举手','左起第几个举手','右边几个举手','右起第几个举手'],
+  ['左边和右边','左右各数一次','从左数与右边','左边与从右数','求右边人数','求左边人数','我在正中间'],
+  ['中间几人','往右找','往左找','右边第几个','两边求总数','从两边数','谁在左边','相差几个位置']
+]
+for(const g of [1,2,3]) {
+  groups[g][2]=rowLabels[g]
+  groups[g][3]=EN?['Row · Left/right','Queue · Front/back']:['横排 · 左右','排队 · 前后']
+}
+const kindNames = c => isRow(c) ? rowLabels[c.g] : queueLabels[c.g]
+const fromSide = p => p.row ? (p.rev ? L('右边','right') : L('左边','left')) : (p.rev ? L('队尾','back') : L('队头','front'))
+function rowLanguage(q,c){
+  const {g,k,x,y,z}=c
+  const n=g===3?z:x, p=y, h=n-y+1, l=p-1, r=n-p
+  const total=L('一排有 '+n+' 人。','There '+(n===1?'is 1 person':'are '+n+' people')+' in a row. ')
+  const left=L('从左数，我排第 '+p+'。','I am '+ordEn(p)+' from the left.')
+  const right=L('从右数，我排第 '+h+'。','I am '+ordEn(h)+' from the right.')
+  const number=(n,side)=>'There '+(n===1?'is 1 person':'are '+n+' people')+' to my '+side+'.'
+  const lCount=L('我左边有 '+l+' 人。',number(l,'left'))
+  const rCount=L('我右边有 '+r+' 人。',number(r,'right'))
+  const lHow=L('我左边有几个人？','How many people are to my left?')
+  const rHow=L('我右边有几个人？','How many people are to my right?')
+  const lRank=L('从左数，我排第几？','What is my position from the left?')
+  const rRank=L('从右数，我排第几？','What is my position from the right?')
+  const all=L('这一排一共有几个人？','How many people are in this row?')
+  const word=(story,ask,why,tip)=>Object.assign(q,{story,ask,why,tip})
+  const exclude=L('数到我的旁边就停，我自己不算。','Stop just before me. Leave me out.')
+  const include=L('数到我时，也要点一下我。','Include me as the last one you count.')
+  const extra=L('数完旁边的人，再加上我自己。','Count everyone on that side, then add one for me.')
+  if(g===1){
+    if(k===0)word(left,lHow,L('从左数到我，一共 '+p+' 人。只数我左边的人，要少算我这一个。','I am '+ordEn(p)+' from the left. Leave me out to count those on my left.'),exclude)
+    if(k===1)word(right,rHow,L('从右数到我，一共 '+h+' 人。只数我右边的人，要少算我这一个。','I am '+ordEn(h)+' from the right. Leave me out to count those on my right.'),exclude)
+    if(k===2)word(lCount,lRank,extra,include)
+    if(k===3)word(rCount,rRank,extra,include)
+    if(k===4)word(total+left,rRank,L('去掉最左边的 '+p+' 人，就剩我右边的人。再把我加回来。','Remove the first '+p+' from the left, then add one for me.'),include)
+    if(k===5)word(total+right,lRank,L('去掉最右边的 '+h+' 人，就剩我左边的人。再把我加回来。','Remove the first '+h+' from the right, then add one for me.'),include)
+    if(k>=6){
+      const s=k>=8?L('右','right'):L('左','left'),a=q.amount,one=k%2===1
+      q.story=total+L(one?'只有从'+s+'数第 '+a+' 个人举手。':'最'+s+'边的 '+a+' 个人举手。',
+        one?'Only the '+ordEn(a)+' person from the '+s+' raises a hand.':'The first '+pl(a,'person','people')+' from the '+s+' '+(a===1?'raises a hand.':'raise their hands.'))
+    }
+  }
+  if(g===2){
+    const tip=L('从两边数的时候，有几次把我也数进去了？','When you count from both sides, how often do you include me?')
+    if(k===0||k===6)word(k===0?L('我左边有 '+l+' 人，右边有 '+r+' 人。',lCount+' '+rCount):L('我站在正中间，左右两边的人数一样多。我左边有 '+l+' 人。','I am in the middle with the same number on each side. '+lCount),all,L('把左边和右边的人合起来，别忘了加上我。','Count both sides, then add one for me.'),tip)
+    if(k===1)word(L('从左数我排第 '+p+'，从右数我排第 '+h+'。',left+' '+right),all,q.why,tip)
+    if(k===2)word(L('从左数我排第 '+p+'，我右边有 '+r+' 人。',left+' '+rCount),all,L('从左数到我，已经算了我，再加右边的人。','Counting from the left includes me. Add everyone on my right.'),tip)
+    if(k===3)word(L('我左边有 '+l+' 人，从右数我排第 '+h+'。',lCount+' '+right),all,L('从右数到我，已经算了我，再加左边的人。','Counting from the right includes me. Add everyone on my left.'),tip)
+    if(k===4)word(total+left,rHow,L('从左数到我，剩下的都在我右边。','Count from the left up to me. The rest are to my right.'),exclude)
+    if(k===5)word(total+right,lHow,L('从右数到我，剩下的都在我左边。','Count from the right up to me. The rest are to my left.'),exclude)
+  }
+  if(g===3){
+    const d=y-x,m=d-1,between=pl(m,'person','people')
+    const ask2=L('从左数，小豆排第几？','What is Leo’s position from the left?')
+    const t=L('先找到小米和小豆。只数两人中间的位置。','Locate Mia and Leo. How many places are between them?')
+    if(k===0||k===7)word(L('从左数，小米排第 '+x+'，小豆排第 '+y+'。','From the left, Mia is '+ordEn(x)+' and Leo is '+ordEn(y)+'.'),k===7?L('两人的位置相差几位？','How many places apart are they?'):q.ask,k===7?L('从小米走到小豆，数一数走了几步。','Count the steps from Mia to Leo.'):L('两人的位置相差 '+d+'，再去掉小豆，就只剩中间的人。','Count the places from Mia to Leo, leaving out Leo.'),k===7?q.tip:t)
+    if(k===1)word(L('从左数，小米排第 '+x+'。小豆在她右边，中间隔了 '+m+' 人。','Mia is '+ordEn(x)+' from the left. Leo is to her right with '+between+' between them.'),ask2,q.why,q.tip)
+    if(k===2)word(L('从左数，小豆排第 '+y+'。小米在他左边，中间隔了 '+m+' 人。','Leo is '+ordEn(y)+' from the left. Mia is to his left with '+between+' between them.'),L('从左数，小米排第几？','What is Mia’s position from the left?'),L('从小豆往左，越过中间的人，再走一步到小米。','From Leo, move left past the people between them. Take one more step to Mia.'),q.tip)
+    if(k===3)word(L('从左数，小米排第 '+x+'。小豆是她右边第 '+d+' 个人。','Mia is '+ordEn(x)+' from the left. Leo is the '+ordEn(d)+' person to her right.'),ask2,L('从小米旁边开始往右数，数到第 '+d+' 个就是小豆。','Count to the right, starting next to Mia. Leo is number '+d+'.'),L('从紧挨着小米右边的那个人开始数。','Start with the person immediately to Mia’s right.'))
+    if(k>=4&&k<=6){
+      const a=k===6?y:x,b=k===6?n-x+1:h
+      const intro=L('从左数，小米排第 '+a+'。从右数，小豆排第 '+b+'。','Mia is '+ordEn(a)+' from the left. Leo is '+ordEn(b)+' from the right.')
+      if(k===4)word(intro+L('小米在小豆左边，中间隔了 '+m+' 人。',' Mia is to Leo’s left with '+between+' between them.'),all,L('从左数到小米，加上中间的人，再加从右数到小豆的人。','Combine the group ending at Mia, the people between, and the group on the right starting at Leo.'),L('把这一排分成三段，每个人只算一次。','Split the row into three parts without overlap.'))
+      else word(total+intro,q.ask,L('从左数，小豆排第 '+(n-b+1)+'，小米排第 '+a+'。只数中间的人。','From the left, Leo is '+ordEn(n-b+1)+' and Mia is '+ordEn(a)+'. Only count the people between them.'),L('把两个位置都换成从左数，看看谁在左边。','Count both positions from the left. Who is farther left?'))
+    }
+  }
+}
+function directionGuide(p,turned=false){
+  if(p.kind!=='animal')return ''
+  const row=p.row,back=Boolean(p.rev),fromRight=row&&back
+  const front=L('队头','Front'),tail=L('队尾','Back')
+  const a=row?L('左边','Left'):turned?tail:front
+  const b=row?L('右边','Right'):turned?front:tail
+  const two=row&&p.twoSides
+  const label=row?(two?L('从两边数','Both sides'):fromRight?L('从右数','From the right'):L('从左数','From the left')):p.booth?L('面向'+p.counterName,'Face the counter'):L('向前','Forward')
+  const arrow=direction=>'<span class="flowArrow '+direction+'"></span>'
+  const dir=two?'both':(row?!back:turned)?'east':'west'
+  return '<div class="flowGuide '+dir+'" aria-label="'+label+'"><span>'+a+'</span><span class="flowCue">'+(two?arrow('east'):dir==='west'?arrow('west'):'' )+'<b>'+label+'</b>'+(two?arrow('west'):dir==='east'?arrow('east'):'')+'</span><span>'+b+'</span></div>'
+}
 
 function fields(c) {
   let { g, k } = c, arr = []
@@ -398,21 +784,21 @@ function fields(c) {
   }
   if (g === 1 || g === 2 || g === 4) {
     if (g === 2 && k === 6) {
-      field('y', L('我的位置（从前数）', 'My rank from front'), 1, 10)
+      field('y', isRow(c) ? L('从左数我排第','My position from left') : L('从队头数我排第', 'My rank from front'), 1, 10)
       c.x = c.y * 2 - 1
     } else {
       let add = g === 4 && [1, 3].includes(k)
       field('x', g === 4 ? L('原来人数', 'Original line size') : L('总人数', 'Total people'), g === 4 ? 2 : 1, add ? 19 : 20)
       let prev = g === 4 && [0, 4, 7, 8, 9, 10].includes(k), rear = g === 4 && [2, 5].includes(k)
-      field('y', g === 1 && k >= 6 ? L('从队头数的位置', 'Position from front') : L('我从前排第', 'My rank from front'), prev ? 2 : 1, c.x - (rear ? 1 : 0))
+      field('y', isRow(c) ? (g === 1 && k >= 6 ? L('从左数的位置','Position from left') : L('从左数我排第','My position from left')) : (g === 1 && k >= 6 ? L('从队头数的位置', 'Position from front') : L('从队头数我排第', 'My rank from front')), prev ? 2 : 1, c.x - (rear ? 1 : 0))
       if (g === 4 && k !== 6 && k !== 10) {
         field('z', k === 7 ? L('交换两人的名次差', 'Rank gap to swap') : k === 8 ? L('超过几人', 'Runners passed') : L('变动人数', 'People moved'), 1, add ? 20 - c.x : prev ? c.y - 1 : c.x - c.y)
       }
     }
   }
   if (g === 3) {
-    field('x', L('靠前的排第', 'Earlier rank'), 1, 19)
-    field('y', L('靠后的排第', 'Later rank'), c.x + 1, 20)
+    field('x', isRow(c) ? L('左边一位从左数第','Left person from left') : L('靠前的排第', 'Earlier rank'), 1, 19)
+    field('y', isRow(c) ? L('右边一位从左数第','Right person from left') : L('靠后的排第', 'Later rank'), c.x + 1, 20)
     field('z', L('总人数', 'Total people'), c.y, 20)
   }
   if (g === 6) field('x', k >= 5 ? L('木头段数', 'Wood pieces') : L('间隔数', 'Intervals'), k === 3 ? 3 : k >= 5 ? 2 : 1, k === 3 ? 10 : 19)
@@ -443,7 +829,7 @@ function changeNumbers(c) {
 
 function problem(c) {
   const { g, k, sc, x, y, z } = c
-  let q = { kind: 'animal', nodes: [], aim: [], arc: false, unit: '人', story: '', ask: '', why: '', tip: '', tags: {}, labels: {}, dir: L('队头在左', 'Front on the left'), formula: '', extra: [], order: [], groups: [], start: 1 }
+  let q = { kind: 'animal', nodes: [], aim: [], arc: false, unit: '人', story: '', ask: '', why: '', tip: '', tags: {}, labels: {}, dir: '', formula: '', extra: [], order: [], groups: [], start: 1 }
   const row = n => { q.nodes = seq(1, n) }
   const ask = (story, prompt, target, formula, why, tip, unit = '人') => Object.assign(q, { story, ask: prompt, aim: target, formula, why, tip, unit })
   const left = n => seq(1, n), right = (p, n) => seq(p, n).reverse()
@@ -820,15 +1206,24 @@ function problem(c) {
   if (g === 2 && k === 1 && x === 20) q.formula = y + ' − 1 + ' + (x - y + 1)
   if (g === 4 && k === 7) { q.direct = true; q.alternate = y }
 
-  q.answer = q.ordinal ? rankLabel(q.value) : fmtUnit(q.value, q.unit)
+  q.row = isRow(c)
+  q.turn = g === 4 && k === 6
+  q.twoSides = (g === 2 && (k <= 3 || k === 6)) || (g === 3 && k >= 4 && k <= 6)
+  if (g === 2 && k === 4) q.rev = true
+  if (q.row) rowLanguage(q,c)
+  if (q.kind === 'animal' && !q.booth) q.dir = ''
+  if (q.booth) q.counterName = sc ? L('柜台','Stand') : L('窗口','Window')
+  if (q.ordinal && q.row) q.unit = '个'
+  q.answer = q.ordinal ? (q.row ? L('第 ' + q.value + ' 个',ordEn(q.value)) : rankLabel(q.value)) : fmtUnit(q.value, q.unit)
   const kindWord = EN
     ? { animal: 'characters', seat: 'seats', tree: 'trees', book: 'pages', house: 'floors', stop: 'stops', wood: 'wood pieces' }[q.kind]
     : { animal: '小动物', seat: '座位', tree: '树', book: '书页', house: '楼层', stop: '车站', wood: '木头段' }[q.kind]
   q.action = q.find ? L('推算问号处的号码。', 'Work out the number for the question mark.')
     : q.arc ? (q.kind === 'wood' ? L('点一点需要锯开的地方。', 'Tap each spot where a cut is needed.') : L('点要数的箭头，一个箭头表示一段。', 'Tap each arrow you need to count. One arrow is one interval.'))
     : q.plant ? L('点空地种树，再点一次可以收回。', 'Tap spots to plant trees; tap again to remove.')
-    : q.ordinal ? L('从' + (q.rev ? '队尾' : '队头') + '开始，点到题目问的那个人。', 'Count from the ' + (q.rev ? 'back' : 'front') + ' up to the person asked about.')
+    : q.ordinal ? L('从' + fromSide(q) + '开始，点到题目问的那个人。', 'Count from the ' + fromSide(q) + ' up to the person asked about.')
     : L('点选要数的' + kindWord + '。', 'Tap the ' + kindWord + ' that should be counted.')
+  if (q.raised && q.rev) q.aim.sort((a,b)=>b-a)
   if (q.raised) q.action = L('点出所有没举手的同学。', 'Tap everyone who did not raise a hand.')
   if (q.aim.length === 0) q.action += L('如果一个也没有，直接按“选好了”。', ' If none should be selected, press Done directly.')
   return q
@@ -949,8 +1344,8 @@ const chapters = [
   { title: L('数小动物', 'Count the Queue'), tier: 'core', pairs: [[1, 0], [1, 2], [1, 1], [1, 3], [1, 6], [1, 7]] },
   { title: L('数到谁为止', 'Where to Stop'), tier: 'core', pairs: [[1, 8], [1, 9], [0, 0], [0, 1], [0, 2], [0, 3]] },
   { title: L('点和间隔', 'Dots and Gaps'), tier: 'core', pairs: [[0, 4], [5, 0], [5, 1], [5, 2], [5, 3], [5, 4]] },
-  { title: L('画出整队', 'Draw the Line'), tier: 'core', pairs: [[2, 0], [2, 2], [2, 3], [2, 1], [2, 4], [2, 5]] },
-  { title: L('换头看一看', 'Count from Both Ends'), tier: 'core', pairs: [[1, 4], [1, 5], [2, 6], [3, 0], [3, 7], [3, 3]] },
+  { title: L('画出整排', 'Draw the Line'), tier: 'core', pairs: [[2, 0], [2, 2], [2, 3], [2, 1], [2, 4], [2, 5]] },
+  { title: L('换一边数', 'Count from Both Ends'), tier: 'core', pairs: [[1, 4], [1, 5], [2, 6], [3, 0], [3, 7], [3, 3]] },
   { title: L('谁动了', 'When Someone Moves'), tier: 'ext', pairs: [[4, 0], [4, 2], [4, 1], [4, 3], [4, 4], [4, 5]] },
   { title: L('树和木头', 'Trees and Cuts'), tier: 'ext', pairs: [[6, 4], [6, 0], [6, 1], [6, 2], [6, 5], [6, 6], [6, 3]] },
   { title: L('找回号码', 'Find the Missing Number'), tier: 'ext', pairs: [[5, 7], [0, 5], [0, 6], [5, 5], [5, 6], [0, 7]] },
@@ -1009,7 +1404,7 @@ $('logo').innerHTML = brand()
 $('brandName').textContent = L('排排看', 'Line Up')
 $('brandSub').textContent = L('一年级数学练习', 'Grade 1 Math Practice')
 $('seriesLink').textContent = L('女儿的教育 · 数学 01', 'Learning with My Daughter · Math 01')
-$('seriesLink').href = EN ? '/en/works/education/' : '/works/education/'
+$('seriesLink').href = (location.protocol === 'file:' ? 'https://xinghua.space' : '') + (EN ? '/en/works/education/' : '/works/education/')
 $('togetherBtn').textContent = L('亲子出题', 'Play Together')
 $('parentsBtn').textContent = L('给家长', 'For Parents')
 $('langLink').textContent = EN ? '中文' : 'EN'
@@ -1118,7 +1513,7 @@ function advance() {
 function showResults() {
   mode = 'results'; header()
   const n = results.filter(v => v.ok).length, tot = results.length
-  $('summary').innerHTML = '<h2>' + L('这一轮独立答对了 ' + n + ' / ' + tot + ' 题', 'Solved independently: ' + n + ' / ' + tot) + '</h2><p class="note">' + (n === tot ? L('本轮全部答对。可以尝试自己出一道题考考家人。', 'All correct in this round. Try creating a question of your own for a parent.') : L('点击“再练同类”换一组数字，或前往错题本重做原题。', 'Select Practice similar for fresh numbers, or open Review to retry missed questions.')) + '</p>' + results.map(({ config: c, answer, ok }, i) => { let p = problem(c); return '<div class="bar review"><div><b>' + (ok ? '✓ ' : L('再练一次 · ', 'Retry · ')) + groups[c.g][0] + ' · ' + groups[c.g][2][c.k] + '</b><p>' + p.story + ' ' + p.ask + '</p><small>' + (ok ? '' : L('你的答案是 ' + answer + '，', 'Your answer: ' + answer + '. ')) + L('正确答案是 ', 'Correct answer: ') + p.answer + '</small></div><button onclick="related(' + i + ')">' + L('再练同类', 'Practice similar') + '</button></div>' }).join('') + '<div class="wrap"><button onclick="launch()" class="green">' + L('再挑战一次', 'Try another round') + '</button><button onclick="launch(\'' + (quizScope === 'core' ? 'all' : 'core') + '\')">' + (quizScope === 'core' ? L('切换全部 7 题', 'Try all 7 groups') : L('切换核心 4 题', 'Switch to Core 4')) + '</button><button onclick="showList()">' + L('查看错题本', 'Open Review') + '</button></div>'
+  $('summary').innerHTML = '<h2>' + L('这一轮独立答对了 ' + n + ' / ' + tot + ' 题', 'Solved independently: ' + n + ' / ' + tot) + '</h2><p class="note">' + (n === tot ? L('本轮全部答对。可以尝试自己出一道题考考家人。', 'All correct in this round. Try creating a question of your own for a parent.') : L('点击“再练同类”换一组数字，或前往错题本重做原题。', 'Select Practice similar for fresh numbers, or open Review to retry missed questions.')) + '</p>' + results.map(({ config: c, answer, ok }, i) => { let p = problem(c); return '<div class="bar review"><div><b>' + (ok ? '✓ ' : L('再练一次 · ', 'Retry · ')) + groups[c.g][0] + ' · ' + kindNames(c)[c.k] + '</b><p>' + p.story + ' ' + p.ask + '</p><small>' + (ok ? '' : L('你的答案是 ' + answer + '，', 'Your answer: ' + answer + '. ')) + L('正确答案是 ', 'Correct answer: ') + p.answer + '</small></div><button onclick="related(' + i + ')">' + L('再练同类', 'Practice similar') + '</button></div>' }).join('') + '<div class="wrap"><button onclick="launch()" class="green">' + L('再挑战一次', 'Try another round') + '</button><button onclick="launch(\'' + (quizScope === 'core' ? 'all' : 'core') + '\')">' + (quizScope === 'core' ? L('切换全部 7 题', 'Try all 7 groups') : L('切换核心 4 题', 'Switch to Core 4')) + '</button><button onclick="showList()">' + L('查看错题本', 'Open Review') + '</button></div>'
 }
 function related(i) { mode = 'practice'; config = changeNumbers({ ...results[i].config }); start(); window.scrollTo(0, 0) }
 function showList() {
@@ -1145,7 +1540,7 @@ function controls(fs) {
   if (mode !== 'practice') { progress(); return }
   const c = config, g = lesson(), root = $('opts'); root.replaceChildren()
   if (g[3]) select('scene', L('场景', 'Scene'), g[3].map((v, i) => [i, v]), c.sc, i => { c.sc = i; start() }, root)
-  select('kind', L('问法', 'Question type'), g[2].map((v, i) => [i, v]), c.k, i => { c.k = i; start() }, root)
+  select('kind', L('问法', 'Question type'), kindNames(c).map((v, i) => [i, v]), c.k, i => { c.k = i; start() }, root)
   $('config').replaceChildren()
   fs.forEach(({ id, name, min, max }) => {
     const label = document.createElement('label'); label.textContent = name
@@ -1156,7 +1551,7 @@ function controls(fs) {
 }
 function start() {
   if (mode !== 'practice') $('family').open = false
-  stop(); silence(); const fs = fields(config); q = problem(config); selected.clear(); solved.clear(); digits = ''; opts = choices(q); answer = null; phase = 1
+  stop(); silence(); const fs = fields(config); q = problem(config); selected.clear(); solved.clear(); digits = ''; opts = choices(q); answer = null; phase = mode === 'practice' && q.turn ? 0 : 1
   tab = mode === 'practice' ? 0 : 3
   header(); controls(fs); $('story').innerHTML = numText(q.story); $('ask').innerHTML = numText(q.ask)
   render()
@@ -1178,7 +1573,7 @@ function render() {
   $('stage').querySelector('.tools').hidden = hidden
   if (!hidden) [L('看实物', 'Scene'), L('点线图', 'Dots & Line'), q.direct ? L('看名次', 'Rank') : test ? L('看算式', 'Equation') : L('选算式', 'Equation')].forEach((t, i) => {
     let el = document.createElement('button'); el.className = i === tab ? 'on' : ''; el.textContent = t; el.setAttribute('aria-pressed', i === tab)
-    el.onclick = () => { tab = i; phase = 1; render() }; $('view').append(el)
+    el.onclick = () => { tab = i; if (!q.turn || i === 2) phase = 1; render() }; $('view').append(el)
   })
   $('legend').hidden = tab >= 2
   if (tab < 2) draw()
@@ -1188,6 +1583,7 @@ function render() {
 }
 function draw() {
   const initial = q.move && !phase, ids = initial ? q.before : q.after || q.nodes, tags = initial ? q.beforeTags : q.tags
+  const turned = q.turn && !initial
   let w = ids.length, flat = tab === 1, html = '', minWidth = (flat ? 37 : 43) * w + 20
   ids.forEach((id, index) => {
     const i = index + 1, label = q.labels[i] ?? '', tag = tags[i], angle = index * 2 * Math.PI / w
@@ -1196,15 +1592,18 @@ function draw() {
     const disabled = initial || q.arc || q.find || mode !== 'practice' || solved.has(0)
     const raised = q.raised?.includes(i) && (solved.has(tab) || mode !== 'practice')
     const shown = (label === '?' || label === '？') && (solved.has(0) || mode !== 'practice') ? q.value : label
-    html += '<div class="node" data-id="' + id + '" ' + style + '><button data-i="' + i + '" aria-label="' + (tag || '') + (label ? L(label + '号', ' #' + label) : posLabel(i)) + '" aria-pressed="' + active + '" class="face ' + (raised ? 'raised ' : '') + (i === q.skip ? 'absent ' : '') + (active ? 'chosen' : '') + '" ' + (disabled ? 'disabled' : '') + ' onclick="toggle(' + i + ')">' + (!flat && q.booth && i === 1 ? '<span class="booth"></span>' : '') + (tag ? '<span class="mark ' + (tag !== ME && tag !== P2 ? 'dark' : '') + '">' + tag + '</span>' : '') + (!flat ? q.kind === 'wood' ? '<span class="log"></span>' : pic(q.kind, id) : '') + '<span class="bubble ' + (label === '' ? 'none' : '') + '">' + shown + '</span></button>'
+    html += '<div class="node" data-id="' + id + '" ' + style + '><button data-i="' + i + '" aria-label="' + (tag || '') + (label ? L(label + '号', ' #' + label) : posLabel(i)) + '" aria-pressed="' + active + '" class="face ' + (raised ? 'raised ' : '') + (i === q.skip ? 'absent ' : '') + (active ? 'chosen' : '') + '" ' + (disabled ? 'disabled' : '') + ' onclick="toggle(' + i + ')">' + (!flat && q.booth && i === 1 ? '<span class="booth"></span>' : '') + (tag ? '<span class="mark ' + (tag !== ME && tag !== P2 ? 'dark' : '') + '">' + tag + '</span>' : '') + (!flat ? q.kind === 'wood' ? '<span class="log"></span>' : pic(q.kind, id, null, q.row || turned ? 1 : -1) : '') + '<span class="bubble ' + (label === '' ? 'none' : '') + '">' + shown + '</span></button>'
     if (q.arc && i < w) html += '<button data-gap="' + i + '" class="arc ' + (selected.has(i) ? 'chosen' : '') + '" aria-label="' + L('第' + i + '段间隔', 'Interval ' + i) + '" aria-pressed="' + selected.has(i) + '" onclick="toggle(' + i + ')" ' + (solved.has(0) || mode !== 'practice' ? 'disabled' : '') + '>' + (q.kind === 'wood' ? '✂' : q.rev ? '←' : '→') + '</button>'
     html += '</div>'
   })
-  $('board').innerHTML = '<div class="scroll"><div class="' + (q.ring ? 'circle' : 'line') + '" ' + (q.ring ? '' : 'style="min-width:' + minWidth + 'px"') + '>' + html + '</div></div>'
+  const priorScroll = $('board').querySelector('.scroll')?.scrollLeft
+  $('board').innerHTML = '<div class="scroll"><div class="' + (q.ring ? 'circle' : 'line' + (turned ? ' turned' : '')) + '" ' + (q.ring ? '' : 'style="min-width:' + minWidth + 'px"') + '>' + html + '</div></div>'
   let scroll = $('board').firstChild
-  if (q.rev) scroll.scrollLeft = scroll.scrollWidth
+  if (q.kind === 'animal') $('board').insertAdjacentHTML('beforeend',directionGuide(q,turned))
+  if (q.turn && priorScroll != null) scroll.scrollLeft = priorScroll
+  else if (q.rev) scroll.scrollLeft = scroll.scrollWidth
   const overflow = scroll.scrollWidth > scroll.clientWidth + 3
-  $('legend').innerHTML = (q.move ? q.phase.map((p, i) => '<button class="' + (phase === i ? 'on' : '') + '" onclick="switchPhase(' + i + ')">' + p + '</button>').join('') : '') + '<b>' + q.dir + '</b>' + (overflow ? ' <span>↔ ' + L('左右滑动', 'Scroll sideways') + '</span>' : '')
+  $('legend').innerHTML = (q.move ? q.phase.map((p, i) => '<button class="' + (phase === i ? 'on' : '') + '" onclick="switchPhase(' + i + ')">' + p + '</button>').join('') : '') + (q.dir ? '<b>' + q.dir + '</b>' : '') + (overflow ? ' <span>↔ ' + L('左右滑动', 'Scroll sideways') + '</span>' : '')
   if (q.find && mode === 'practice' && !solved.has(0)) numberPad(true)
 }
 function switchPhase(p) {
@@ -1214,6 +1613,12 @@ function switchPhase(p) {
 function rects() { return new Map([...document.querySelectorAll('.node')].map(e => [e.dataset.id, e.getBoundingClientRect().left])) }
 function animateChange(before) {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  if (q.turn) {
+    document.querySelectorAll('#board .node .pic').forEach(el => el.animate(
+      [{transform:'scaleX(-1)'},{transform:'scaleX(.03)'},{transform:'scaleX(1)'}],
+      {duration:450,easing:'ease-in-out'}))
+    return
+  }
   document.querySelectorAll('.node').forEach(el => {
     const left = before.get(el.dataset.id), dx = left === undefined ? 0 : left - el.getBoundingClientRect().left
     el.animate([{ transform: 'translate(' + dx + 'px,' + (left === undefined ? '-20px' : '0px') + ')', opacity: left === undefined ? 0 : 1 }, { transform: 'translate(0,0)', opacity: 1 }], { duration: 650, easing: 'ease-out' })
@@ -1222,7 +1627,7 @@ function animateChange(before) {
 function numberPad(append = false) {
   let root = document.createElement('div'); root.className = 'exercise'
   const prefix = q.ordinal ? L('第', 'Rank') : ''
-  const suffix = q.ordinal ? L('名', '') : unitHint(q.unit)
+  const suffix = q.ordinal ? L(q.unit, '') : unitHint(q.unit)
   root.innerHTML = '<div class="write">' + prefix + '<span id="digits" aria-live="polite">' + (digits || '?') + '</span>' + suffix + '</div><div class="keys">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 0, '⌫'].map(n => '<button onclick="typeDigit(\'' + n + '\')">' + n + '</button>').join('') + '</div>'
   if (!append) $('board').replaceChildren()
   $('board').append(root)
@@ -1259,7 +1664,7 @@ function statusLine() {
     if (!checked) message(L('先独立思考并填数，提交后可查看图解。', 'Think first and enter a number. View the diagram after submitting.'))
     else message((answer === q.value ? L('回答正确。', 'Correct. ') : L('你填了 ' + answer + '，', 'You entered ' + answer + '. ')) + L('答案是 ', 'The answer is ') + q.answer + L('。', '. ') + (tab === 2 ? '' : q.why), answer !== q.value, answer === q.value)
   } else if (tab === 2) message(win ? L('回答正确，答案是 ' + q.answer + '。试着用自己的话讲一讲。', 'Correct. The answer is ' + q.answer + '. Try explaining why in your own words.') : q.direct ? L('看清两个人交换前的位置。', 'Check both positions before the swap.') : L('先说说每个数代表什么，再选择算式。', 'Say what each number stands for, then choose an equation.'), false, win)
-  else if (!phase) message(L('这是' + q.phase[0] + '的队伍。按“看变化”，留意谁的位置变了。', 'This is the line ' + q.phase[0].toLowerCase() + '. Press See Change and watch who moves.'))
+  else if (!phase) message(q.turn ? L('按“看变化”，看看大家转身后，谁成了队头。','Press See Change to turn everyone in place.') : L('这是' + q.phase[0] + '的队伍。按“看变化”，留意谁的位置变了。', 'This is the line ' + q.phase[0].toLowerCase() + '. Press See Change and watch who moves.'))
   else if (win) message('<b>' + L('回答正确：' + q.answer + '。', 'Correct: ' + q.answer + '.') + '</b> ' + q.why, false, true)
   else message(q.action)
 }
@@ -1299,7 +1704,7 @@ function check() {
   message(say, true)
 }
 $('finish').onclick = check
-$('clear').onclick = () => { stop(); digits = ''; selected.clear(); solved.clear(); phase = 1; render() }
+$('clear').onclick = () => { stop(); digits = ''; selected.clear(); solved.clear(); phase = q.turn ? 0 : 1; render() }
 function bring(el) {
   if (!el) return
   const parent = el.closest('.scroll')
@@ -1337,8 +1742,8 @@ $('demo').onclick = () => {
     q.aim.forEach((i, j) => step(i, L(q.labels[i] + ' 号还在排队，数到 ' + (j + 1) + '。', 'Ticket ' + q.labels[i] + ' is still waiting: count ' + (j + 1) + '.')))
   } else if (q.groups.length) {
     let [l, r] = q.groups
-    l.forEach((i, j) => step(i, L('从前数，第 ' + (j + 1) + ' 个。', 'From the front: ' + (j + 1) + '.'), 'blue'))
-    r.forEach((i, j) => step(i, L('从后数，第 ' + (j + 1) + ' 个。' + (l.includes(i) ? '这里又数到我了。' : ''), 'From the back: ' + (j + 1) + (l.includes(i) ? ' (counted me a second time).' : '.')), 'peach'))
+    l.forEach((i, j) => step(i, L((q.row ? '从左数，第 ' : '从队头数，第 ') + (j + 1) + ' 个。', (q.row ? 'From the left: ' : 'From the front: ') + (j + 1) + '.'), 'blue'))
+    r.forEach((i, j) => step(i, L((q.row ? '从右数，第 ' : '从队尾数，第 ') + (j + 1) + ' 个。' + (l.includes(i) ? '这里又数到我了。' : ''), (q.row ? 'From the right: ' : 'From the back: ') + (j + 1) + (l.includes(i) ? ' (counted me a second time).' : '.')), 'peach'))
     q.nodes.filter(i => !l.includes(i) && !r.includes(i)).forEach(i => step(i, L('两边都没有数到我，最后要加上我。', 'Neither side counted me, so add 1 for myself.')))
   } else if (q.find) {
     let walk = q.rev ? q.nodes.slice().reverse() : q.nodes
@@ -1349,9 +1754,9 @@ $('demo').onclick = () => {
       step(i, idx === -1 ? L(label + (q.tags[i] === ME ? '是我自己，' : '，') + '这次不算。', label + (q.tags[i] === ME ? ' is me; ' : ' is ') + 'not counted.') : config.g === 0 && config.k === 2 ? L('第 ' + (idx + 1) + ' 次，叫到 ' + label + '。', 'Call ' + (idx + 1) + ': ' + label + '.') : L(label + '，数到 ' + (idx + 1) + '。', label + ': count ' + (idx + 1) + '.'), idx === -1 ? '' : 'lit')
     })
   } else if (q.arc) {
-    q.aim.forEach((i, j) => step(i, q.kind === 'wood' ? L('第 ' + (j + 1) + ' 道锯口。', 'Cut ' + (j + 1) + '.') : (q.labels[i] ? q.labels[i + (q.rev ? 1 : 0)] + ' → ' + q.labels[i + (q.rev ? 0 : 1)] + L('，', ': ') : '') + L('第 ' + (j + 1) + ' 个间隔。', 'interval ' + (j + 1) + '.')))
+    q.aim.forEach((i, j) => step(i, q.kind === 'wood' ? L('第 ' + (j + 1) + ' 道锯口。', 'Cut ' + (j + 1) + '.') : (q.labels[i] ? q.labels[i + (q.rev ? 1 : 0)] + (q.rev ? ' ← ' : ' → ') + q.labels[i + (q.rev ? 0 : 1)] + L('，', ': ') : '') + L('第 ' + (j + 1) + ' 个间隔。', 'interval ' + (j + 1) + '.')))
   } else {
-    if (q.rev) steps.push(() => message(L('这次从右边的队尾数起。', 'This time, count starting from the back on the right.')))
+    if (q.rev) steps.push(() => message(L('这次从' + fromSide(q) + '数起。', 'This time, start from the ' + fromSide(q) + '.')))
     q.aim.forEach((i, j) => step(i, (q.tags[i] ? q.tags[i] + L('，', ': ') : '') + L('数到 ' + (j + 1) + '。', 'count ' + (j + 1) + '.')))
     if (!q.aim.length) steps.push(() => message(L('没有要数的对象，所以是 0。', 'There is nobody to count, so the answer is 0.')))
   }
@@ -1367,7 +1772,7 @@ const journey = $('journey')
 const chapterStart = chapters.map((ch, i) => chapters.slice(0, i).reduce((n, c) => n + c.pairs.length, 0))
 const station = i => chapterStart.findLastIndex(first => first <= i)
 const lastAt = j => chapterStart[j] + chapters[j].pairs.length - 1
-const nameAt = i => { const { g, k } = trailConfig(i); return groups[g][2][k] }
+const nameAt = i => { const c = trailConfig(i); return kindNames(c)[c.k] }
 const coach = EN ? [
   'Tap to tell "which rank" apart from "how many people".',
   'Turn characters into dots and check whether the ends are counted.',
@@ -1380,11 +1785,11 @@ const coach = EN ? [
   'Track who moved, then solve independently.',
   'Place both clues on one line and solve step by step.'
 ] : [
-  '点一点，分清“第几个”和“几个人”。',
+  '先找左边和右边，再分清“第几个”和“几个”。',
   '把小动物变成圆点，看看两头算不算。',
   '点表示位置，线表示两点间的一段。',
-  '用圆点画出一队人，再找到自己。',
-  '从另一头数，同一个人的名次变了吗？',
+  '用圆点画出一排人，再找到自己。',
+  '从左数和从右数，同一个人都排第几？',
   '先画变化后的队伍，再补充算式。',
   '先画点和线，再想用加法还是减法。',
   '把画图的方法记在心里，亲手列算式。',
@@ -1418,7 +1823,7 @@ function routeScene(j, first, last) {
   const [sky, grass, hill] = [['#ccebf6', '#d7eaa9', '#a1ce9a'], ['#ffedca', '#e2ebb8', '#b7d394'], ['#cee8ef', '#b9e3c8', '#8ecaa7'], ['#f3e3fb', '#e4e5b8', '#bed4a5']][Math.floor((j + 1) / 3)]
   return '<div class="pathScene"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><rect width="100" height="100" fill="' + sky + '"/><g fill="white" opacity=".87"><path d="M56 15q0-6 4-5 3-11 7 0 4-1 4 5Z"/><path d="M7 23q0-5 5-5 3-9 6 0 6-1 6 5Z"/></g><path d="M0 31Q23 15 50 31T100 21V100H0Z" fill="' + hill + '"/><path d="M0 38Q28 24 56 37T100 30V100H0Z" fill="' + grass + '"/><path d="' + path + '" fill="none" stroke="#f8e5b4" stroke-width="12" stroke-linecap="round"/><path d="' + path + '" fill="none" stroke="white" stroke-width="1.1" stroke-dasharray="2.5 2.5"/><g stroke="#85b875" stroke-linecap="round" stroke-width="1.2"><path d="M8 67l-1-3m2 3 1-2M67 94l-1-3m2 3 1-2M35 58l-1-3m2 3 1-2M93 89l-1-3m2 3 1-2"/></g></svg><div class="meadow">' + L('第 ' + (j + 1) + ' 章　·　', 'Ch. ' + (j + 1) + ' · ') + phaseName(j) + '</div>' + [[2, 88], [97, 65], [28, 26]].map(([u, v], p) => '<div class="sceneProp" style="left:' + u + '%;top:' + v + '%;' + (p === 2 ? 'width:44px' : '') + '">' + pic('tree', p) + '</div>').join('') + coords.map(([u, v], idx) => {
     const i = first + idx, done = i < trail.done, open = i === trail.done
-    return '<button style="left:' + u + '%;top:' + v + '%" class="level ' + (done ? 'past' : open ? 'here' : '') + '" aria-label="' + L('第 ' + (i + 1) + ' 关 ', 'Level ' + (i + 1) + ' ') + nameAt(i) + (done ? L(' 已过关', ' completed') : open ? L(' 可挑战', ' current') : L(' 未解锁', ' locked')) + '" onclick="chooseTrail(' + i + ')">' + (open ? pic('animal', (j + 1) % 6) : '') + (i + 1) + (done ? '<span class="prize">' + (trail.stars.includes(i) ? '★' : '✓') + '</span>' : '') + '</button>'
+    return '<button style="left:' + u + '%;top:' + v + '%" class="level ' + (done ? 'past' : open ? 'here' : '') + '" aria-label="' + L('第 ' + (i + 1) + ' 关 ', 'Level ' + (i + 1) + ' ') + nameAt(i) + (done ? L(' 已过关', ' completed') : open ? L(' 可挑战', ' current') : L(' 未解锁', ' locked')) + '" onclick="chooseTrail(' + i + ')">' + (open ? pic('animal', (j + 1) % 6, null, v > 60 ? -1 : 1) : '') + (i + 1) + (done ? '<span class="prize">' + (trail.stars.includes(i) ? '★' : '✓') + '</span>' : '') + '</button>'
   }).join('') + '</div>'
 }
 function trailHome(j = station(Math.min(trail.done, 58))) {
@@ -1459,7 +1864,8 @@ function beginStep() {
 }
 function currentTip() {
   const { p, c, task, j, paint } = t
-  if (task === 'count') return p.raised ? L('点出没有举手的小动物。', 'Tap everyone who did not raise a hand.') : p.ordinal ? L('从' + (p.rev ? '队尾' : '队头') + '数到我，数一个，点一个。', 'Count from the ' + (p.rev ? 'back' : 'front') + ' up to me, tapping each one.') : L('点出要数的小动物。再点一次可以取消。', 'Tap each character you need to count. Tap again to unselect.')
+  if (task === 'count' && p.row && !p.raised && !p.ordinal) return p.rev ? L('点一点我右边的小动物。','Tap the animals to my right.') : L('点一点我左边的小动物。','Tap the animals to my left.')
+  if (task === 'count') return p.raised ? L('点出没有举手的小动物。', 'Tap everyone who did not raise a hand.') : p.ordinal ? L('从' + fromSide(p) + '数到我，数一个，点一个。', 'Count from the ' + fromSide(p) + ' up to me, tapping each one.') : L('点出要数的小动物。再点一次可以取消。', 'Tap each character you need to count. Tap again to unselect.')
   if (task === 'draw') {
     if (paint === 'trace') return L('照着小动物，在每只下面点出一个圆圈。', 'Tap under each character to place a matching dot.')
     if (paint === 'build') {
@@ -1467,18 +1873,18 @@ function currentTip() {
       if (p.ring) return L('沿着圆形小路，每个分界点画一个圈。', 'Draw one dot at each dividing mark around the circle.')
       if (p.kind === 'wood') return L('一段木头画一个圈。每两个圈之间是一道锯口。', 'Draw one dot for each piece of wood. Between two dots is one cut.')
       if (p.plant) return L('先画所有可以种树的位置，两端也要画，稍后再决定种在哪里。', 'Draw every possible planting spot including both ends first.')
-      if (c.g === 3 && c.k === 3) return L('从队头画到小豆，画一个圈代表一个人。', 'Draw dots from the front up to ' + P2 + ', one dot per person.')
+      if (c.g === 3 && c.k === 3) return L('从左边画到小豆，一个人画一个圈。', 'Draw dots from the left up to ' + P2 + ', one dot per person.')
       if (c.g === 3 && [0, 7].includes(c.k)) return L('从第 1 个画到小豆，每人画一个圈。', 'Draw dots from 1st up to ' + P2 + ', one dot per person.')
       if (j === 2) return L('从左往右描圆圈，每个号码一个圈。', 'Trace one dot for each number from left to right.')
-      return L('先画出整支队伍。一个人画一个圈，别漏掉自己。', 'Draw the whole line first: one dot per person, including yourself.')
+      return L('先画出这一排，一个人画一个圈，别漏掉自己。', 'Draw the whole line first: one dot per person, including yourself.')
     }
     if (paint === 'pin') return L('点一个圈，把“' + t.pins[t.pin][1] + '”放到正确的位置。', 'Tap a dot to place "' + t.pins[t.pin][1] + '" in the right spot.')
     if (p.arc) return p.kind === 'wood' ? L('点剪刀，标出要锯的地方。', 'Tap the scissors to mark each cut.') : L('点箭头，标出题目要数的每一段。', 'Tap the arrows to mark each interval.')
     if (p.plant) return L('在要种树的圆圈上点一下，空着的地方不用点。', 'Tap each dot where a tree is planted; leave empty spots unselected.')
-    return p.ordinal ? L('从' + (p.rev ? '队尾' : '队头') + '数到' + (c.g === 3 ? P2 : ME) + '，点亮数过的圈。', 'Count from the ' + (p.rev ? 'back' : 'front') + ' to ' + (c.g === 3 ? P2 : ME) + ' and select those dots.') : L('点亮题目要数的圆圈。', 'Select the dots that answer the question.')
+    return p.ordinal ? L('从' + fromSide(p) + '数到' + (c.g === 3 ? P2 : ME) + '，点亮数过的圈。', 'Count from the ' + fromSide(p) + ' to ' + (c.g === 3 ? P2 : ME) + ' and select those dots.') : L('点亮题目要数的圆圈。', 'Select the dots that answer the question.')
   }
   if (t.direct) return L('这题可以直接判断，直接填入答案即可。', 'You can determine this directly without an equation. Enter the answer.')
-  if (t.split) return t.firstLine ? L('再算两人中间有几个人。', 'Now find how many people are between them.') : L('第一步，先算小豆从前数排第几。', 'Step 1: Find ' + P2 + '’s rank from the front.')
+  if (t.split) return t.firstLine ? L('再算两人中间有几个人。', 'Now find how many people are between them.') : L('第一步，先算小豆从左数排第几。', 'Step 1: Find ' + P2 + '’s position from the left.')
   return task === 'fill' ? L('补充加号或减号，再填得数。', 'Fill in the + or − signs, then enter the result.') : L('自己写算式，按等号，再填得数。', 'Write the expression, press =, then enter the result.')
 }
 function travelRead() {
@@ -1499,7 +1905,9 @@ function resetStep() { if (!t || t.ok) return; let hint = t.help; beginStep(); i
 function animals(flat = false) {
   const { p, marks } = t
   const originals = flat ? [...$('playBox').querySelectorAll('.face .pic')].map(e => [e.cloneNode(true), e.getBoundingClientRect()]) : []
-  $('playBox').innerHTML = '<div class="tPlay">' + (!flat ? '<div class="land">' + $('land').innerHTML + '</div>' : '') + '<div class="scroll"><div class="line ' + (flat ? 'dotOnly' : '') + '" style="min-width:' + (p.nodes.length * 39 + 15) + 'px">' + p.nodes.map(i => '<div class="node"><button class="face ' + (marks.has(i) ? 'chosen' : '') + ((flat && p.raised?.includes(i)) ? ' raised' : '') + '" onclick="travelMark(' + i + ')" aria-pressed="' + marks.has(i) + '" aria-label="' + (p.tags[i] || '') + posLabel(i) + '" ' + (flat ? 'disabled' : '') + '>' + (!flat && p.booth && i === 1 ? '<span class="booth"></span>' : '') + (p.tags[i] ? '<span class="mark ' + (p.tags[i] === ME ? '' : 'dark') + '">' + p.tags[i] + '</span>' : '') + (flat ? '' : pic(p.kind, i)) + '<span class="bubble ' + (p.labels[i] ? '' : 'none') + '">' + (p.labels[i] || '') + '</span></button></div>').join('') + '</div></div><div class="legend">' + (flat ? L('一个圆圈代表一只小动物。', 'Each dot stands for one character.') : p.dir) + '</div></div>'
+  $('playBox').innerHTML = '<div class="tPlay">' + (!flat ? '<div class="land">' + $('land').innerHTML + '</div>' : '') + '<div class="scroll"><div class="line ' + (flat ? 'dotOnly' : '') + '" style="min-width:' + (p.nodes.length * 39 + 15) + 'px">' + p.nodes.map(i => '<div class="node"><button class="face ' + (marks.has(i) ? 'chosen' : '') + ((flat && p.raised?.includes(i)) ? ' raised' : '') + '" onclick="travelMark(' + i + ')" aria-pressed="' + marks.has(i) + '" aria-label="' + (p.tags[i] || '') + posLabel(i) + '" ' + (flat ? 'disabled' : '') + '>' + (!flat && p.booth && i === 1 ? '<span class="booth"></span>' : '') + (p.tags[i] ? '<span class="mark ' + (p.tags[i] === ME ? '' : 'dark') + '">' + p.tags[i] + '</span>' : '') + (flat ? '' : pic(p.kind, i, null, p.row ? 1 : -1)) + '<span class="bubble ' + (p.labels[i] ? '' : 'none') + '">' + (p.labels[i] || '') + '</span></button></div>').join('') + '</div></div>' + directionGuide(p) + '<div class="legend">' + (flat ? L('一个圆圈代表一只小动物。', 'Each dot stands for one character.') : p.dir) + '</div></div>'
+  const area = $('playBox').querySelector('.scroll')
+  if (p.rev) area.scrollLeft = area.scrollWidth
   if (flat && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const stage = $('playBox').firstChild, r = stage.getBoundingClientRect()
     originals.forEach(([el, box], i) => {
@@ -1535,7 +1943,7 @@ function dotPress(i) {
   if (t.paint === 'build' || t.paint === 'trace') return nextDot(i)
   if (t.paint === 'pin') {
     let [position, tag] = t.pins[t.pin]
-    if (+position !== i) { tripMessage(L('再找找“' + tag + '”。队头在左，队尾在右。', 'Check the spot for "' + tag + '". Front is on the left.'), true); return }
+    if (+position !== i) { tripMessage(L('再找找“' + tag + '”。要从左边数，还是从右边数？', 'Check the spot for "' + tag + '". Count from the specified side.'), true); return }
     t.placed[i] = tag; t.pin++
     if (t.pin === t.pins.length) t.paint = 'mark'
     paper(); return
@@ -1546,12 +1954,12 @@ function paper() {
   const { p, j, c, n, paint, marks, ok } = t, trace = paint === 'trace', build = paint === 'build', pin = paint === 'pin', wheel = p.ring, scaffold = trace || j === 2 && build
   const total = scaffold ? drawN() : n
   const html = seq(1, total).map(i => {
-    const has = trace ? marks.has(i) : i <= n, tag = build || trace ? '' : pin ? t.placed[i] : c.g === 4 ? (i === n ? ME : '') : p.tags[i], on = paint === 'mark' && !p.arc && marks.has(i)
+    const has = trace ? marks.has(i) : i <= n, tag = build || trace ? '' : pin ? t.placed[i] : c.g === 4 ? (i === n ? ME : i === 1 ? L('队头','Front') : '') : p.tags[i], on = paint === 'mark' && !p.arc && marks.has(i)
     const a = (i - 1) * 2 * Math.PI / total
     const label = trace || build ? '' : p.labels[i] || ''
-    return '<div class="position ' + (has ? 'filled' : '') + '" ' + (wheel ? 'style="left:' + (50 + 40 * Math.sin(a)) + '%;top:' + (50 - 40 * Math.cos(a)) + '%"' : '') + '>' + (trace ? pic('animal', i) : '') + (tag ? '<span class="tagTxt">' + tag + '</span>' : '') + '<button onclick="dotPress(' + i + ')" class="spot ' + (on ? 'chosen ' : '') + (has ? '' : 'faint ') + (p.skip === i ? 'absent' : '') + '" aria-label="' + posLabel(i) + '" ' + (ok ? 'disabled' : '') + '>' + (label || (on ? '✓' : '')) + '</button>' + (paint === 'mark' && p.arc && i < total ? '<button class="bridge ' + (marks.has(i) ? 'chosen' : '') + '" aria-label="' + L('第 ' + i + ' 段', 'Interval ' + i) + '" onclick="travelMark(' + i + ')" ' + (ok ? 'disabled' : '') + '>' + (p.kind === 'wood' ? '✂' : '→') + '</button>' : '') + '</div>'
+    return '<div class="position ' + (has ? 'filled' : '') + '" ' + (wheel ? 'style="left:' + (50 + 40 * Math.sin(a)) + '%;top:' + (50 - 40 * Math.cos(a)) + '%"' : '') + '>' + (trace ? pic('animal', i, null, p.row ? 1 : -1) : '') + (tag ? '<span class="tagTxt">' + tag + '</span>' : '') + '<button onclick="dotPress(' + i + ')" class="spot ' + (on ? 'chosen ' : '') + (has ? '' : 'faint ') + (p.skip === i ? 'absent' : '') + '" aria-label="' + posLabel(i) + '" ' + (ok ? 'disabled' : '') + '>' + (label || (on ? '✓' : '')) + '</button>' + (paint === 'mark' && p.arc && i < total ? '<button class="bridge ' + (marks.has(i) ? 'chosen' : '') + '" aria-label="' + L('第 ' + i + ' 段', 'Interval ' + i) + '" onclick="travelMark(' + i + ')" ' + (ok ? 'disabled' : '') + '>' + (p.kind === 'wood' ? '✂' : '→') + '</button>' : '') + '</div>'
   }).join('')
-  $('playBox').innerHTML = '<div class="paper"><div class="drawSheet ' + (wheel ? 'wheel' : '') + '" id="drawRow">' + (html || '<span class="cue">' + L('点纸面画第一个圈', 'Tap the paper to draw the first dot') + '</span>') + '</div><div class="drawTools">' + (build && !ok ? '<button onclick="unDraw()">↶ ' + L('撤销', 'Undo') + '</button><button class="green" onclick="nextDot()">＋ ' + L('画一个圈', 'Add Dot') + '</button>' : pin ? L('从左往右看，最左边是第 1 个。', 'Read left to right: the leftmost dot is 1st.') : paint === 'mark' && p.arc ? L('两点之间的线表示一段。', 'The link between two dots is one interval.') : trace ? L('点虚线圈，画好再检查。', 'Tap each dashed circle, then check.') : p.ring ? L('从上方开始，绕一圈。', 'Start at the top and go around.') : L('从左往右，每个圈对应一个位置。', 'Each dot stands for one position from left to right.')) + '</div></div>'
+  $('playBox').innerHTML = '<div class="paper"><div class="drawSheet ' + (wheel ? 'wheel' : '') + '" id="drawRow">' + (html || '<span class="cue">' + L('点纸面画第一个圈', 'Tap the paper to draw the first dot') + '</span>') + '</div><div class="drawTools">' + (build && !ok ? '<button onclick="unDraw()">↶ ' + L('撤销', 'Undo') + '</button><button class="green" onclick="nextDot()">＋ ' + L('画一个圈', 'Add Dot') + '</button>' : c.g === 4 ? L('从队头数到我，点亮每一个圈。','Select the dots from the front up to me.') : pin ? L('看题目，从左边还是右边数？', 'Read the clue. Which side do you start from?') : paint === 'mark' && p.arc ? L('两点之间的线表示一段。', 'The link between two dots is one interval.') : trace ? L('点虚线圈，画好再检查。', 'Tap each dashed circle, then check.') : p.ring ? L('从上方开始，绕一圈。', 'Start at the top and go around.') : p.row ? L('每个圈代表一个人。','Each dot represents one person.') : p.booth ? L('从窗口开始，一个圈代表一人。','One dot per person, starting at the counter.') : L('每个圈代表一个位置。', 'Each dot represents one position.')) + '</div></div>'
   if (build && !ok) $('drawRow').onclick = e => { if (!e.target.closest('button')) nextDot() }
   $('tripTip').textContent = currentTip()
   $('tally').textContent = build || trace ? L('已画 ', 'Dots: ') + n : pin ? '' : L('已选 ', 'Selected: ') + marks.size
@@ -1575,7 +1983,7 @@ function displayMath() {
   const partial = task === 'fill' && !direct
   const box = (id, content) => '<button onclick="tripFocus(\'' + id + '\')" aria-label="' + (id === 'expr' ? L('算式', 'Expression') : L('得数', 'Result')) + '" class="' + (focus === id ? 'edit' : '') + '">' + (content || '?') + '</button>'
   let lhs = partial ? '<span class="partial">' + slots.map((v, i) => i % 2 ? '<button class="hole ' + (opIndex === (i - 1) / 2 && focus === 'op' ? 'activeHole' : '') + '" onclick="tripFocus(\'op\',' + (i - 1) / 2 + ')">' + (ops[(i - 1) / 2] || '?') + '</button>' : v).join('') + '</span>' : direct ? '' : box('expr', expr)
-  $('mathDisplay').innerHTML = lhs + (direct ? (t.p.ordinal ? '<b>' + L('第', 'Rank') + '</b>' : '') : '<b style="font-size:24px">＝</b>') + box('result', result) + (direct ? '<b>' + (t.p.ordinal ? L('名', '') : unitHint(t.p.unit)) + '</b>' : '')
+  $('mathDisplay').innerHTML = lhs + (direct ? (t.p.ordinal ? '<b>' + L('第', 'Rank') + '</b>' : '') : '<b style="font-size:24px">＝</b>') + box('result', result) + (direct ? '<b>' + (t.p.ordinal ? L(t.p.unit, '') : unitHint(t.p.unit)) + '</b>' : '')
 }
 function tripFocus(which, index = 0) { if (!t.ok) { t.focus = which; t.opIndex = index; displayMath() } }
 function drawingStrip() {
@@ -1591,7 +1999,7 @@ function drawingStrip() {
 function mathBoard() {
   let { task, direct } = t
   const keys = direct ? [1, 2, 3, 4, 5, 6, 7, 8, 9, 0, '⌫'] : task === 'fill' ? [1, 2, 3, 4, 5, 6, 7, 8, 9, 0, '+', '−', '＝', '⌫'] : [1, 2, 3, 4, 5, 6, 7, 8, 9, 0, '+', '−', '(', ')', '＝', '⌫']
-  $('playBox').innerHTML = (task === 'fill' ? drawingStrip() : '') + '<div class="tripMath">' + (t.firstLine ? '<div class="previous">' + L('小豆从前数第 ' + t.c.x + '　', P2 + ' from front: ' + ordEn(t.c.x) + ' · ') + t.firstLine + '</div>' : '') + '<div id="mathDisplay" class="bar"></div><div class="mathKeys ' + (direct ? 'simple' : '') + '">' + keys.map(k => '<button class="' + (k === '⌫' ? 'del' : k === '＝' ? 'equal' : typeof k === 'string' ? 'symbol' : '') + '" onclick="mathKey(\'' + k + '\')">' + k + '</button>').join('') + '</div></div>'
+  $('playBox').innerHTML = (task === 'fill' ? drawingStrip() : '') + '<div class="tripMath">' + (t.firstLine ? '<div class="previous">' + L('小豆从左数第 ' + t.c.x + '　', P2 + ' from left: ' + ordEn(t.c.x) + ' · ') + t.firstLine + '</div>' : '') + '<div id="mathDisplay" class="bar"></div><div class="mathKeys ' + (direct ? 'simple' : '') + '">' + keys.map(k => '<button class="' + (k === '⌫' ? 'del' : k === '＝' ? 'equal' : typeof k === 'string' ? 'symbol' : '') + '" onclick="mathKey(\'' + k + '\')">' + k + '</button>').join('') + '</div></div>'
   displayMath()
   $('tripCheck').textContent = direct ? L('提交', 'Submit') : L('写好了', 'Check')
   tripMessage(direct ? L('想好后点击数字。', 'Tap the number once ready.') : task === 'fill' ? L('点击方框可以修改。', 'Tap any box to edit.') : L('左边写算式，右边填得数，点击方框可切换。', 'Write the expression on the left and the result on the right.'))
@@ -1680,7 +2088,7 @@ function tripCheck() {
       return fail(grade.reason)
     }
     const line = (expr ? expr + ' = ' : '') + t.result
-    if (t.split && !t.firstLine) { t.firstLine = line; beginStep(); tripMessage(L('第一步正确，现在两人都从队头数了。', 'Step 1 correct. Now both ranks are from the front.')); return }
+    if (t.split && !t.firstLine) { t.firstLine = line; beginStep(); tripMessage(L('第一步正确，现在两人都从左边数了。', 'Step 1 correct. Now both positions are counted from the left.')); return }
     t.equation = line
     $('playBox').querySelector('.mathKeys').hidden = true
   }
@@ -1769,7 +2177,7 @@ function together() {
     $('tgStory').innerHTML = EN ? '<b>Ticket ' + first + '</b> is being served, and <b>I hold ticket ' + last + '</b>. Numbers are called in order.' : '<b>' + first + ' 号</b>正在办业务，<b>我拿着 ' + last + ' 号</b>。大家按顺序叫号。'
     $('tgLine').innerHTML = Array.from({ length: n + 1 }, (_, i) => {
       const id = first + i, label = i === 0 ? L('窗口', 'Window') : id === last ? ME : ''
-      return '<button data-seat="' + id + '" aria-label="' + L(id + ' 号' + label, 'Ticket ' + id + ' ' + label) + '"><span>' + label + '</span>' + pic('animal', i + 1) + '<b>' + id + '</b></button>'
+      return '<button data-seat="' + id + '" aria-label="' + L(id + ' 号' + label, 'Ticket ' + id + ' ' + label) + '"><span>' + label + '</span>' + pic('animal', i + 1, null, -1) + '<b>' + id + '</b></button>'
     }).join('')
     $('tgTitle').textContent = L('同样是 ' + n + ' 个，数的是谁？', 'Both have ' + n + ' people — which ones are counted?')
     control('left').textContent = range(first, last - 1)
@@ -1828,22 +2236,22 @@ function together() {
 }
 
 const reflection = EN ? [
-  ['Separate "how many ahead" from "my rank".', 'Line up 3 toys and let the 3rd represent your child. Ask them to point out which question includes themselves.'],
+  ['Separate how many are on my left from my position counting from the left.', 'Line up 3 toys and let the 3rd represent your child. Ask them to point out which question includes themselves.'],
   ['Same line, different question, different people counted.', 'Ask your child to highlight two different sets of 6 tickets. Can you guess both questions?'],
   ['A dot stands for a person; a line stands for one move.', 'Have your child hop from 2 to 6. Standing on 2 before moving is 0 steps—why?'],
   ['When counting from both ends, check who gets touched twice.', 'Use a coin as "me". Count from both ends and notice how many times your finger touches the coin.'],
-  ['Rank changes with direction while the total stays fixed.', 'Reverse the front and back of a toy line without recounting. Whose rank changes? Does anyone keep the same rank?'],
+  ['Rank changes with direction while the total stays fixed.', 'Start from the other end of the row of toys. Whose rank changes? Does anyone keep the same rank?'],
   ['My rank depends only on those ahead of me.', 'Ask your child how to add two people to the line without changing their own rank.'],
   ['Separate objects from intervals.', 'Line up four pens, then form them into a closed loop. Returning to the first pen, do you need another pen?'],
   ['Given the count in between, work backward to the endpoints.', 'Ask your child to invent a case with 0 people in between. Are the two ticket numbers equal or consecutive?'],
   ['"Passing 2 runners" and "passing 2nd place" are different.', 'Act out a toy race. After passing 2nd place, move the two toys to their new spots.'],
   ['Align both clues to the same direction first.', 'Draw a row of dots and mark two people from opposite ends. If you count from the other side, does the number between them change?']
 ] : [
-  ['把“前面有几个”和“我排第几”分开。', '把 3 个玩具排好，用第 3 个代表孩子。请她指给你看，哪个问题要把自己算进去？'],
+  ['把“左边有几个”和“从左数我排第几”分开。', '把 3 个玩具排好，用第 3 个代表孩子。请她指给你看，哪个问题要把自己算进去？'],
   ['同一支队伍，换个问题就可能换了要数的人。', '请她点出两组不同的 6 个号码。你能猜出她心里的两道题吗？'],
   ['一个圆圈代表人，一条线代表一次移动。', '请她从 2 跳到 6。停在 2 上还没有动，为什么不能算第一步？'],
   ['从两边数同一个人，留意他被数了几次。', '用一枚硬币当作“我”。从两头分别数一遍，手指碰到了几次这枚硬币？'],
-  ['位置随方向变化，总人数保持不变。', '把队头和队尾对调，先不重数。她猜谁的名次会变？有没有人留在正中间？'],
+  ['位置随方向变化，总人数保持不变。', '先从左数，再从右数。她猜谁的名次会变？有没有人留在正中间？'],
   ['位置只取决于前面的人数。', '请她想一个办法，让队里多两个人，自己的名次却不变。'],
   ['区分物体本身与物体之间的间隔。', '让她把四支笔摆成一排，再围成一圈。沿着圈回到第一支笔，还需要再放一支吗？'],
   ['已知中间人数，也可以反向推断号码。', '请她出一道中间没有人的题。两个号码相同，还是相邻？'],
@@ -1863,22 +2271,22 @@ addEventListener('hashchange', togetherFromLink)
 togetherFromLink()
 
 const offscreenQuestions = EN ? [
-  'Line up three toys. You are the 3rd one: first point to "the ones ahead of me", then point to "the first three".',
+  'Arrange three toys in a row. You are third from the left. Point to the toys to your left, then count from the left up to yourself.',
   'Highlight six tickets and let a parent guess the question. Can you shift one ticket so the answer is still six?',
   'Draw four circles on paper. Ask a parent how many hops it takes to go from the first circle to the last.',
   'Use a coin as yourself. Count from both ends up to you: how many times did you touch the coin?',
-  'Line up toys and reverse the direction. Whose rank changed? What about the middle one?',
+  'Line up toys and count from the opposite end. Whose rank changed? What about the middle one?',
   'Find a way to add two more people to a line while keeping your own rank unchanged.',
   'Place four pens in a row, then in a closed ring. Are there the same number of gaps both times?',
   'Make up a queue problem with 0 people in between. Are the two ticket numbers the same or consecutive?',
   'Act out a toy race. After passing 2nd place, move both toys to their new positions.',
   'Pick two toys from opposite ends. If you count from the other side, does the count between them change?'
 ] : [
-  '把三个玩具排成一排。你是第三个，先指给家人看“前面的人”，再指一遍“前三个人”。',
+  '把三个玩具排成一排。你是第三个，先指给家人看你左边的玩具，再从左数到你自己。',
   '请点亮六个号码，让大人猜题。你能换掉一个号码，还让答案是六吗？',
   '在纸上画四个圈。让家人猜一猜，从第一个跳到最后一个要跳几次。',
   '拿一枚硬币当自己。从两头数到你，碰到了几次这枚硬币？队伍里有几个你？',
-  '把玩具排成一排，掉转方向。谁的名次变了？中间的人呢？',
+  '把玩具排成一排，换一边开始数。谁的名次变了？中间的人呢？',
   '请你想一个办法，让队里多两个人，自己的名次却不变。',
   '把四支笔排成一排，再围成一圈。两次的空隙一样多吗？',
   '出一道中间没有人的题。两个号码相同，还是相邻？',
