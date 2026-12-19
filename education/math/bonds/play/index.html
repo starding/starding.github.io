@@ -1,0 +1,1740 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#d4eaf3"><meta name="description" content="和小动物一起分一分、补一补，找出不同故事里相同的数量关系，自己用加减法解决问题。">
+<title>拼拼看 · 从数数到加减法｜女儿的教育 · 数学 00</title>
+<style>/* The play room and the book cover share one landscape. */
+:root{
+ --dark:#233f3c;--forest:#116352;--green:#156654;
+ --mid:#365954;--touch:clamp(46px,6.7dvh,98px);--font:clamp(17px,min(1.7vw,2.52dvh),47px);
+ --bar:clamp(70px,11dvh,190px);--space:clamp(16px,3.65vw,170px);
+ --hTitle:clamp(27px,min(4.2vw,5.75dvh),116px);
+ --hStory:clamp(21px,min(3.05vw,3.92dvh),78px);
+ --action:clamp(21px,min(2.7vw,3.45dvh),62px);
+}
+body{background:#faf7ed;color:var(--dark);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif}
+.pageArt{position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden;contain:paint}
+.pageArt svg{width:100%;height:100%}
+.pageArt:after{content:"";position:absolute;inset:0;background:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTYwIj48ZGVmcz4gIDxmaWx0ZXIgaWQ9InBhcGVyIj48ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iLjU2IiBudW1PY3RhdmVzPSIyIiBzdGl0Y2hUaWxlcz0ic3RpdGNoIi8+PC9maWx0ZXI+PC9kZWZzPjxyZWN0IHdpZHRoPSIxNjAiIGhlaWdodD0iMTYwIiBmaWx0ZXI9InVybCgjcGFwZXIpIiBvcGFjaXR5PSIuNTciIHN0eWxlPSJtaXgtYmxlbmQtbW9kZTpzb2Z0LWxpZ2h0IiBwb2ludGVyLWV2ZW50cz0ibm9uZSIvPjwvc3ZnPg==');mix-blend-mode:multiply;opacity:.24}
+/* Animal poses. The ticket, selection and name stay put, including on touch. */
+.pal{overflow:visible;pointer-events:none}
+.pal :is(.pa-closed,.pa-grin){opacity:0}
+:is(.chosen,[data-seat][aria-pressed=true]) .pal .pa-smile{opacity:0}
+:is(.chosen,[data-seat][aria-pressed=true]) .pal .pa-grin{opacity:1}
+#journey .tPlay .face .pal,#card #stage:not(.flat) .line .face .pal,.together .tg-row .pal{filter:none;translate:none;transform:none}
+#card #stage:not(.flat) .line .face.absent .pal{filter:grayscale(1)}
+.together .tg-row button[aria-pressed=true] .pal{transform:none}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ :is(.face,[data-seat]) .pa-gaze{transition:transform 150ms ease-out}
+ :is(.face,[data-seat]):is(:hover,:focus-visible):not(:disabled,.absent) .pa-gaze{transform:translate(-1.65px,-.7px)}
+}
+@media(prefers-reduced-motion:no-preference){
+ :is(.face,[data-seat]):active:not(:disabled,.absent) .pa-torso{transform:translateY(2px) scaleY(.98)}
+}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body,h1,h2,h3,p,ul{margin:0;padding:0}
+html{font-size:var(--font);color-scheme:light}
+body{min-height:100dvh;line-height:1.5;overscroll-behavior-y:contain}
+button,a{touch-action:manipulation;color:inherit;border:0;font:inherit;background:none;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer;font-weight:680;padding:0}
+button:disabled{cursor:default}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:4px solid var(--forest);outline-offset:3px}
+h1:focus,h2:focus{outline:none}strong{color:var(--forest);font-weight:820}
+.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.ico{height:1.25em;width:1.25em;flex:none}
+.prop,.pal{display:block;width:100%;height:auto;max-height:100%;pointer-events:none;user-select:none}
+#room{display:flex;flex-direction:column;justify-content:space-between;min-height:100vh;min-height:100dvh;text-align:center;overflow:clip}
+.top,.top>div,.actions,.self,.numbers,.deskButtons,.lineup,.formula,.bottom,.scene,.rack,.objects,.pile,.divide,.hidepair,.put,.strip,.versus,.waiting,.twins,.stories,.playtable,.author,.deskButtons,.drawerHead,.farewell,.counterRow,.boardAction,.boardLine,.arrange{display:flex;align-items:center;justify-content:center}
+.top{padding:max(.4em,env(safe-area-inset-top)) var(--space) .35em;min-height:var(--bar);justify-content:space-between;color:var(--mid);font-size:var(--font)}
+.top>div{gap:clamp(8px,1vw,33px)}
+.top button,.round{height:var(--touch);min-width:var(--touch);border-radius:999px;background:#fffefaac;color:var(--mid)}
+.top .level{padding:0 1.05em;gap:.55em;letter-spacing:.03em}
+.top .ico,.round .ico{width:calc(var(--touch)*.48);height:auto}
+.top .level .ico{width:1.05em}
+.question{padding:1.75dvh 3vw 1dvh;max-width:min(98vw,185dvh);margin:auto;line-height:1.38;text-wrap:balance}
+.question p{color:var(--mid);font-size:var(--hStory);font-weight:610;margin-bottom:.31em}
+h1{font-size:var(--hTitle);font-weight:800;letter-spacing:.015em}
+.scene{position:relative;flex:1;min-height:15dvh;align-self:center;width:min(94vw,171dvh);padding:2dvh 0 1.7dvh;isolation:isolate}
+.bottom{flex-direction:column;width:100%;gap:1.4dvh;padding:1.5dvh 2vw max(4.8dvh,env(safe-area-inset-bottom));font-size:var(--font)}
+#note{min-height:1.55em;font-weight:630;color:var(--mid);line-height:1.55;max-width:min(94vw,138dvh);text-wrap:balance}
+#note.error{color:#884322}#note.helping{color:#334847}
+#note.success{color:#194e41;font-size:1.16em;line-height:1.44}
+.actions{min-height:8dvh}
+.primary,.secondary{font-size:var(--action);font-weight:760;line-height:1.24;min-height:max(49px,8.1dvh);min-width:7.05em;color:#563306;padding:.49em 1.38em;border-radius:999px;background:#ffcd59;box-shadow:0 .14em #df922b,0 .28em .75em #be89352e,inset 0 .07em #fff2be8a;transition:background .17s}
+.solved .primary{background:#17705d;box-shadow:0 .14em #0e5548,0 .3em .6em #50612f24;color:#fff}
+.secondary{background:#fffdf1db;color:var(--forest);box-shadow:0 .12em #d6c69599}
+.primary:disabled{background:#f9e0a0e0;box-shadow:0 .11em #dcb7706b;color:#896331}
+.self{gap:.9em}
+@media(hover:hover){.round:hover,.top button:hover,.secondary:hover,.key:hover:not([aria-pressed=true]),.supply:hover{background:#fff}.primary:not(:disabled):hover{filter:brightness(1.06)}.piece:not(:disabled):hover .prop{filter:brightness(1.04);translate:0 -3%}}
+.primary:active:not(:disabled),.secondary:active,.key:active,.supply:active{translate:0 2px}
+.friend{width:min(20vw,24dvh);flex:none}
+.rack{gap:min(5vw,9dvh);width:100%;align-items:center}
+.rack>.objects{max-width:calc(100% - min(26vw,34dvh));min-width:0}
+.pile{position:relative;gap:var(--gap,0px);flex-wrap:wrap;min-width:0}
+.piece,.goalGap{display:flex;align-items:center;justify-content:center;position:relative;flex-shrink:0;width:var(--size,min(11vw,15dvh));height:var(--size,min(11vw,15dvh));border-radius:25%}
+.countable{flex-wrap:nowrap;--size:min(18dvh,13.4vw,calc(66vw / var(--len)),calc(118dvh / var(--len)))}
+.orchard .friend{width:min(21vw,28dvh)}
+.orchard .objects{margin-top:6dvh}
+.scatter .piece:nth-child(odd){top:-6dvh}
+.scatter .piece:nth-child(even){top:3dvh}
+.scatter .piece:nth-child(3n){top:-10dvh}
+.piece:active .prop,.loose:active .prop{scale:.94}
+.stamp,.badge,.above{position:absolute;display:inline-grid;place-items:center;z-index:2;border-radius:50%;font-size:clamp(17px,min(3vw,4.7dvh),85px);font-weight:760;min-width:1.56em;height:1.56em;line-height:1;background:#156654;color:white;box-shadow:0 .09em .25em #244d3925;left:50%;top:52%;transform:translate(-50%,-50%);pointer-events:none}
+.stamp{border:.085em solid #fffdec}
+.badge{background:#fffcef;color:#254c46;padding:0 .28em;border-radius:1em}
+.stamp.up{top:-22%;font-size:clamp(15px,min(2.5vw,3.6dvh),68px);background:#fffcf1;color:#284940}
+.stamp.down{top:124%;font-size:clamp(16px,min(2.8vw,4.35dvh),74px)}
+.rail,.goalrow{--size:min(14dvh,calc(67vw / var(--len)),calc(115dvh / var(--len)));flex-wrap:nowrap}
+.emptySlot,.goalGap{border:clamp(2px,.28dvh,6px) dashed #697b6f90;border-radius:22%;width:89%;height:89%;background:#fffdf474}
+.goalGap{width:var(--size);height:var(--size);border-radius:50%;scale:.87}
+.divide{width:100%;gap:min(1.5vw,3dvh)}
+.dishbox{text-align:center;width:36%;position:relative}
+.divide .friend{width:min(14vw,20dvh)}
+.dish,.onmat,.arrange{width:100%;background:#fff6dedd;border-radius:2em;flex-wrap:wrap;box-shadow:0 .24em #cfac7380,inset 0 0 0 .21em #fffdf4bd;align-content:center;padding:.4em}
+.dish{min-height:min(30dvh,22vw);--size:min(11.7dvh,6.1vw)}
+.dishbox .badge,.dishlabel{position:absolute;top:calc(100% + .4em);left:50%;transform:translateX(-50%);white-space:nowrap;font-size:1.1em;line-height:1.5;font-weight:710}
+.scene.pick,.scene.split{padding-bottom:7dvh}
+.hidepair,.put{gap:min(4vw,7dvh);width:100%}
+.hideScene .objects{width:74%}
+.onmat{min-height:min(22dvh,17vw);--size:min(10.7dvh,7.3vw);width:min(30vw,57dvh)}
+.lid,.bucket{position:relative;width:min(24vw,33dvh);flex:none}
+.lid .badge{top:55%}
+.lid{transform-origin:50% 100%;animation:settle .45s ease-out}
+@keyframes settle{from{opacity:.35;translate:0 -30%}70%{translate:0 3%}to{translate:0 0}}
+.revealed{animation:peek .34s ease-out}
+@keyframes peek{from{opacity:.2;scale:.8}to{opacity:1;scale:1}}
+.put .pile{width:min(37vw,65dvh);--size:min(12dvh,9.15vw)}
+.bucket .badge{top:65%}
+.bucket .heap{position:absolute;top:15%;left:12%;width:76%;display:flex;justify-content:center;--size:min(4vw,6dvh);z-index:-1}
+.heap .piece{margin:0 -2%}
+.versus{flex-direction:column;gap:1.6dvh;--size:min(10.7dvh,10vw,calc(72vw / var(--wide)));--lead:calc(var(--size)*1.32)}
+.lineup{gap:min(3vw,5dvh);justify-content:flex-start;width:100%}
+.columns{display:grid;grid-template-columns:repeat(var(--wide),var(--size))}
+.partner{width:var(--lead);position:relative}
+.partner .pal{max-height:13.8dvh}
+.partner span{position:absolute;right:107%;top:50%;font-weight:700;transform:translateY(-50%);white-space:nowrap;font-size:1em}
+.paired{position:relative}
+.paired:before{content:'';position:absolute;inset:0 2% -45% 2%;border-radius:33% 33% 0 0;background:#fffef3a3;z-index:-1}
+.lineup:last-child .paired:before{inset:-44% 2% 0;border-radius:0 0 33% 33%}
+.anon .partner{display:none}
+.column .stamp,.tick{font-size:clamp(15px,min(2vw,3.4dvh),62px)}
+.surplus{background:#fff5bc;border-radius:16%}
+.busPair{display:flex;align-items:center;gap:3vw}
+.busPair div{width:min(22vw,32dvh);font-size:1.15em}
+.busPair .ico{width:1.7em;height:1.7em}
+.stories{width:100%;gap:1.2em}
+.storyOption{display:flex;align-items:center;gap:.3em;flex:1;background:#fffef1da;border-radius:1.25em;text-align:left;padding:0 .65em 0 0;box-shadow:0 .18em #3550341c}
+.storyOption:has(.choice[aria-pressed=true]){background:#fff3c5;box-shadow:inset 0 0 0 .16em #16705d,0 .18em #3550341c}
+.choice{justify-content:flex-start;padding:1em .28em 1em .7em;min-height:6.5em;gap:.7em;text-align:left;flex:1;line-height:1.5;border-radius:1.1em;font-size:clamp(19px,min(2.25vw,3.1dvh),62px)}
+.choice>.prop{width:3.2em;flex:none}
+.readChoice{background:#f1f4e8}
+.strip{display:grid;grid-template-columns:minmax(0,var(--l)) minmax(0,var(--r));width:min(62vw,95dvh);gap:.3em;font-size:clamp(21px,min(3vw,4dvh),81px)}
+.strip.point{grid-template-columns:minmax(3.5em,var(--l)) minmax(4.5em,var(--r));font-size:clamp(18px,min(2.3vw,3.2dvh),62px)}
+.seg{border-radius:.5em;min-height:2.05em;padding:.1em .2em;display:grid;place-items:center;color:#21443e;background:#fffdfa;font-weight:750;box-shadow:inset 0 -.11em #28452a1c}
+.seg.whole{grid-column:1/3;background:#fffdf1}.seg.left{background:#b9e0f8}.seg.right{background:#ffdd87}
+.seg.lit,.seg[aria-pressed=true]{box-shadow:inset 0 0 0 .15em var(--forest)}
+.twins{gap:min(5vw,7dvh)}
+.twins .strip{width:min(39vw,59dvh)}.twins small{font-weight:680;font-size:1em;display:block;margin-bottom:.4em}
+.numbers{gap:clamp(5px,.65vw,26px);flex-wrap:wrap}
+.key{font-size:clamp(23px,min(2.6vw,4.1dvh),78px);width:clamp(44px,min(7vw,7.6dvh),165px);height:clamp(44px,7.4dvh,158px);border-radius:.63em;background:#fffef6;color:#244c45;box-shadow:0 .1em #a4864f54}
+.key[aria-pressed=true],.round[aria-pressed=true],.hideNumber[aria-pressed=true]{background:#146855;color:white;box-shadow:0 .1em #094c39}
+.ops{gap:1em}.ops .key{width:2.7em}
+.formula{gap:.38em;font-size:clamp(24px,min(3.75vw,5.7dvh),96px);font-weight:720;line-height:1.35}
+.formula.double{gap:1.15em;font-size:clamp(22px,min(3.35vw,4.5dvh),75px)}
+.field{display:inline-flex;align-items:center;justify-content:center;padding:0 .25em;min-width:1.31em;background:#fffdf0;color:#135748;border-radius:.33em;margin:0 .11em}
+.entry,.hideNumber{font:inherit;border-radius:.43em;color:#12453d;background:#fffef4;min-width:max(44px,1.5em);min-height:max(44px,1.6em);padding:0 .18em}
+.entry.current,.entry:hover{box-shadow:inset 0 0 0 .08em #16715c}
+.entry.current:empty:before{content:'?';color:#3c7160}
+.entry:disabled{opacity:.68}
+.editor .undo{font-size:var(--font)}
+.answerbox{font-size:.72em;margin-left:.48em;display:flex;align-items:center;gap:.4em}
+.equation .guide{width:min(18vw,19dvh)}
+.playtable,.author{gap:min(3vw,5dvh);width:100%}
+.workPlate{width:min(42vw,67dvh)}
+.arrange{min-height:24dvh;gap:0}
+.loose{width:min(7.7vw,11.3dvh);height:min(7.7vw,11.3dvh);border-radius:50%}
+.supply{background:#fffdfa;border-radius:999px;min-height:var(--touch);gap:.25em;padding:.25em 1em .25em .5em;font-size:1.05em;margin-top:1em}
+.supply .prop{width:2em}.supply:disabled{opacity:.6}
+.longShort{flex-direction:column;gap:.65em}
+.longShort .workPlate{display:flex;align-items:center;gap:1em;width:96%}
+.longShort .arrange{justify-content:flex-start;min-height:12dvh;flex:1}
+.longShort .loose{width:min(6.6vw,9.4dvh);height:min(6.6vw,9.4dvh)}
+.longShort .supply,.counterRow .supply{margin-top:0}
+.author{flex-direction:column;gap:1em}
+.ownGroup .onmat{--size:min(5vw,7.4dvh)}
+.hideNumber{font-weight:750;font-size:1.25em;min-width:2em;margin-top:.4em}
+.littleLid{width:40%}.bothPlates{font-weight:650}
+.waiting{width:100%;max-width:148dvh;align-items:flex-end}
+.rider{width:calc(100% / var(--seats));position:relative;flex-direction:column;display:flex;align-items:center;padding:0}
+.rider .pal{width:95%}.rider .badge{position:static;transform:none;font-size:1.17em;margin-top:5px}
+.rider.inside .pal{opacity:.38;filter:grayscale(.76)}
+.rider .above{top:0;transform:translate(-50%,-110%);font-size:.89em;border-radius:.6em;white-space:nowrap;background:#fffdf1;color:#365954;padding:0 .44em}
+.myself .above{background:#ffcc61;color:#55320c}
+.rider[aria-pressed=true] .badge,.rider.counted .badge{background:#16715c;color:white}
+.scratch{width:min(85vw,125dvh);padding:.5em 1em;border-radius:1.4em;background:#fffdf2d9}
+.counterRow{gap:.4em;justify-content:flex-start}
+.boardLine{flex:1;justify-content:flex-start}
+.boardLine .prop{width:10%;max-width:7dvh}
+.counterRow .supply{padding:.13em .5em;background:#fff}
+.boardAction{gap:1.1em}
+.ink{color:var(--forest);min-height:44px;line-height:1.45}
+.ink:disabled{opacity:.46}
+dialog{border:0;background:#fffdf6;border-radius:1.35em;padding:0 min(4vw,1.5em) 1.3em;width:min(95vw,33em);max-height:88dvh;color:var(--dark);font-size:clamp(16px,min(2.2vw,2.4dvh),40px)}
+dialog::backdrop{background:#1c3e435c;backdrop-filter:blur(5px)}
+.drawerHead{background:#fffdf6;gap:.5em;position:sticky;top:0;padding:1.1em 0 .8em;z-index:3}
+.drawerHead h2{flex:1;font-size:1.32em}
+.drawerHead .round{background:#edf3ec}.drawerHead .reverse .ico{transform:rotate(180deg)}.close{font-size:1.42em}
+.quiet{margin:.3em 0;text-align:center;color:#4a625d;font-weight:560}
+.deskButtons{gap:.72em;flex-wrap:wrap;margin:1.25em 0}
+.deskButtons .secondary,.deskButtons .primary{min-height:3.08em;font-size:1.03em;line-height:1.34;padding:.4em 1em}
+.deskButtons .secondary{background:#e9f1e9;box-shadow:none;flex:1 1 44%}
+.deskButtons .primary{width:100%;min-height:3.4em}
+.group h3,.guideText h3{margin:1.25em 0 .46em;font-size:1.1em}
+.group>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.47em}
+.mapLevel{min-height:4.8em;flex-direction:column;gap:.29em;background:#ebf3eb;border-radius:.83em;font-size:.9em;line-height:1.25;padding:.48em .35em}
+.mapLevel span{font-size:1.4em;color:var(--forest)}
+.mapLevel.here{background:#ffe7a5}
+.guideText p,.logs{line-height:1.73}
+.guideText details,.logs li{border-bottom:1px solid #dce7df;padding:.4em 0;list-style:none}
+summary{cursor:pointer;font-weight:700;line-height:2}
+.logs small{display:block;font-size:.92em}
+.farewell{gap:3%;padding:.6em}.farewell .friend{width:24%}
+@media(max-aspect-ratio:1/1){
+ .pageArt svg{width:141%;margin-left:-20%}
+ .rack{flex-direction:column;gap:2.4dvh}
+ .rack>.objects,.hideScene .objects{max-width:none;width:98%}
+ .rack>.friend,.divide>.friend,.guide{width:min(28vw,20dvh)}
+ .orchard .objects{margin-top:1.5em}
+ .countable{--size:min(14.3dvh,calc(88vw / var(--len)))}
+ .scatter .piece:nth-child(odd){top:-1.7dvh}.scatter .piece:nth-child(even){top:2.3dvh}.scatter .piece:nth-child(3n){top:-4dvh}
+ .divide{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;justify-items:center;gap:2.3dvh 2.5vw}
+ .divide>.friend{grid-row:1;width:min(23vw,15dvh)}
+ .divide>.friend:last-child{grid-column:2}
+ .pick .divide:not(:has(.friend:last-child)) .friend{grid-column:1/3}
+ .dishbox{width:100%}.dish{min-height:18dvh;--size:min(12.6vw,9.3dvh);padding:.4em .25em}
+ .onmat{width:43vw;min-height:14dvh;--size:min(12vw,8.4dvh);padding:.28em}
+ .lid,.bucket{width:min(38vw,21dvh)}
+ .rail,.goalrow{--size:min(14vw,calc(90vw / var(--len)))}
+ .buildScene{gap:5dvh}
+ .scene.fill,.scene.filled{padding-bottom:5dvh}
+ .put .pile{width:47vw;--size:14vw}
+ .busPair div{width:36vw}
+ .twins .strip{width:43vw}
+ .strip{width:85vw}
+ .partner span{position:static;display:block;transform:none;font-size:.78em}
+ .versus{--size:min(13vw,calc(76vw / var(--wide)),10.3dvh);--lead:1.32;gap:1.4dvh}
+ .partner{width:15vw}.lineup{gap:1vw}
+ .paired:before{bottom:-125%}.lineup:last-child .paired:before{top:-110%}
+ .stories{flex-direction:column;align-items:stretch;gap:1em}
+ .choice{min-height:5.5em;padding:.85em .18em .85em .62em;font-size:clamp(18px,3.5vw,26px)}
+ .choice>.prop{width:2.6em}
+ .workPlate{width:45vw}.arrange{min-height:18dvh;padding:.35em}.loose{width:min(12.8vw,7.5dvh);height:min(12.8vw,7.5dvh)}
+ .ownGroup .onmat{--size:10vw}
+ .longShort .workPlate{gap:.35em;flex-direction:column}
+ .longShort .arrange{width:100%;min-height:12vw}
+ .longShort .loose{width:8.25vw;height:11vw}
+ .longShort .supply{min-height:42px}
+ .supply{font-size:1em}
+ .rider .above{font-size:clamp(12px,3vw,19px);padding:0 .25em}.rider .badge{font-size:1em}
+ .scratch{width:92vw;padding:.6em}.scratch .supply{padding:.15em .35em}
+ .equation .guide{width:min(28vw,18dvh)}
+ .scene.strip{width:94vw}
+}
+@media(max-width:760px){
+ :root{--font:clamp(16px,3.45vw,22px);--hStory:clamp(19px,4.35vw,30px);--hTitle:clamp(25px,6.15vw,39px);--action:clamp(20px,4.35vw,30px);--touch:clamp(44px,6.1dvh,58px);--bar:max(61px,9dvh)}
+ .top .level{font-size:.95em}
+ .question{padding-top:1.5dvh;max-width:100%}
+ .bottom{gap:1.6dvh;padding-bottom:max(4.1dvh,env(safe-area-inset-bottom))}
+ .primary,.secondary{min-width:6.3em;min-height:max(49px,6.6dvh)}
+ .actions{min-height:0}
+ .self .primary,.self .secondary{min-width:5.7em;padding:.52em 1em}
+ .numbers:not(.ops){display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1.15vh 1.25vw;width:min(92vw,27em)}
+ .key{width:100%;height:max(45px,6dvh)}
+ .numbers:not(.ops) .key:last-child:nth-child(11){grid-column:span 2}
+ .editor{gap:.24em;flex-wrap:wrap;max-width:96vw}
+ .answerbox{font-size:.85em;margin-left:0}
+ .formula.double{flex-wrap:wrap;gap:.15em 1em}
+ .entry{min-width:44px}
+ .scene.match,.scene.strip{padding:2dvh 0}
+ html[lang=en] .question{--hTitle:clamp(22px,5.7vw,34px);--hStory:clamp(17px,4.67vw,29px)}
+ .deskButtons .secondary{font-size:.96em;padding:.48em .55em}
+}
+@media(max-height:730px){
+ .top{min-height:56px;padding-block:6px}.question{padding-top:.65dvh}.question p{margin-bottom:.1em}
+ .bottom{gap:1.18dvh;padding:1.15dvh 2vw max(2.8dvh,env(safe-area-inset-bottom))}
+ .scene{padding-top:1.15dvh;padding-bottom:1.15dvh}
+ .scene.pick,.scene.split{padding-bottom:7.3dvh}
+ .choice{min-height:4em}
+ .dish{min-height:15dvh}
+}
+@media(max-height:510px) and (orientation:landscape){
+ :root{--hTitle:clamp(19px,5.65dvh,26px);--hStory:clamp(17px,4.6dvh,21px);--touch:42px;--font:15px;--bar:48px;--action:18px}
+ .top{position:absolute;inset:0 0 auto;padding:5px 1.7vw;z-index:2;pointer-events:none}
+ .top button{pointer-events:auto}
+ .question{padding:1.7dvh 0 0;width:66vw;max-width:66vw}
+ .equation .question{width:59vw;max-width:59vw}
+ .equation:not(.free) .guide{display:none}.equation .scene.blank:has(.guide){min-height:1px;flex:0}
+ .bottom{gap:1.2dvh;padding:1.5dvh 1vw 3.25dvh}
+ .key{min-width:38px;width:6.8vw;height:40px;font-size:21px}
+ .numbers:not(.ops){display:flex;width:100%;gap:.75vw}
+ .numbers:not(.ops) .key:last-child:nth-child(11){grid-column:auto}
+ .primary,.secondary{min-height:40px}
+ .entry{min-height:38px;min-width:38px}
+ .scene.pick,.scene.split{padding-bottom:9dvh}
+ .dish{min-height:25dvh}
+ .choice{font-size:16px;min-height:4em}
+ .rack>.friend{max-width:22dvh}
+ .scene{min-height:0}.longShort .supply{min-height:36px}
+ .equation .partner .pal{max-height:10dvh}
+ .equation .versus{--size:9dvh}
+ .equation #note,.equation.solved #note{font-size:14px}
+ .scratch{padding:.2em 1em}.counterRow .supply{min-height:32px}.boardAction .ink{min-height:30px}
+ .supply{min-height:40px}.arrange{min-height:22dvh}
+ .ops .key{height:40px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.model{width:min(62vw,88dvh);font-size:clamp(21px,min(3vw,4.25dvh),86px);font-weight:760}
+.matchedStory{display:flex;align-items:center;gap:.7em;font-size:clamp(20px,min(3vw,4.55dvh),75px);text-align:left;max-width:100%}
+.matchedStory .prop{flex:none;width:3.15em}
+.segment{border-radius:.62em;line-height:1.3;padding:.34em 0 .44em;min-width:0;display:flex;justify-content:center;align-items:center;flex-direction:column;background:#fffdf1}
+.segment small{font-size:.68em;font-weight:630}
+.segment.emphasis{box-shadow:inset 0 0 0 .11em #176853}
+.segment.one{background:#c3e3fa}.segment.other{background:#ffe191}
+.segment>div{display:flex;align-items:baseline;gap:.24em;justify-content:center;flex-wrap:wrap}
+.pairParts{display:flex;margin-top:.22em;align-items:stretch}
+.beads{display:flex;width:100%;justify-content:space-around;align-items:center;margin-top:.22em}
+.beads i{height:.42em;width:.42em;background:#305e51;border-radius:50%;animation:bead .25s calc(48ms * var(--j)) backwards}
+@keyframes bead{from{opacity:.2;transform:translateY(-.34em)}to{opacity:1;transform:none}}
+.twin>.model{width:min(41vw,66dvh)}
+.twin .model small{margin:0}
+.twin .model .segment{font-size:clamp(20px,min(2.65vw,3.7dvh),76px)}
+.twin .segment small{font-size:.63em}
+.seg,.hideNumber{min-height:max(44px,2em)}
+.equation .scene.compare{padding-block:1dvh}
+.scene.strip .strip{--l:1fr}
+.scene.stories,.scene.strip{display:flex}
+@media(min-width:691px) and (max-aspect-ratio:1/1){
+ .dish{--size:10.3vw;min-height:14dvh}
+ .hideScene .friend,.orchard .friend,.divide>.friend{width:min(24vw,14dvh)}
+ .hideScene{gap:1em}.hideScene .onmat{--size:9.75vw;min-height:14dvh}
+ .onmat{width:42vw}.scene.pick,.scene.split{padding-bottom:5.55dvh}
+}
+@media(max-width:690px){
+ .model{width:86vw}.twin .model{width:min(73vw,46dvh);font-size:20px}.twins{flex-direction:column;gap:.9em}
+ .twin>small{margin-bottom:.12em}.twin .segment{padding:.18em 0 .3em}
+ .twin .segment>div{line-height:1.2}.twin .beads i{width:.33em;height:.33em}
+ .matchedStory{margin-top:.5em}.matchedStory .prop{width:2.5em}
+ .equation:not(.free) .strip{width:84vw}
+}
+@media(max-width:540px) and (orientation:portrait){
+ .dish{--size:clamp(44px,12.7vw,57px);padding:.28em .18em;min-height:17dvh}
+ .arrange{padding:.35em .16em}.loose{width:clamp(44px,12.8vw,58px);height:clamp(44px,12.8vw,58px)}
+ .scene.show .countable{max-width:94vw;--size:clamp(45px,13.4vw,69px);flex-wrap:wrap}
+ .rail{--size:calc(93vw / var(--len))}
+ .longShort .supply{min-height:44px}
+ .longShort .arrange{padding:0;min-height:44px}
+ .longShort .loose{width:min(11vw,48px);height:max(44px,11vw)}
+ .rider .badge{min-height:1.9em}
+ .rider{min-height:70px}
+ .myself .above{font-size:13px}
+}
+@media(max-height:510px) and (orientation:landscape){
+ .twin .segment{font-size:18px}.hideNumber{min-height:44px;margin-top:.16em}
+ .top .round,.top .level,.entry,.key,.primary,.secondary{height:44px;min-height:44px;min-width:44px}
+ .primary,.secondary{min-width:6.2em}.top .level{font-size:14px}
+ .scene.author{padding-block:.3dvh}.author{gap:.4em}
+ .pile.dish{--size:max(44px,11.6dvh)}
+ .rider{min-height:62px}
+ .scene.queue{padding-top:5dvh}
+ .equation .actions{min-height:0}.equation .bottom{padding-bottom:2.2dvh}
+ .scene.match .choice{font-size:16px}
+ .longShort .loose{min-width:44px;min-height:44px}
+}
+@media(max-height:510px) and (max-width:690px){
+ .twins{flex-direction:row}.twin>.model{width:40vw}
+}
+.mapLevel{scroll-margin-block:4em}
+.relate{width:min(86vw,135dvh);font-size:clamp(17px,min(2.12vw,3.15dvh),64px);display:grid;gap:.72em}
+.relation{display:grid;grid-template-columns:1.06fr 1fr;gap:.9em}
+.shortStory,.rels,.relPick,.chosenPart{display:flex;align-items:center;justify-content:center}
+.shortStory{gap:.55em;text-align:left;line-height:1.36;background:#fffef6a8;border-radius:.72em;padding:.3em .64em}
+.shortStory .prop{flex:none;width:1.96em}
+.shortStory .ico{width:1em;height:1em;margin-left:auto}
+.rels{gap:.4em}
+.relPick,.chosenPart{flex:1;align-self:stretch;min-height:max(44px,2.7em);line-height:1.25;background:#fffdf1;color:#244c45;box-shadow:0 .12em #94753538;border-radius:.7em}
+.relPick[aria-pressed=true]{background:#ffe396;box-shadow:inset 0 0 0 .115em #176853}
+.chosenPart{flex-direction:column;font-weight:710;font-size:.84em;background:#c3e3fa;padding:.15em 0}
+.chosenPart.lit{background:#ffe191;box-shadow:inset 0 0 0 .1em #176853}
+.chosenPart .beads{margin-top:.15em}
+@media (max-aspect-ratio:4/5){
+ .relate{width:89vw;gap:2.35dvh;font-size:clamp(16px,4.1vw,28px)}
+ .relation{grid-template-columns:1fr;gap:.25em}
+ .shortStory{min-height:44px;padding:.15em .46em}
+ .relPick{min-height:max(44px,5.8dvh)}
+ .chosenPart{min-height:3.25em}
+}
+@media (max-height:510px) and (orientation:landscape){
+ .relate{width:90vw;gap:1.35dvh;font-size:15px}
+ .relation{gap:.55em}
+ .shortStory{padding-block:0;gap:.34em}
+}
+
+.hideNumber{min-width:max(44px,2em)}
+.supply,.editor .round,.round.readChoice,.round.close,.round.reverse{min-width:44px;min-height:44px}
+.formula.done .undo{font-size:var(--font)}
+@media(max-width:540px) and (orientation:portrait){
+ .anon.versus{--size:min(15vw,calc(94vw / var(--wide)))}
+ .longShort .loose{width:min(11.25vw,48px);height:max(44px,11vw)}
+ .waiting{width:99vw;flex-shrink:0}
+ .rider .above{padding:0 .11em}
+ .column .piece,.rail .piece,.orchard .piece{min-height:44px}
+}
+@media(max-height:510px) and (orientation:landscape){
+ .longShort .supply{min-height:44px}
+ .mark .versus{--size:max(44px,10.7dvh)}
+}
+
+</style></head><body><div class="pageArt" aria-hidden="true">
+ <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 810" preserveAspectRatio="none">
+ <defs>  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#d3eaf2"/><stop offset=".43" stop-color="#edf6f5"/><stop offset=".74" stop-color="#fffbed"/><stop offset="1" stop-color="#fff5d8"/></linearGradient>
+  <linearGradient id="hill" x2="0" y2="1"><stop stop-color="#ebedc1"/><stop offset=".74" stop-color="#f6ecca"/><stop offset="1" stop-color="#f4e5b8"/></linearGradient>
+  <filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".56" numOctaves="2" stitchTiles="stitch"/></filter>
+  <path id="pine" d="M0-280Q-27-172-64-137L-29-146Q-61-87-93-63L-43-75Q-68-22-117 3Q-10-3 106 7Q65-22 39-74L87-56Q48-105 28-149L56-137Q20-193 0-280Z"/>
+  <path id="tuft" d="M0 0Q-5-10-20-15Q-8-15-2-8Q-6-21-1-26Q3-19 2-7Q10-15 19-13Q8-10 5 0"/>
+  <path id="leaf" d="M0 0Q-34-47-23-91Q15-71 0 0"/>
+  <g id="stalk" fill="#8ba977" stroke="#8ba977" stroke-width="2"><path d="M0 0Q-15-56-51-82" fill="none"/><use href="#leaf" transform="translate(-26 -58) rotate(-29) scale(.45)"/><use href="#leaf" transform="translate(-14 -37) rotate(28) scale(.39)"/><use href="#leaf" transform="translate(-9 -28) rotate(-51) scale(.37)"/></g></defs><rect width="1440" height="810" fill="url(#sky)"/>
+ <g transform="translate(0 -80)"><g transform="translate(-72 339) scale(1.43)"><path fill="#ffffff" opacity=".78" d="M0 15Q35 12 64 0Q110-24 158-4C182 6 269 13 298 17Z"/></g><g transform="translate(1221 383) scale(1.08)"><path fill="#ffffff" opacity=".78" d="M0 15Q35 12 64 0Q110-24 158-4C182 6 269 13 298 17Z"/></g><g transform="translate(1258 300) scale(0.9)"><path fill="#ffffff" opacity=".78" d="M0 15Q35 12 64 0Q110-24 158-4C182 6 269 13 298 17Z"/></g><g transform="translate(196 383) scale(1.4)"><path fill="#ffffff" opacity=".78" d="M0 15Q35 12 64 0Q110-24 158-4C182 6 269 13 298 17Z"/></g><g transform="translate(911 343) scale(1.47)"><path fill="#ffffff" opacity=".78" d="M0 15Q35 12 64 0Q110-24 158-4C182 6 269 13 298 17Z"/></g></g>
+ <g transform="translate(0 52) scale(1 .707)"> <path fill="#d4e7da" d="M0 350 Q138 394 227 443 Q389 501 528 448 Q668 387 866 464 Q1010 516 1204 425 Q1294 375 1440 393 V790 H0Z"/>
+ <path fill="#b9d9c6" d="M0 442 C193 414 333 423 555 552 Q765 654 1034 489 Q1279 419 1440 519 V790 H0Z"/>
+ <path fill="#bad8b8" d="M0 522 Q145 494 363 563 T740 593 Q890 548 1067 545 Q1295 583 1440 443 V790H0Z"/>
+ <g opacity=".83"><use href="#pine" transform="translate(5 587) scale(0.96)" fill="#95bea4"/><use href="#pine" transform="translate(125 592) scale(0.56)" fill="#95bea4"/><use href="#pine" transform="translate(1378 587) scale(1.2)" fill="#95bea4"/><use href="#pine" transform="translate(1456 582) scale(0.83)" fill="#95bea4"/></g></g>
+ <g transform="translate(0 -88) scale(1 .967)"><path d="M0 582 Q432 528 820.8 583 T1440 572 V1000H0Z" fill="url(#hill)"/></g>
+ <g transform="translate(0 100)" opacity=".47"><use href="#tuft" transform="translate(1404 661) scale(0.5)" fill="#6d9873"/><use href="#tuft" transform="translate(44 707) scale(0.8)" fill="#6d9873"/><use href="#tuft" transform="translate(56 642) scale(0.5)" fill="#4a8470"/><use href="#tuft" transform="translate(58 630) scale(0.9)" fill="#6d9873"/><use href="#stalk" transform="translate(140 649) scale(1)"/><use href="#stalk" transform="translate(1400 676) scale(1.2)"/><use href="#stalk" transform="translate(1341 690) scale(0.61)"/></g>
+ </svg></div>
+
+<main id="room"></main>
+<dialog id="desk" aria-labelledby="deskTitle"></dialog>
+<div class="sr" role="status" id="live"></div>
+<script>
+'use strict'
+// The six animals share a ground plane and a skeleton. Keep labels outside
+// the drawing. Mirroring the parent flips the pose and all its local joints.
+function queuePal(index, direction, turnFrame=false) {
+  const k = (index % 6 + 6) % 6
+  const P = (d, fill) => `<path fill="${fill}" d="${d}"/>`
+  const L = (d, stroke, w) => `<path fill="none" stroke="${stroke}" stroke-width="${w}" d="${d}"/>`
+  const O = (x,y,a,b,c) => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${c}"/>`
+  const part = (name,x,y,s) => `<g class="pa-${name}" style="transform-origin:${x}px ${y}px">${s}</g>`
+  const ink='#30263b', white='#fff', milk='#fff6dc', blush='#ff958a', dark='#37314b'
+  const [fur, shade, deep, shirt, hem] = [
+    ['#c47a4a','#a65739','#823e33','#ffbb28','#eb8924'],
+    ['#fffdf6','#f3ddcd','#d9b9ae','#fc6972','#df485c'],
+    ['#ffa439','#ef7627','#d75020','#18b8b2','#139593'],
+    ['#88d63a','#54b737','#288845','#ff823b','#ed562b'],
+    ['#fffdf7','#e5dad9','#30273e','#9d85ed','#7052c9'],
+    ['#ffaaa5','#fb828d','#d75467','#2ac5ac','#119e92']
+  ][k]
+  const paw=k===4?dark:fur, sock=k===4?ink:shade
+  // Catchlights and eyelids travel with the eye, separately from the head.
+  function eye(x,y,w,h,far=false,light=false) {
+    const dx=w*(far?.14:.21), r=w*(far?.79:.75)
+    const pupil = O(x+dx,y+1,r,h*.8,ink) + O(x+dx-r*.31,y-h*.27,r*.31,r*.31,white)
+    return part('eye',x,y,
+      part('open',x,y,O(x,y,w,h,white)+part('gaze',x,y,pupil))+
+      part('closed',x,y,L(`M${x-w*.69} ${y+1}q${w*.66} ${-h*.82} ${w*1.38} 0`, light ? white : ink,3.6)))
+  }
+  const cheek = (x,y,c=blush) => O(x,y,7,4,c)
+  function smile(x,y,w=1) {
+    return `<g transform="translate(${x} ${y}) scale(${w})">`+
+      part('smile',0,3,L('M-7 0Q0 6 6 -1',ink,2.9))+
+      part('grin',0,3,P('M-8 0C-9 -3 -5 -2 0 -2S8 -4 8 -1Q7 9 0 9Q-6 9 -8 0',ink)+
+      P('M-5 6Q-2 2 5 6Q0 12 -5 6','#ff7988'))+'</g>'
+  }
+  const nose = (x,y,c=ink) => `<g transform="translate(${x} ${y})">`+
+    P('M-6 -1Q-6 -4 0 -4T6 -1C6 1 2 5 0 5S-6 1 -6 -1',c)+O(-1.5,-1.8,2,1,'#fff6e18c')+'</g>'
+  let tail='', rear='', skull='', features='', near='', applique=''
+  const mound = P('M17 66C17 40 34 24 61 24C86 24 102 39 104 58C113 77 99 94 64 94C35 94 17 87 17 66',shade)+
+    P('M21 60C21 39 38 23 62 23C88 23 103 39 104 58C115 78 94 90 68 90C39 90 21 81 21 60',fur)
+  const roundEar = (x,y,c,center) => O(x,y,15,15,c)+O(x,y,8.6,8.6,center)
+  switch (k) {
+    case 1: // A lop-sided pair of ears and a heart on a raspberry jersey.
+      rear=part('farEar',65,43,
+        P('M57 44C56 24 55 3 68 3C84 3 81 29 76 46Z',shade)+
+        P('M60 41C60 22 59 3 69 3C84 3 80 29 75 42Z',fur)+
+        P('M66 38C65 25 65 11 70 11C76 11 75 27 72 37Z','#ffa399'))
+      near=part('ear',41,46,
+        P('M27 50C13 38 7 15 19 10C32 4 46 24 49 39Z',shade)+
+        P('M31 52C16 36 10 14 21 9C32 4 46 23 50 43Z',fur)+
+        L('M36 38Q30 22 24 19','#ff9e9c',8))
+      skull=P('M16 70Q16 63 21 57C26 38 41 32 64 32C87 32 100 42 103 59C119 81 99 95 65 95C33 95 16 89 16 70',shade)+
+        P('M20 68Q20 62 23 58C27 39 44 31 65 31C87 31 101 43 103 59C118 78 99 91 66 91C39 91 20 84 20 68',fur)
+      features=cheek(44,74)+O(102,73,4.5,3.2,blush)+
+        L('M52 47q4 -3 8 -2M91 46l4 2','#cb9982',3)+eye(62,62,10,12)+eye(94,61,7.1,10,true)+
+        nose(83,68,'#ed666d')+smile(82,76,.88)
+      tail=O(20,109,12,11,deep)+O(19,107,12,11,shade)+O(17,104,10,8,fur)
+      applique=P('M70 115C65 111 59 108 59 103C59 98 66 96 70 101C74 96 80 98 80 103C80 108 74 112 70 115',milk)
+      break
+    case 2: // Tabby. Broad orange bands continue onto the tail.
+      tail=L('M40 113Q11 122 10 91',shade,14)+L('M39 111Q12 119 10 91',fur,14)+
+        P('M4 100Q11 100 17 96L19 101Q12 106 6 105ZM11 113Q15 113 21 106L25 109Q22 114 17 117Z',shade)+
+        L('M10 91v-5',milk,14)
+      rear=part('farEar',86,47,P('M66 33L88 16Q97 10 99 22L101 54Z',shade)+
+        P('M78 34L91 22Q94 21 94 26L95 43Z','#ffbe8d'))
+      skull=P('M19 55L20 26Q20 12 32 18L52 27Q90 20 101 51L107 66Q114 96 63 96Q13 96 15 68Z',shade)+
+        P('M23 54L23 25Q23 13 33 18L53 27Q90 19 101 50L107 65Q114 92 64 92Q15 92 19 65Z',fur)+
+        P('M58 26.2Q62 25.7 67 25.8L67 35Q65 44 61 36ZM75 26.8L82 29L81 35Q78 41 76 36Z',shade)+
+        P('M21 56Q38 57 36 61Q35 65 19 64ZM19 69Q33 68 32 72Q31 76 21 76Z',shade)
+      near=part('ear',33,45,P('M23 52V25Q23 13 33 18L51 30Z',fur)+
+        P('M30 43L29 28Q29 25 32 26L44 34Z','#ee7153'))
+      features=P('M53 80C53 68 68 69 80 65C91 62 106 59 108 70Q110 88 83 91Q58 94 53 80',milk)+
+        eye(60,56,10.4,11.5)+eye(93,55,7,10,true)+cheek(44,72,'#ff8062')+
+        nose(82,67,'#904236')+smile(81,76)+L('M47 72l-13 -2M47 77l-11 4M101 72l12 -3M102 77l9 3','#954a31',2.4)
+      applique=P('M34 97Q63 102 84 97L86 104Q61 109 33 104ZM31 110Q59 115 87 110L87 116Q62 121 32 116Z',milk)
+      break
+    case 3: // Frog with a broad lower jaw, two eye turrets and a little kerchief.
+      rear=part('farEar',87,56,O(86,49,20,23,shade)+O(87,48,19.5,22,fur))
+      skull=P('M13 69C13 57 26 49 40 45L91 43C94 58 114 56 113 72C112 88 92 96 62 96C29 96 13 87 13 69',shade)+
+        P('M17 67C17 53 36 44 50 43L94 44C100 57 113 55 113 70C113 85 91 92 63 92C34 92 17 84 17 67',fur)+
+        O(50,47,24,25,shade)+O(52,47,23,25,fur)+
+        P('M36 80Q42 77 57 79Q89 82 112 69C112 86 88 93 61 92Q37 91 36 80','#e6f797')+
+        O(26,65,3.2,2.9,shade)+O(30,57,1.9,1.9,shade)+L('M35 37q2 -5 9 -8','#c0f673',3)
+      features=eye(53,48,15.4,17)+eye(90,49,12.2,14.8,true)+
+        cheek(43,70,'#ff9c72')+O(104,65,5,3,'#ff9c72')+O(74,64,1.8,2.1,deep)+O(82,64,1.8,2.1,deep)+
+        part('smile',80,75,L('M56 71Q79 86 102 69',ink,3.3))+
+        part('grin',80,75,P('M58 73Q56 69 60 70Q78 75 100 68Q102 68 101 71C94 90 69 93 58 73',ink)+
+          P('M67 82Q76 75 91 81Q78 90 67 82','#ff8c82'))
+      applique=P('M40 91L68 108L85 91',milk)+O(68,114,2.5,2.5,milk)
+      break
+    case 4:
+      tail=O(27,109,10.5,10,dark)
+      rear=part('farEar',87,37,roundEar(89,30,dark,'#61506a'))
+      skull=mound
+      near=part('ear',34,37,roundEar(29,32,dark,'#61506a'))
+      features=P('M38 66C39 54 53 41 62 42C79 42 76 61 66 70C55 80 36 80 38 66',dark)+
+        P('M85 52C87 39 99 44 103 53Q112 74 99 72Q85 69 85 52',dark)+
+        eye(60,58,9,10.5,false,true)+eye(95,57,6.4,9,true,true)+
+        nose(81,66)+smile(81,75)+cheek(43,77)+O(101,74,4,2.7,blush)
+      applique=P('M69 97Q70 95 72 98L75 103L81 104Q84 104 82 107L77 111L78 117Q78 120 75 118L69 115L63 118Q61 119 61 117L62 110L57 106Q55 104 58 104L65 103Z','#ffef91')
+      break
+    case 5:
+      tail=L('M33 113C6 114 16 92 23 101C30 111 6 116 7 98',shade,5.5)
+      rear=part('farEar',87,37,P('M72 31C89 1 116 32 106 44Q95 49 72 31',shade))
+      skull=mound
+      near=part('ear',37,32,
+        P('M50 25C31 6 7 26 13 46Q20 58 50 25',shade)+P('M47 23C30 9 6 27 14 42Q19 49 47 23','#ff999a')+
+        P('M36 26Q22 20 19 37Q21 40 36 26','#ed6978'))
+      features=eye(56,53,9,10.6)+eye(94,51,6.8,8.8,true)+cheek(40,71,'#f7727e')+smile(82,82,.83)+
+        part('snout',83,68,O(82,69,17.5,11.5,deep)+O(83,67,17.5,11.2,'#ff6f83')+
+          O(78,68,3.1,4.6,'#9e384e')+O(91,67,2.9,4.6,'#9e384e')+L('M76 60l6 -1','#ffb1ac',2.6))
+      applique=L('M50 92l4 15M78 92l3 15',hem,6)+O(54,104,3,3,milk)+O(81,104,3,3,milk)+
+        P('M60 107h15v3a7.5 6.5 0 0 1 -15 0',hem)
+      break
+    default:
+      tail=O(28,110,10,9.5,shade)
+      rear=part('farEar',87,36,roundEar(88,31,shade,'#ffbb82'))
+      skull=mound
+      near=part('ear',35,34,roundEar(30,32,fur,'#ffbc82'))
+      features=P('M59 74C58 53 101 53 105 66C112 83 92 89 78 87Q60 86 59 74','#ffdfb0')+
+        L('M47 39l7 -2M88 38l4 1',deep,3.6)+eye(55,54,10,11)+eye(93,52,7,9.4,true)+
+        O(82,67,9,6.3,ink)+O(79,64.5,3.4,1.5,'#ffffff70')+smile(83,77,.9)+cheek(41,71,'#f68e6d')
+      applique=L('M58 93v11M77 92v8',milk,3.4)+P('M56 117l5 -8h14l5 8',hem)
+  }
+  const body = P('M44 83C42 91 30 104 30 114Q28 125 50 125H77Q91 125 87 109L81 84Z',hem)+
+    P('M44 83C42 91 30 103 31 113Q33 120 45 120H77Q89 120 87 109L81 84Z',shirt)+applique
+  // A third, front-facing pose for the instant between left and right.
+  // Only the turning puzzle and the completion medal use this drawing.
+  if(!direction) {
+    const mirror = s=>s+'<g transform="translate(120 0) scale(-1 1)">'+s+'</g>'
+    let cheeks = mirror(cheek(29,72,k===5?'#ee7280':blush))
+    let frontFace=mirror(eye(39,k===5?52:57,9.8,11.6,false,k===4))
+    let snout=nose(60,66)+smile(60,76)
+    let before='', after=''
+    let frontSkull=mound
+    switch(k) {
+      case 1:
+        before=mirror(L('M41 45Q41 28 35 14',shade,23)+L('M42 45Q42 28 36 14',fur,22)+L('M42 38L36 14',blush,9))
+        snout=nose(60,67,'#ed666d')+smile(60,76,.88)
+        frontSkull=P('M14 70Q14 62 19 56Q26 30 60 30Q94 30 101 56Q106 62 106 70Q106 95 60 95Q14 95 14 70',shade)+
+          P('M17 68Q17 62 21 56Q27 29 60 29Q93 29 100 56Q105 62 105 68Q105 91 60 91Q17 91 17 68',fur)
+        after=mirror(L('M32 43l7 -2','#cb9982',3))
+        break
+      case 2:
+        after=mirror(P('M20 51L20 23Q20 12 29 17L53 32Z',fur)+P('M27 42L26 27Q26 24 29 25L41 32Z','#ee7153')+
+          P('M20 57Q34 58 32 61L19 63ZM20 68L31 68Q33 71 22 74ZM50 25L56 24Q53 41 50 25',shade))
+        snout=O(60,76,21,14,milk)+nose(60,67,'#904236')+smile(60,76)+
+          mirror(L('M28 71l-16 -2M28 76l-13 4','#954a31',2.5))
+        break
+      case 3:
+        frontSkull=O(60,69,49,27,shade)+O(61,68,48,24,fur)+
+          mirror(O(37,47,23,25,shade)+O(38,47,22.5,25,fur))+
+          P('M24 78Q60 86 96 78Q88 93 60 93Q32 93 24 78','#e6f797')
+        frontFace=mirror(eye(38,47,14.9,16.8))
+        snout=mirror(O(55,65,1.8,2,deep))+L('M37 72Q60 86 83 72',ink,3.2)
+        break
+      case 4:
+        after=mirror(roundEar(29,32,dark,'#61506a')+P('M19 64C21 55 34 41 42 42C58 42 56 62 45 70Q19 84 19 64',dark))
+        cheeks=mirror(cheek(27,77))
+        break
+      case 5:
+        after=mirror(P('M50 25C31 6 7 26 13 46Q20 58 50 25',shade)+P('M36 26Q22 20 19 37Q21 40 36 26','#ed6978'))
+        snout=O(60,68,18,12.5,deep)+O(60,66,18,12,'#ff6f83')+mirror(O(53,67,3.1,4.5,'#9e384e'))+smile(60,82,.8)
+        break
+      default:
+        after=mirror(roundEar(29,32,fur,'#ffbc82'))
+        snout=O(60,74,20,15,'#ffdfb0')+O(60,66,8.6,6,ink)+smile(60,77,.9)
+    }
+    const frontFeet=mirror(L('M47 118L42 127H34',sock,16)+L('M47 116L42 124H34',paw,16))
+    const frontArms=mirror(L('M40 92L25 105',sock,16)+L('M40 92L25 102',paw,16))
+    const bib='<g transform="translate('+(k===2?0:-9)+' 0)">'+applique+'</g>'
+    const front=frontFeet+frontArms+body.replace(applique,bib)+before+frontSkull+after+frontFace+cheeks+snout
+    if(turnFrame)return part('pivot',60,134,front)
+    return '<svg class="pic pal" viewBox="0 0 120 139.2" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">'+front+'</svg>'
+  }
+  const stride = part('frontFoot',75,115,
+    P('M65 114H83L87 121Q101 120 101 129Q101 135 94 135H76Q70 135 69 130Z',sock)+
+    P('M69 117L83 115L87 121Q101 120 101 128Q101 132 94 132H78Q75 132 73 129Z',paw))+
+    part('foot',44,115,P('M37 109L57 116L47 132Q44 137 38 135L23 129Q13 124 21 117Q24 114 32 117Z',sock)+
+      P('M38 111L54 114L44 130Q42 133 38 131L24 125Q16 122 22 117Q25 114 32 117Z',paw))
+  const feet = k===3
+    ? part('frontFoot',75,115,P('M65 117L83 115L87 123C105 119 111 133 99 135H78Q71 135 69 131Z',shade)+
+        P('M66 117L83 115L87 123C102 118 109 132 98 132H79Q74 132 72 129Z',fur)+O(91,124,3.2,2.2,'#acef51'))+
+      part('foot',44,115,P('M38 111L56 116L43 134Q33 138 15 128Q7 121 16 117Q25 115 31 121Z',shade)+
+        P('M38 111L55 116L42 131Q39 134 18 127Q10 123 16 117Q25 115 31 121Z',fur))
+    : k===0||k===4||k===5
+    ? part('frontFoot',75,115,L('M76 118L80 127H90',sock,16)+L('M76 116L80 124H90',paw,16))+
+      part('foot',44,115,L('M44 118L39 127L29 124',sock,16)+L('M44 117L39 124L29 121',paw,16))
+    : stride
+  const farArm = part('farArm',78,95,L('M78 94Q84 104 96 101',sock,16))
+  const arm = part('arm',42,96,L('M43 97Q39 106 29 108',k===1?deep:sock,18)+L('M43 96Q39 103 29 105',paw,17))
+  const poseArm = [6,-6,-10,0,13,-9][k]
+  const sleeve = `<g transform="rotate(${poseArm},43,96)">${arm}</g>`
+  const head = part('head',61,85,rear+skull+near+part('face',76,62,features))
+  const torso = part('torso',60,119,part('tail',37,110,tail)+farArm+body+sleeve+head)
+  return `<svg xmlns="http://www.w3.org/2000/svg" class="pic pal" data-pal="${k}" viewBox="0 0 120 139.2" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round">`+
+    part('shadow',60,133,O(60,133,47,5.3,'#78552930'))+
+    `<g transform="${direction<0?'translate(120 0) scale(-1 1)':'translate(0 0)'}">`+
+    part('body',60,134,feet+torso)+'</g></svg>'
+}
+
+const icons = {
+  sound: 'M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8M19 5q7 7 0 14',
+  pencil: 'm4 16 12-12q3-3 5 2L9 19l-6 2zM14 6l4 4',
+  flag: 'M5 21V4q3-3 7 0t8 0v10q-4 3-8 0t-7 0',
+  book: 'M12 6Q8 3 3 5v14q5-2 9 1 4-3 9-1V5q-5-2-9 1v14',
+  next: 'M5 12h14m-6-6 6 6-6 6', arrow: 'm9 5 7 7-7 7', down: 'm5 9 7 7 7-7',
+  play: 'M6 4v16l13-8z', stop: 'M5 5h14v14H5z',
+  redo: 'M20 7H9a5 5 0 0 0 0 10h10M16 3l4 4-4 4M15 13l4 4-4 4',
+  help: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20M9 9a3 3 0 1 1 4 3q-1 .5-1 2M12 17h.01',
+  menu: 'M4 6h16M4 12h16M4 18h16'
+}
+const I = name => '<svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="' + icons[name] + '"/></svg>'
+
+// Values are in the 120-unit drawing, not screen pixels. Each track ends
+// at the rest pose, with no timers and no idle loop while the child counts.
+const stillPals = matchMedia('(prefers-reduced-motion: reduce)')
+function playPal(svg, action, delay=0) {
+  if (!svg || !svg.classList.contains('pal') || svg.closest('.absent') || stillPals.matches) return
+  const k=Number(svg.dataset.pal)
+  const defaultPose='translate(0px,0px) rotate(0deg) scale(1,1)'
+  const interrupted=new Map()
+  for (const a of svg.getAnimations({subtree:true})) {
+    if (a.id==='turn') {a.cancel();continue}
+    if (a.id!=='pal') continue
+    const target=a.effect.target
+    interrupted.set(target,getComputedStyle(target).transform)
+    a.cancel()
+  }
+  const each=(name,fn)=>svg.querySelectorAll('.pa-'+name).forEach(fn)
+  function run(node,frames,duration,wait=0) {
+    node.animate(frames,{id:'pal',duration,delay:delay+wait})
+  }
+  const pose=(x=0,y=0,r=0,sx=1,sy=1)=>`translate(${x}px,${y}px) rotate(${r}deg) scale(${sx},${sy})`
+  function move(name,ms,...keys) {
+    each(name, node=>{
+      const initial=interrupted.get(node)
+      interrupted.delete(node)
+      const terms=[[0,initial && initial!=='none'?initial:defaultPose],...keys,[1,defaultPose]]
+      run(node,terms.map(([offset,transform])=>({offset,transform,easing:'cubic-bezier(.35,0,.32,1)'})),ms)
+    })
+  }
+  function blink(at) {
+    each('open',node=>run(node,[{transform:'scaleY(1)'},{transform:'scaleY(.075)',offset:.48},{transform:'scaleY(1)'}],138,at))
+  }
+  function happyEyes() {
+    const ms=svg.closest('.resolved')?490:310
+    each('open',node=>run(node,[{opacity:1,transform:'scaleY(1)'},{opacity:0,transform:'scaleY(.1)',offset:75/ms},{opacity:0}],ms))
+    each('closed',node=>run(node,[{opacity:0},{opacity:1,offset:74/ms},{opacity:1}],ms))
+  }
+  if (action==='counted') {
+    // Only after the child confirms. The nod follows the counting direction.
+    happyEyes()
+    move('head',256,[.35,pose(0,-3,-5)],[.8,pose(0,3,5)])
+    move('arm',248,[.46,pose(0,0,17)])
+    move('ear',250,[.49,pose(0,0,-9)])
+  } else if (action==='think') {
+    move('head',650,[.35,pose(0,-1,-9)],[.64,pose(0,-1,-9)])
+    move('gaze',620,[.4,pose(-2,-1)],[.64,pose(-2,-1)])
+    blink(40)
+  } else if (action==='off') {
+    move('head',285,[.44,pose(-1,2,3)])
+    blink(8)
+  } else if (action==='on') {
+    // No arm rises above a shoulder. A raised hand is a mathematical clue.
+    move('grin',260,[.42,pose(0,0,0,1.08,1.19)])
+    switch(k) {
+      case 1:
+        move('torso',440,[.21,pose(0,3,2)],[.51,pose(0,-3,-3)],[.8,pose(0,1)])
+        move('ear',625,[.19,pose(0,0,-18)],[.47,pose(0,0,22)],[.72,pose(0,0,-8)],[.87,pose(0,0,3)])
+        move('farEar',552,[.29,pose(0,0,-9)],[.59,pose(0,0,14)],[.8,pose(0,0,-4)])
+        move('foot',435,[.43,pose(0,-1,21)])
+        move('tail',440,[.5,pose(-3,-4)])
+        blink(66)
+        break
+      case 2:
+        move('tail',610,[.16,pose(0,0,-12)],[.47,pose(0,0,23)],[.68,pose(0,0,-6)],[.85,pose(0,0,11)])
+        move('ear',450,[.37,pose(0,0,-14)],[.67,pose(0,0,6)])
+        move('head',525,[.22,pose(0,1,3)],[.57,pose(0,-2,-9)],[.84,pose(0,0,2)])
+        move('arm',460,[.5,pose(0,0,-21)])
+        blink(187)
+        break
+      case 3:
+        move('torso',530,[.22,pose(0,5,0,1.04,.95)],[.45,pose(0,-1,0,.99,1.02)],[.76,pose(0,4,0,1.03,.97)])
+        move('body',530,[.22,pose()],[.49,pose(0,-14,-2)],[.75,pose()],[.9,pose(0,-1)])
+        move('shadow',520,[.21,pose()],[.49,pose(0,0,0,.68,.73)],[.76,pose(0,0,0,1.06,1)])
+        move('foot',460,[.28,pose(0,-4)],[.58,pose(0,0,-20)])
+        move('frontFoot',460,[.28,pose(0,-4)],[.58,pose(0,0,13)])
+        move('arm',470,[.63,pose(0,0,20)])
+        blink(328)
+        break
+      case 4:
+        move('head',640,[.25,pose(-2,1,-10)],[.56,pose(2,0,6)],[.8,pose(0,0,-2)])
+        move('ear',590,[.39,pose(0,-2,0,1.11,1.11)],[.74,pose(0,0,0,.96,.96)])
+        move('arm',580,[.34,pose(0,0,-24)],[.73,pose(0,0,8)])
+        blink(70);blink(291)
+        break
+      case 5:
+        move('snout',530,[.22,pose(0,-3,0,1.08,.92)],[.43,pose()],[.68,pose(0,-3,0,1.08,.92)])
+        move('ear',565,[.28,pose(0,0,23)],[.56,pose(0,0,-10)],[.78,pose(0,0,12)])
+        move('farEar',518,[.34,pose(0,0,-20)],[.76,pose(0,0,7)])
+        move('head',525,[.51,pose(-1,-2,-5)])
+        blink(237)
+        break
+      default:
+        move('torso',545,[.17,pose(0,3,3)],[.47,pose(1,-2,-2)],[.77,pose(0,2,1)])
+        move('head',600,[.24,pose(0,2,5)],[.54,pose(0,-2,-6)],[.8,pose(0,1,2)])
+        move('frontFoot',465,[.41,pose(0,-3,-13)],[.8,pose(0,0,1)])
+        move('arm',480,[.46,pose(0,0,18)])
+        blink(71)
+    }
+  }
+  for(const [node,from] of interrupted) {
+    if(from!=='none') run(node,[{transform:from},{transform:defaultPose}],145)
+  }
+}
+function selectMotion(el,on) {
+  if (!el || stillPals.matches || el.classList.contains('absent')) return
+  const pic=el.querySelector('.pic')
+  if (pic?.classList.contains('pal')) playPal(pic,on?'on':'off')
+  else if (on && pic) pic.animate([{translate:'0 0'},{translate:'0 -5%'},{translate:'0 0'}],{duration:300,easing:'ease-in-out'})
+}
+// Speech belongs to the narrator tagged "Me". Voices vary in their support
+// for word boundaries. Start with one phrase, then follow actual events.
+let stopVoice=null, speechId=0
+function speakAsMe(utterance, root, id) {
+  const pal=root.querySelector('.narrator .pal')
+  if (pal && !pal.closest('.resolved') && !stillPals.matches) {
+    const mouth=pal.querySelector('.pa-grin'), smile=pal.querySelector('.pa-smile')
+    let ended=false, last=-Infinity
+    const stop=()=>{
+      ended=true
+      if(stopVoice===stop)stopVoice=null
+      for(const a of pal.getAnimations({subtree:true})) if(a.id==='voice')a.cancel()
+    }
+    stopVoice=stop
+    function phrase(start) {
+      if (ended || speechId!==id || !pal.isConnected || stillPals.matches) return stop()
+      const now=performance.now()
+      if (now-last<165) return
+      last=now
+      const duration=start?580:246, beats=start?[.12,.9,.34,1,.2,.72,.08]:[.12,.8,.22]
+      const opt={duration,id:'voice'}
+      smile.animate([{opacity:0},{opacity:0}],opt)
+      mouth.animate(beats.map(y=>({opacity:1,transform:'scale('+(.72+y*.29)+','+y+')',easing:'ease-in-out'})),opt)
+      if(start)pal.querySelector('.pa-head').animate(
+        [{transform:'rotate(0deg)'},{transform:'rotate(-5deg)'},{transform:'rotate(0deg)'}],
+        {...opt,easing:'ease-in-out'})
+    }
+    utterance.onstart=()=>phrase(true)
+    utterance.onboundary=()=>phrase(false)
+    utterance.onend=stop
+    const onError=utterance.onerror
+    utterance.onerror=e=>{stop();onError?.(e)}
+  }
+  window.speechSynthesis.speak(utterance)
+}
+stillPals.addEventListener('change',()=>{
+  if (!stillPals.matches) return
+  stopVoice?.()
+  document.querySelectorAll('.pal').forEach(svg=>svg.getAnimations({subtree:true}).forEach(a=>a.cancel()))
+})
+
+
+// Props share a ground line with the little animals. No IDs, even when
+// several copies of the same drawing appear in one counting row.
+function prop(kind) {
+  const P=(d,c)=>`<path d="${d}" fill="${c}"/>`
+  const L=(d,c,w)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}"/>`
+  const O=(x,y,a,b,c)=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${c}"/>`
+  const R=(x,y,w,h,r,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}"/>`
+  const cream='#fff6dc', dark='#37314b', wood='#8e4c32'
+  const leaf=P('M51 27Q55 3 80 8Q77 30 51 27','#54b737')+
+    P('M51 27Q55 3 80 8Q68 11 51 27','#90d943')
+  let art, width=100, base=34
+  switch(kind) {
+    case 'apple':
+      art=leaf+L('M50 40Q52 20 41 12',wood,7)+
+        P('M50 33C29 21 8 32 9 54C10 76 24 101 43 92Q50 89 57 92C77 102 91 74 91 52C91 31 69 22 50 33','#d83a50')+
+        P('M50 33C28 21 9 32 9 53C10 71 22 89 41 86Q49 84 58 86C76 89 85 64 83 45Q79 20 50 33','#fa5356')+
+        L('M23 52Q24 42 33 40','#ffb6a1',7)
+      break
+    case 'pear':
+      art=L('M52 31Q55 18 48 9',wood,7)+leaf+
+        P('M50 23C33 23 36 40 25 50C0 75 23 95 50 95C79 95 99 73 76 50C64 38 68 23 50 23','#f6a221')+
+        P('M49 23C33 23 36 40 25 50C5 70 22 88 45 88C72 88 87 71 70 49C61 38 64 23 49 23','#ffd73e')+
+        L('M26 67Q26 61 33 55',cream,7)+O(63,72,3,3,'#ef9b22')+O(69,65,2,2,'#ef9b22')
+      break
+    case 'berry':
+      art=O(50,55,41,40,'#4054b6')+O(47,50,38,36,'#6082ed')+
+        O(49,43,32,28,'#709aff')+O(59,34,22,17,'#5478d8')+
+        P('M40 27Q39 23 47 25L56 26L63 18Q67 15 68 21L69 29L78 35Q82 38 77 39L67 40L64 47Q62 52 58 47L51 41L41 40Q36 40 40 36L45 32Z','#354680')+
+        O(59,33,6,5,'#5478d8')+L('M22 52Q23 44 29 39','#cedfff',7)
+      break
+    case 'star': {
+      const shape='M44 13Q50 1 56 13L66 33L88 36Q101 38 92 47L76 62L80 83Q82 95 71 89L50 79L29 89Q18 95 20 83L24 62L8 47Q-1 38 12 36L34 33Z'
+      art=P(shape,'#ed9224')+'<g transform="translate(0 -4)">'+P(shape,'#ffcb28')+'</g>'+
+        P('M50 5Q54 4 58 13L66 29L88 32Q95 33 93 37Q86 33 63 35Q49 32 50 5','#ffe162')+
+        L('M20 40L36 37Q40 36 43 27',cream,6)
+      break
+    }
+    case 'block':
+    case 'gold': {
+      const [front,top,side]=kind==='gold'?['#ffb432','#ffda65','#e87b26']:['#63c5f1','#a7e7ff','#398ed0']
+      art=R(9,12,82,82,14,side)+R(9,12,82,72,14,top)+
+        P('M77 26L88 17Q91 20 91 27V79Q91 91 77 94L70 89Z',side)+R(9,23,71,71,13,front)+
+        L('M20 47V39Q20 34 26 34H36',kind==='gold'?'#ffebaa':'#d1f4ff',6)
+      break
+    }
+    case 'carrot':
+      base=24
+      art=L('M59 39Q67 17 57 12','#50aa41',13)+L('M63 37L82 15','#82cd31',15)+
+        L('M65 41Q80 32 89 39','#42af56',13)+
+        P('M10 85Q23 35 43 27C58 19 85 40 74 57Q62 75 20 93Q6 98 10 85','#e76224')+
+        P('M10 85Q23 35 43 27C57 19 76 37 64 52Q45 78 10 89Z','#ff9431')+
+        L('M30 46l10 6M21 68l6 4M50 65l9 5','#e86524',5)+L('M41 36Q48 31 53 35','#ffd193',5)
+      break
+    case 'nut':
+      art=L('M50 31Q47 16 57 10',wood,8)+
+        P('M17 42Q16 80 42 90L47 94Q50 97 53 94L58 90Q84 80 83 42','#bf642e')+
+        P('M17 42Q19 78 43 85Q72 83 72 46','#ed9947')+
+        L('M30 60Q31 66 36 70','#ffd998',6)+
+        P('M10 45C10 11 90 9 90 45Q90 58 75 55Q50 51 25 55Q10 58 10 45',wood)+
+        P('M10 43C12 15 76 10 81 41Q81 46 73 46Q47 42 18 48Q9 49 10 43','#aa5c38')+
+        L('M25 35l5 -3M41 30l5 -2M54 37l5 -1','#d99157',5)
+      break
+    case 'flower': {
+      const petals=color=>Array.from({length:5},(_,i)=>`<g transform="rotate(${i*72} 50 52)">${O(50,27,19,21,color)}</g>`).join('')
+      art='<g transform="translate(0 4)">'+petals('#da5279')+'</g>'+petals('#ff89aa')+
+        O(50,54,21,21,'#f7658b')+O(50,52,18,18,'#f4912a')+O(50,50,18,17,'#ffd64b')+
+        O(44,44,5,4,cream)+L('M41 21q2 -5 8 -5','#ffc9d2',5)
+      break
+    }
+    case 'shell':
+      art=R(27,74,46,19,8,'#df6355')+
+        P('M41 89Q10 66 6 49Q4 36 16 32Q16 18 33 18Q50 2 67 18Q84 18 84 32Q96 36 94 49Q90 66 59 89Z','#e87258')+
+        P('M41 84Q11 62 6 47Q4 36 16 32Q16 18 33 18Q50 2 67 18Q84 18 84 32Q96 36 94 47Q89 62 59 84Z','#ffa382')+
+        P('M46 83Q24 48 16 32Q18 18 33 18Q34 44 49 83ZM54 83Q76 48 84 32Q82 18 67 18Q66 44 51 83Z','#ffd5a9')+
+        L('M50 21v43','#ffe7c3',6)+R(32,79,36,9,4.5,'#ffb38c')
+      break
+    case 'bowl':
+      width=140; base=57
+      art=R(44,10,52,22,8,'#128476')+R(44,10,44,14,7,'#36bea8')+
+        P('M9 84Q13 21 70 21Q127 21 131 84Z','#148d83')+
+        P('M9 84Q13 21 70 21Q111 22 113 84Z','#2cc6af')+
+        L('M31 58Q36 44 52 38','#97efdb',8)+
+        P('M12 68H128L130 77H10Z','#fff3c9')+R(5,76,130,16,8,'#137b72')+R(5,76,130,11,6,'#21ad9a')
+      break
+    case 'basket':
+      width=150; base=54
+      art=L('M28 56C28 -3 122 -3 122 56','#ae5e34',12)+L('M28 52C28 -5 122 -5 122 52','#efa251',8)+
+        P('M13 48H137L128 77Q123 93 107 93H43Q27 93 22 77Z','#be6633')+
+        P('M13 48H137L128 72Q124 86 107 86H43Q27 86 22 72Z','#ee9944')+
+        L('M38 56l7 26M62 56l2 27M88 56l-2 27M112 56l-7 26','#ffca6c',10)+
+        L('M24 67H126','#d77c37',7)+R(6,38,138,20,10,'#b76135')+
+        R(6,37,138,16,8,'#ffb750')+L('M18 43H48','#ffe8a6',5)
+      break
+    case 'chest':
+      base=38
+      art=R(7,19,86,75,13,'#b83d44')+R(7,19,86,68,12,'#ee5352')+
+        R(5,15,90,40,17,'#d94546')+R(5,15,90,32,15,'#ff7663')+
+        R(17,15,10,76,4,'#ffb32d')+R(73,15,10,76,4,'#ffb32d')+
+        R(5,46,90,9,4,wood)+R(34,39,32,30,8,'#de8125')+R(34,37,32,28,8,'#ffce43')+
+        O(50,49,6,6,wood)+L('M50 50v7',wood,6)+L('M34 24h20','#ffccb3',5)
+      break
+    case 'bus': {
+      width=160; base=68
+      const wheel=x=>O(x,79,16,16,dark)+O(x,79,8,8,'#898399')+O(x,79,4,4,'#e5e0df')
+      const win=x=>R(x,25,22,25,5,'#e89323')+R(x,23,22,24,5,'#316374')
+      art=P('M7 70V27Q7 10 24 10H99Q113 10 118 25L126 49L141 52Q153 54 153 67V77H7Z','#f18b24')+
+        P('M7 64V27Q7 10 24 10H99Q113 10 118 25L126 49L141 52Q153 54 153 67V71H7Z','#ffc732')+
+        win(16)+win(43)+win(70)+P('M100 23H117L126 49H100Z','#316374')+
+        P('M107 23H113L105 49H100V45Z','#619ca2')+R(5,70,151,11,5,'#cf6034')+
+        L('M16 59H89','#e77928',6)+R(140,57,13,10,4,cream)+
+        L('M23 16H74','#ffef9a',5)+wheel(37)+wheel(119)
+      break
+    }
+    default: return ''
+  }
+  return `<svg class="prop" aria-hidden="true" viewBox="0 0 ${width} 100" xmlns="http://www.w3.org/2000/svg" stroke-linecap="round" stroke-linejoin="round">${O(kind==='carrot'?30:width/2,93,base,5,'#78552930')}${art}</svg>`
+}
+
+const param = new URLSearchParams(location.search)
+const EN = param.has('lang') ? param.get('lang')==='en' : /\/en\//.test(location.pathname)
+const L=(zh,en)=>EN?en:zh
+const units=[
+ ['数一数，分一分','Count and split','逐个对应，换位置后总数不变。能按给定的数量取出物品，并把一份分成两份。','Count once, rearrange, take a given number and split one collection.'],
+ ['藏起来，补回去','Hide and fill','同一组数，先找看不见的部分，再找要补上的部分。留意孩子能否区分“数到了几”和“又数了几下”。','Find what is hidden and what must be added. Listen for the difference between the last number and the number of steps.'],
+ ['一样多吗','Match in pairs','两个数量都在眼前。合起来时要数两排，比较时只数没有配对的那一截。','Count both rows for the total. For the difference, match pairs and count what is left over.'],
+ ['发生了什么','What changed?','分别找现在有多少、还剩多少、刚才来了多少。试着让孩子指出每个数说的是哪一批。','Find the new amount, the remainder or the change itself. Ask what each number counts.'],
+ ['给故事找朋友','Story friends','先选和原题关系一样的故事，再指明图里要求的量。数字相同、答案相同都可能骗过眼睛。','Match stories by the role of the unknown. Equal numbers or equal answers can be misleading.'],
+ ['把想法记下来','Write what you see','先让孩子用加法补齐，再用减法找出同一份。把一道减法带回三个故事，看她能不能说出得数各指什么。','Act before writing. Hide a part and connect a missing addend to subtraction.'],
+ ['轮到我来列式','Write my own','同一个“多”字，未知的可能是大数、小数或相差的部分。允许孩子用补加来表示减法。','The word “more” can occur with several unknowns. A missing-addend equation is welcome.'],
+ ['让算式讲故事','Tell a story','从算式回到实物，搭出不同故事。让孩子当一次出题人，听听她如何解释每一个数。','Work backwards from symbols. Build a scene and let the child ask a question.'],
+ ['换个地方试试','Take it with you','撤下预先摆好的图，先让孩子自己想办法。需要时再叫出摆一摆。最后把这个办法带进排队题。','Start with no diagram, then use counters if needed. Carry the idea to a queue.']
+]
+const titles=[
+ ['数苹果','Apple count'],['拿星星','Pick stars'],['两盘梨','Two plates'],
+ ['碗里藏了几颗','Under the bowl'],['再放几块','Fill the gaps'],['还差几颗','How many short?'],
+ ['两排积木','Same blocks'],['比比星星','Compare stars'],['没有拿走','Nothing went away'],
+ ['又摘了','More apples'],['送给朋友','Give some away'],['谁上车了','On the bus'],
+ ['换个故事','Look past the numbers'],['答案一样吗','Same answer?'],['没配上的','Left unpaired'],
+ ['合在一起','Put together'],['把一边盖住','Cover one side'],['两种记法','Two ways'],
+ ['问法变了','A different question'],['都是“多”','Both say “more”'],['猜猜原来','At the start'],
+ ['演出一道加法','Act out a sum'],['没有吃掉的减法','Subtract without taking'],['我来出题','My puzzle'],
+ ['贴纸和相册','Sticker album'],['车站的秘密','A bus mystery'],['排在我前面','Ahead of me']
+]
+const unitName=i=>units[i][EN?1:0],titleFor=i=>titles[i][EN?1:0]
+const castNames=L(['小熊','小兔','小猫','小青蛙','熊猫','小猪'],['Bear','Bunny','Kitten','Frog','Panda','Piglet'])
+const num=n=>'<strong>'+n+'</strong>'
+const X=(zh,en)=>L(zh,en).replace(/\d+/g,num)
+// a is one known part, b the other, w their whole. A "part" task asks for b.
+function makePlan(i,v) {
+ const familiar=[3,4,8,15,16,17,21,22,26].includes(i)
+ const a=familiar?[3,2,4][v]:[2,3,2,4][(i+v)%4]
+ const b=familiar?[5,4,3][v]:[4,3,5,2,6][(i+v)%5]
+ const w=a+b
+ const c=[2,3,2][v],d=[3,4,4][v],f=c+d,h=[6,7,8][v]
+ const levels=[]
+ const add=(kind,scene,story,ask,tip,hint,explain,opts={})=>levels.push({kind,scene,story,ask,tip,hint,explain,a,b,w,role:'part',pal:(i%6)+1,item:'apple',...opts})
+ const number=(scene,story,ask,hint,explain,answer,opts={})=>add('num',scene,story,ask,L('选一个数','Pick a number'),hint,explain,{answer,...opts})
+ const tap=L('点一个，数一个','Tap each one as you count')
+ const tapAll=L('把要数的都点亮','Tap everything you need to count')
+ const total=L('一共有几个？','How many altogether?')
+ const see=L('一个对一个，找找谁还没配上。','Line them up. Which part is missing?')
+ const know=L('先说说，哪个数表示全部？','Which number tells you the whole?')
+ const askNew=L('刚才又放了几块？','How many blocks did you add?')
+ const find=L('想想从几开始数，数到哪里停。','Where do you start? Where do you stop?')
+ const eq=(story,ask,hint,explain,p,r='part',scene='blank')=>add('eq',scene,story,ask,L('用算式记下来','Write a number sentence'),hint,explain,{...p,role:r})
+ const pair={a:c,b:d,w:f,pal:1}
+ const same={a:c,b:d-c,w:d,pal:2,item:'block'}
+ switch(i){
+ case 0:
+  add('count','scatter',L('小兔摘了一些苹果。','Bunny picked some apples.'),L('一共有几个苹果？','How many apples?'),tap,L('点过的会有小号码，每个苹果只数一次。','Each apple you tap gets a number. Count it once.'),X('最后数到 '+f+'，这一堆就有 '+f+' 个。','You ended on '+f+'. That tells you how many apples there are.'),{...pair,n:f})
+  number('row',L('苹果排成了一排。','The apples are in a row now.'),L('现在有几个？','How many now?'),L('有没有苹果跑掉？再点一遍也可以。','Did an apple go away? You can tap and count again.'),X('换了位置，还是 '+f+' 个。','Same apples, still '+f+'.'),f,{...pair,n:f})
+  break
+ case 1:
+  add('take','pick',L('小猫想把星星装进右边的盘子。','Kitten wants stars on the right plate.'),X('帮它拿 '+h+' 颗星星。','Pick '+h+' stars.'),L('点一下拿走，再点一下放回','Tap to take a star. Tap again to return it.'),L('点亮几颗就拿几颗。够了就停下来。','Stop when you have enough.'),X('盘子里正好有 '+h+' 颗。','Exactly '+h+' stars on the plate.'),{item:'star',n:h+2,answer:h})
+  break
+ case 2:
+  for(let k=0;k<2;k++)add('split','split',X('小兔和小猫分 '+h+' 个梨。','Bunny and Kitten share '+h+' pears.'),k?L('再换一种分法。','Can you split them another way?'):L('让两边都有梨。','Give some to each friend.'),L('点一个梨，把它送到另一边','Tap a pear to move it across'),L(k?'让小兔比上次多一个，或少一个。':'点左边的梨，送几个给小猫。',k?'Try changing Bunny’s share by one.':'Tap a pear on the left to give it to Kitten.'),'',{item:'pear',n:h,pal:1,again:!!k})
+  break
+ case 3:
+  add('look','show',X('小猪捡到了 '+w+' 颗橡果。','Piglet found '+w+' acorns.'),L('先数数，记住一共有几颗。','Count them and remember the total.'),tap,L('一会儿要盖住一些，先记住全部。','Remember the whole before the bowl comes down.'),'',{item:'nut',n:w,pal:5})
+  number('hide',X('一共 '+w+' 颗，外面有 '+a+' 颗。',w+' in all. You can see '+a+'.'),L('碗里藏着几颗？','How many are under the bowl?'),find,X('外面的 '+a+' 颗和碗里的 '+b+' 颗，合起来是 '+w+' 颗。',a+' outside and '+b+' inside make '+w+'.'),b,{item:'nut',pal:5})
+  break
+ case 4:
+  add('fill','fill',X('小熊想用 '+w+' 块积木，已经搭了 '+a+' 块。','Bear needs '+w+' blocks and has '+a+'.'),L('帮小熊把空位补满。','Fill the empty spaces.'),L('点空位，接着往下数','Tap the gaps to count on'),L('第一块新积木，要接着原来的数往下数。','Start after the blocks already there.'),X('上面数到 '+w+'。下面只数新放的，数了 '+b+' 下。','You reached '+w+' on top. The bottom counts '+b+' new blocks.'),{item:'block',pal:6,n:w})
+  number('filled',X('从 '+a+' 数到了 '+w+'。','You counted from '+a+' up to '+w+'.'),askNew,L('只数金色的，不数原来的蓝色积木。','Count just the gold blocks.'),X('最后有 '+w+' 块。你新放了 '+b+' 块。',w+' blocks in all, '+b+' added.'),b,{item:'block',pal:6})
+  break
+ case 5:
+  number('goal',X('小猫想集齐 '+w+' 颗星，已经有 '+a+' 颗。','Kitten wants '+w+' stars and has '+a+'.'),L('还差几颗？','How many more does Kitten need?'),find,X('从 '+a+' 接着数到 '+w+'，还要 '+b+' 颗。','Count on from '+a+' to '+w+'. That is '+b+' more.'),b,{item:'star',pal:2})
+  break
+ case 6:
+  add('mark','compare',L('小兔和小猫都带来了积木。','Bunny and Kitten brought blocks.'),L('合在一起，要数哪些？','Which blocks count for the total?'),tapAll,L('两只小动物的都要算。','Count both friends’ blocks.'),X('两排都数，一共有 '+f+' 块。','Count both rows. There are '+f+'.'),{...same,all:true,answer:f})
+  add('mark','compare',L('还是刚才的积木。','The very same blocks.'),L('小兔多出来的是哪几块？','Which blocks are Bunny’s extras?'),L('只点多出来的','Tap just the extras'),L('上下各一块，手拉手。谁没有伙伴？','Pair one from each row. Which are left?'),X('配成 '+c+' 对，还多 '+(d-c)+' 块。',c+' pairs leave '+(d-c)+' extra.'),{...same,answer:d-c})
+  break
+ case 7:{
+  const equal=v===0, big=equal?b:w,small=equal?b:a
+  number('compare',L('两个小伙伴在比星星。','Two friends compare stars.'),L('小猫比小兔多几颗？','How many more stars does Kitten have?'),L('一颗对一颗。一样多，就没有多出来的。','Match them in pairs. If they match, none are left.'),equal?L('每颗都有伙伴，多出来的是 0 颗。','All paired up. There are 0 extras.'):X('有 '+(big-small)+' 颗没有配成对。',(big-small)+' stars have no partner.'),big-small,{a:small,w:big,b:big-small,reverse:true,item:'star',pal:2})
+  break}
+ case 8:
+  number('compare',X('小兔有 '+w+' 朵花，小猫有 '+a+' 朵。','Bunny has '+w+' flowers. Kitten has '+a+'.'),L('小兔比小猫多几朵？','How many more does Bunny have?'),L('一朵和一朵配成对，只数没配上的。','Make pairs and count the extras.'),X('一朵也没拿走。没配上的 '+b+' 朵，就是相差的数量。','Nothing went away. The '+b+' unpaired flowers are the difference.'),b,{item:'flower',pal:1})
+  break
+ case 9:
+  add('join','join',X('篮子里有 '+a+' 个，又摘了 '+b+' 个。','There are '+a+' in the basket. Bunny picked '+b+' more.'),L('装进篮子，接着数。','Count on as you fill the basket.'),L('点苹果，装进篮子','Tap an apple to put it in'),X('不用从头数。放进第一个时，篮子里有 '+(a+1)+' 个。','After the first one, there are '+(a+1)+' in the basket.'),X('又放进 '+b+' 个，数到了 '+w+'。','You added '+b+' and reached '+w+'.'),{n:b,pal:1,role:'whole'})
+  number('basket',X('原来有 '+a+' 个，又放进 '+b+' 个。',a+' at first, then '+b+' more.'),total,find,X('从 '+a+' 接着数 '+b+' 下，一共 '+w+' 个。','Start at '+a+', count on '+b+'. There are '+w+'.'),w,{role:'whole',pal:1})
+  break
+ case 10:
+  add('take','pick',X('小兔有 '+w+' 个苹果。','Bunny has '+w+' apples.'),X('送给小猫 '+a+' 个。','Give Kitten '+a+' apples.'),L('点要送的苹果','Tap apples to give them away'),L('只把要送的放到盘里。','Put only the gift in the dish.'),X('盘里这 '+a+' 个送给小猫。','Kitten gets these '+a+'.'),{n:w,answer:a,pal:1})
+  number('remain',X('本来有 '+w+' 个，送出 '+a+' 个。','Bunny had '+w+' and gave away '+a+'.'),L('小兔还剩几个？','How many are left?'),L('送出去的不用再数。','Leave out the gift.'),X('原来的 '+w+' 个里，送出 '+a+' 个，剩下 '+b+' 个。','Of the '+w+', Bunny gave '+a+' away and kept '+b+'.'),b,{pal:1})
+  break
+ case 11:
+  number('bus',X('车上有 '+a+' 人。到站后有 '+w+' 人，没人下车。','There were '+a+' riders. Now there are '+w+'. Nobody left.'),L('刚才上车的有几人？','How many got on?'),L('现在的人里，哪些是一开始就在车上的？','Who was on the bus at the start?'),X('现在的 '+w+' 人里，有 '+a+' 人早就在车上。新上来 '+b+' 人。','Of the '+w+' riders, '+a+' were already there. So '+b+' got on.'),b,{item:'star',pal:4})
+  break
+ case 12:case 13:case 14:
+  makeMatch(i,v,add);break
+ case 15:
+  add('symbol','parts',X('一盘有 '+a+' 个苹果，另一盘有 '+b+' 个。',a+' on one plate, '+b+' on the other.'),L('把两盘合起来，用哪个记号？','Which sign joins the two groups?'),L('选一个记号','Choose a sign'),L('“＋”读作加，把两部分合起来。','Plus (+) joins two parts.'),L('加号把两部分连起来。等号两边一样多。','Plus joins the parts. Both sides of the equals sign have the same amount.'),{role:'whole',pal:1})
+  number('parts',X('把 '+a+' 个和 '+b+' 个合起来。','Put '+a+' and '+b+' together.'),L('等号后面写几？','What goes after the equals sign?'),find,X('两盘合起来是 '+w+' 个。','The two groups make '+w+'.'),w,{role:'whole',pal:1,formula:'sum'})
+  break
+ case 16:
+  number('hide',X('还是那 '+w+' 个苹果，外面有 '+a+' 个。','The same '+w+' apples. You can see '+a+'.'),L('加上几个，才是全部？','How many more make the whole?'),find,X('看得见的 '+a+' 个，加上藏着的 '+b+' 个，就是全部。',a+' you see plus '+b+' hidden make the whole.'),b,{formula:'missing',pal:1})
+  add('symbol','hide',X('从全部 '+w+' 个里，去掉看得见的 '+a+' 个。','Start with all '+w+'. Leave out the '+a+' you see.'),L('找藏着的那部分，用哪个记号？','Which sign finds the hidden part?'),L('选一个记号','Choose a sign'),L('“−”读作减，从全部里去掉一部分。','Minus (−) leaves out a part of the whole.'),X('加和减都能讲这两盘苹果的故事。','Plus and minus tell the same apple story.'),{pal:1,both:true})
+  break
+ case 17:
+  for(let k=0;k<2;k++)number('compare',X('小兔有 '+w+' 颗星，小猫有 '+a+' 颗。','Bunny has '+w+' stars. Kitten has '+a+'.'),k?L('小兔的星星里，没配上的有几颗？','How many of Bunny’s stars have no match?'):L('小猫再添几颗，就一样多？','How many more for Kitten to tie?'),see,k?L('小猫要补的，正好是小兔多的。','Counting up and taking away find the same gap.'):L('这几颗正好能补齐。','These stars fill the gap.'),b,{item:'star',formula:k?'minus':'missing',both:!!k,pal:2})
+
+  {
+   const stories=[
+    ['nut',X('共 '+w+' 颗，露出 '+a+' 颗。',w+' acorns, '+a+' showing.'),L('露出的','Showing'),L('藏着的','Hidden')],
+    ['block',X('要搭 '+w+' 块，已有 '+a+' 块。','Need '+w+' blocks. Have '+a+'.'),L('已有的','Have'),L('还缺的','Still need')],
+    ['flower',X('我有 '+w+' 朵，你有 '+a+' 朵。','I have '+w+' flowers. You have '+a+'.'),L('和你一样多的','Matched'),L('我多出的','My extras')]
+   ]
+   const targets=stories.map((_,r)=>r*2+Number(r!==[0,2,1][v]))
+   add('mark','connections',X(w+' − '+a+' = '+b,w+' − '+a+' = '+b),X('每个故事里，'+b+' 指的是哪一份？','What does '+b+' count in each story?'),L('每行选一份','Pick one in each row'),X('先找出每行里的 '+a+'，再看看另一份。','Find the '+a+' in each row. What is left?'),X('藏着的、还缺的、多出来的，都是这 '+b+' 个。','The '+b+' can be hidden, missing or extra.'),{stories,targets})
+  }
+  break
+ case 18:
+  for(let k=0;k<2;k++)eq(X('小兔有 '+d+' 块，小猫有 '+c+' 块。','Bunny has '+d+' blocks. Kitten has '+c+'.'),k?L('小兔比小猫多几块？','How many more does Bunny have?'):L('一共有几块积木？','How many blocks in all?'),k?L('把一样多的配成对。','Pair up the matches.'):L('要把两排都算进去。','Both rows count.'),k?L('这次只找没配上的那几块。','This time only the extras count.'):L('合起来，两排都要数。','The total includes both rows.'),k?same:{a:d,b:c,w:f,item:'block',pal:1},k?'part':'whole','compare')
+  break
+ case 19:
+  eq(X('小猫有 '+a+' 颗星。小兔比小猫多 '+b+' 颗。','Kitten has '+a+' stars. Bunny has '+b+' more than Kitten.'),L('小兔有几颗？','How many does Bunny have?'),L('小兔有和小猫一样多的一份，还有多出来的一份。','Bunny has a matching part and some extras.'),L('要求更长的那一排，把一样多的和多的合起来。','Join the equal part and the extra part.'),{item:'star',pal:1},'whole')
+  eq(X('小兔有 '+w+' 颗星，比小猫多 '+b+' 颗。','Bunny has '+w+' stars. That is '+b+' more than Kitten.'),L('小猫有几颗？','How many does Kitten have?'),L('从小兔那一排里，先盖住比小猫多的。','Cover Bunny’s extra stars.'),L('同样有个“多”字，这次要找短的那一排。','Still “more”, but now we want the shorter row.'),{a:b,b:a,w,item:'star',pal:2})
+  break
+ case 20:
+  eq(X('小猪送出 '+a+' 颗橡果，还剩 '+b+' 颗。','Piglet gave away '+a+' acorns and has '+b+' left.'),L('原来有几颗？','How many at the start?'),L('送出去的，原来也在小猪手里。','The gift belonged to Piglet too.'),L('送出去的和剩下的，合起来才是原来的。','The gift plus what is left makes the starting amount.'),{item:'nut',pal:5},'whole')
+  break
+ case 21:
+  add('act','stage',X('来演一演 '+a+' ＋ '+b+'。','Act out '+a+' + '+b+'.'),L('先放第一份，再放第二份。','Make the first group, then the second.'),L('点两种水果，各放一盘','Tap each fruit to fill its plate'),L('加号左边放苹果，右边放梨。','Apples go on the left, pears on the right.'),X('合起来是 '+w+' 个。现在，你能讲一个故事吗？','That makes '+w+'. Can you tell the story?'),{role:'whole',pal:1})
+  break
+ case 22:
+  add('act','stage',X('来演一演 '+w+' − '+a+'。','Act out '+w+' − '+a+'.'),L('一块也不拿走，搭两排来比。','Compare two rows. Take nothing away.'),L('点蓝色搭长排，点金色搭短排','Blue for the longer row, gold for the shorter one'),L('第一个数是长排的块数，第二个数是短排的块数。','The first number is the longer row. The second is the shorter one.'),L('减法也能找到两排相差多少。','Subtraction can find the difference between rows.'),{compare:true,pal:3})
+  add('mark','compare',L('看看你刚才搭的两排。','Look at the rows you built.'),L('减法算出来的是哪几块？','Which blocks does the answer count?'),L('点出相差的那部分','Tap the difference'),see,X('这 '+b+' 块没有配成对。','These '+b+' have no match.'),{item:'block',pal:3,answer:b,anon:true})
+  break
+ case 23:
+  add('act','stage',L('这次你来当小老师。','Be the teacher.'),L('摆两盘水果，想出一道题。','Make two groups of fruit.'),L('每盘至少一个，一共不超过 10 个','At least one per plate, up to 10 altogether'),L('左边摆苹果，右边摆梨。数量由你定。','Choose how many of each fruit you want.'),L('想一想，想让别人猜哪个数？','Which number do you want someone to guess?'),{create:true,pal:4})
+  add('author','author',L('把刚才的水果变成题目。','Turn your fruit into a puzzle.'),L('挑一个数藏起来。','Which number will you hide?'),L('选好后，讲给身边的人听','Choose one, then tell the story'),L('可以藏一盘，或让别人猜一共多少。','Hide one plate or ask for the total.'),'',{pal:4})
+  eq('','','','',{own:true,pal:4})
+  break
+ case 24:
+  eq(X('一页能贴 '+(h+2)+' 张贴纸，小猫贴了 '+(c+1)+' 张。','A page holds '+(h+2)+' stickers. Kitten put in '+(c+1)+'.'),L('还能贴几张？','How many will still fit?'),L('把一整页想成一排，贴好的占了哪一段？','Picture a full row. Which part is taken?'),L('空位和贴好的合在一起，正好是一页。','The spaces and the stickers together fill the page.'),{a:c+1,w:h+2,b:h+1-c,pal:2,item:'star',free:true})
+  break
+ case 25:
+  eq(X('车上下来 '+c+' 人，还坐着 '+h+' 人。没有人上车。',c+' riders got off. '+h+' are still on board. Nobody got on.'),L('到站前有几人？','How many before the stop?'),L('下车的人一开始也在车上。','The people who got off were on the bus too.'),L('把下车的和留下的放回同一辆车。','Put both groups back on the bus.'),{a:c,b:h,w:h+c,pal:5,free:true,item:'block'},'whole')
+  break
+ case 26:{
+  const story=X('从 1 号排起，我是 '+(w+1)+' 号。前 '+a+' 人已进场。','Tickets start at 1. I am number '+(w+1)+'. The first '+a+' went in.')
+  eq(story,L('我前面还有几人在等？','How many are still waiting ahead of me?'),L('先找排在我前面的所有人。这里面谁已经进去了？','Find everyone ahead of me. Who already went in?'),X('我前面原有 '+w+' 人。去掉已进场的 '+a+' 人，还有 '+b+' 人。','Of the '+w+' ahead of me, '+a+' went in. So '+b+' are waiting.'),{pal:3,free:true,queue:true,item:'apple'})
+  add('mark','queue',X('刚才算出有 '+b+' 人在等。','You found '+b+' waiting.'),L('你算的是哪几位？','Who did you count?'),L('点出还在我前面等的小动物','Tap those still waiting ahead of me'),L('进场的和我自己都不算。','Leave out those inside and me.'),X('从 '+(a+1)+' 号到 '+w+' 号，正好 '+b+' 人。','From '+(a+1)+' through '+w+', exactly '+b+' are waiting.'),{queue:true,pal:3,answer:b})
+ }
+ }
+ return levels
+}
+function makeMatch(i,v,add) {
+ // Different quantities for the twin, same numerals or same answer for the foil.
+ const m=[3,2,4][v],n=[5,4,3][v],t=m+n,x=[2,3,2][v],y=[4,3,5][v],z=x+y
+ const first=i===12,second=i===13
+ const prompt=first?X('要搭 '+t+' 块，已有 '+m+' 块。还缺几块？','Need '+t+' blocks, have '+m+'. How many more?'):second?X('原有 '+m+' 只鸟，又来 '+n+' 只。现在有几只？',m+' birds. '+n+' join. How many now?'):X('蓝积木 '+t+' 块，金积木 '+m+' 块。相差几块？',t+' blue, '+m+' gold. What is the difference?')
+ const lead=first?L('哪道题也在找缺的那一份？','Which also asks for a missing part?'):second?L('哪道题也能用小鸟的办法来想？','Which story works like the bird story?'):L('换个故事，哪道题的想法一样？','Which story works the same way?')
+ const good=first?['nut',X('一共 '+z+' 颗，露出 '+x+' 颗。藏了几颗？',z+' acorns, '+x+' showing. How many hidden?')]:second?['carrot',X('一筐 '+x+' 根，另一筐 '+y+' 根。共几根？',x+' carrots here and '+y+' there. How many in all?')]:['flower',X('我有 '+z+' 朵，你有 '+x+' 朵。我多几朵？','I have '+z+' flowers. You have '+x+'. How many more do I have?')]
+ const foil=first?['block',X('已有 '+m+' 块，又放 '+t+' 块。共几块？','Have '+m+' blocks, add '+t+'. How many now?')]:second?['shell',X('有 '+(t+1)+' 枚，送出 1 枚。还剩几枚？',t+1+' shells. Give away 1. How many left?')]:['block',X('蓝积木 '+t+' 块，金积木 '+m+' 块。一共几块？',t+' blue, '+m+' gold. How many altogether?')]
+ const pos=(v+i+1)%2
+ const hint=first?L('第一题知道全部，哪一题也知道全部？','The whole is given. Which story gives the whole too?'):second?L('鸟的故事要找全部，别只看得数。','The bird story asks for the total. Look past the answer.'):L('比一比，找的是配对后多出来的那段。','Find what remains after pairing up.')
+ const why=first?L('要补的和藏住的，都是全部里不知道的那一份。','The gap and the hidden group are both missing parts.'):second?X('鸟和贝壳的得数都是 '+t+'，可鸟和胡萝卜才都在找全部。','Birds and shells both give '+t+'. Birds and carrots both ask for a whole.'):L('比花和比积木，都在找没配上的那一段。','Both comparisons ask for the unmatched part.')
+ const words=first?L([['要搭的','已有','补上'],['所有橡果','露出','藏着']], [['Goal','Have','Add'],['All','Outside','Hidden']]):
+   second?L([['现在','原来','飞来'],['一共有','一筐','另一筐']],[['Now','Before','Joined'],['All','One basket','Other']]):
+   L([['蓝积木','一样多','多的'],['我的花','一样多','多的']],[['Blue','Matched','Extra'],['My flowers','Matched','Extra']])
+ const base={words,firstIcon:first?'block':second?'wing':'block',item:good[0],pal:i-11,a:x,b:y,w:z,role:second?'whole':'part',source:[m,n,t],pair:true}
+ add('match','match',prompt,lead,L('选一个故事，再确认','Pick a story, then check'),hint,L('找到朋友了。轮到你给它配图。','A match! Now show where the question belongs.'),{...base,cards:pos?[foil,good]:[good,foil],answer:pos})
+ add('point','strip',good[1],first?L('哪个数说的是藏着的橡果？','Which number counts the hidden acorns?'):second?L('哪段是两筐合起来的？','Which bar is both baskets together?'):L('哪段是我多出来的花？','Which bar shows my extra flowers?'),L('看上面一整条和下面两段，点你要找的','Tap the whole bar or one of its parts'),hint,why,{...base,answer:second?'whole':'right'})
+}
+
+const $=id=>document.getElementById(id), room=$('room'),desk=$('desk')
+const clean=html=>String(html).replace(/<[^>]+>/g,'')
+const seq=n=>Array.from({length:n},(_,j)=>j)
+const storageKey='xinghua.math.bonds.1'
+let logbook={at:0,v:0,wins:{},runs:[]},storage=true,s,q
+const valid=(n,limit)=>Number.isInteger(n)&&n>=0&&n<limit
+try{
+ const data=JSON.parse(localStorage.getItem(storageKey))
+ if(data && valid(data.at,27)&&valid(data.v,3)&&data.wins&&Array.isArray(data.runs))logbook=data
+}catch{storage=false}
+function save(){
+ try{localStorage.setItem(storageKey,JSON.stringify(logbook))}catch{storage=false}
+}
+const silence=()=>{speechId++;stopVoice?.();window.speechSynthesis?.cancel()}
+function speak(str){
+ silence()
+ const id=speechId, problem=()=>{if(id!==speechId&&speechId)return;const b=$('note');if(b)b.textContent=L('这台设备暂时不能朗读，请家人一起读。','Speech is unavailable here.')}
+ if(!window.speechSynthesis||!window.SpeechSynthesisUtterance)return problem()
+ try{
+ const text=clean(str).replace(/[−-]/g,L('减',' minus ')).replace(/[＋+]/g,L('加',' plus ')).replace(/□/g,L('几','what number')).replace(/=/g,L('等于',' equals '))
+ const u=new SpeechSynthesisUtterance(text)
+ u.rate=.84;u.lang=L('zh-CN','en-US');u.onerror=problem
+ speakAsMe(u,room,id)
+ }catch{problem()}
+}
+function listen(){
+ if(!q)return
+ let text=s.ok?response():[q.story,q.ask,s.hint?q.hint:q.tip].join(' ')
+ if(!s.ok&&q.cards)text+=' '+q.cards.map((card,j)=>L('第'+(j+1)+'个。','Story '+(j+1)+'. ')+card[1]).join(' ')
+ if(q.kind==='author'&&s.pick!=null)text+=' '+created(s.pick).story+' '+created(s.pick).ask
+ if(!s.ok&&(s.error||s.hint||s.findEntry))text=q.story+' '+q.ask+' '+$('note').innerText
+ if(!s.ok&&q.stories)text+=' '+q.stories.map((row,j)=>row[1]+' '+storyOptions(j).join(L('，还是',' or '))+'?').join(' ')
+ if(!s.ok&&q.kind==='point')text+=L('。上面是 '+q.w+'，下面是 '+q.a+' 和 '+q.b+'。','. Top: '+q.w+'. Bottom: '+q.a+' and '+q.b+'.')
+ speak(text)
+}
+function start(i=0,v=0){
+ if(!valid(i,27)||!valid(v,3))return
+ silence()
+ if(desk.open)desk.close()
+ s={i,v,k:0,steps:makePlan(i,v),notes:[],created:null,lastSplit:null,finished:false}
+ logbook.at=i;logbook.v=v;save()
+ initPhase()
+}
+function initPhase(){
+ q=s.steps[s.k]
+ if(q.own)q=Object.assign(q,created(s.hide))
+ Object.assign(s,{ok:false,findEntry:false,pointed:null,countHelp:[],marks:[],pick:null,left:0,right:0,expr:[],result:null,slot:0,hint:0,error:'',focus:null,tries:0,first:null,tool:false,board:[],helped:false,method:'',moved:false,decide:false})
+ if(q.again)s.marks=s.prev.slice()
+ if(q.scene==='remain')s.marks=s.given.slice()
+ drawScreen()
+ window.scrollTo(0,0)
+ if(s.k>0)$('ask').focus({preventScroll:true})
+}
+function created(hidden) {
+ const [l,r]=s.created,t=l+r
+ return hidden===0?
+  {story:X('有 '+l+' 个苹果和 '+r+' 个梨。',l+' apples and '+r+' pears.'),ask:L('水果一共有几个？','How many pieces of fruit?'),a:l,b:r,w:t,role:'whole',explain:L('两盘合起来就是全部。','Both plates make up the whole.'),hint:L('把两盘都数进去。','Count both plates.')}:
+  {story:hidden===1?X('一共 '+t+' 个水果，其中梨有 '+r+' 个。',t+' fruits including '+r+' pears.'):X('一共 '+t+' 个水果，其中苹果有 '+l+' 个。',t+' fruits including '+l+' apples.'),ask:hidden===1?L('有几个苹果？','How many apples?'):L('有几个梨？','How many pears?'),a:hidden===1?r:l,b:hidden===1?l:r,w:t,role:'part',explain:L('把看得到的一份去掉，就找到了藏起来的那份。','Leave out what you see to find what is hidden.'),hint:L('知道全部，盖住了哪一份？','Which part of the whole is hidden?')}
+}
+function storyOptions(r){
+ const labels=q.stories[r].slice(2)
+ return q.targets[r]%2?labels:labels.reverse()
+}
+function ready(){
+ if(s.ok)return true
+ if(s.findEntry&&s.pointed===null)return false
+ switch(q.kind){
+ case 'mark':return !q.stories||s.marks.length===q.stories.length
+ case 'num':case 'symbol':case 'match':case 'point':case 'author':return s.pick!==null
+ case 'act':return s.left+s.right>0
+ case 'count':case 'join':case 'fill':return s.marks.length===(q.kind==='fill'?q.b:q.n)
+ case 'eq':return s.expr.length===4&&(!s.expr.includes('?')||s.result!==null)
+ default:return true
+ }
+}
+function trueResult(){return q.role==='whole'?q.w:q.b}
+function expression(){
+ const [l,op,r,total]=s.expr
+ return [l,op,r,'=',total].map(t=>t==='?'?'□':t??'').join(' ')
+}
+// Match the quantities and their roles, not just a numerical result.
+// A missing addend and a direct subtraction are equally good.
+function gradeEq(){
+ const answer=trueResult(),[x,sign,y,z]=s.expr
+ const value=t=>t==='?'?s.result:t
+ const a=value(x),b=value(y),c=value(z)
+ const samePair=(x,y,p,r)=>(x===p&&y===r)||(x===r&&y===p)
+ if(s.expr.includes('?')&&s.result!==answer)return L('方框里要填的是题目问的数。','The box stands for the amount you need to find.')
+ if(sign==='+'&&a+b!==c||sign==='−'&&a-b!==c)return L('等号两边要一样多。再算一算。','Both sides of the equals sign should match.')
+ if(q.queue && !s.expr.includes('?') && sign==='−'&&a===q.w+1&&b===q.a)return L('把自己也数进去了。先看我前面一共有几人。','That counts me too. How many are ahead of me altogether?')
+ const alsoSelf=q.queue&&((sign==='−'&&a===q.w+1&&b===q.a+1&&c===q.b)||(sign==='+'&&samePair(a,b,q.a+1,q.b)&&c===q.w+1))
+ const family=alsoSelf||(sign==='+'&&samePair(a,b,q.a,q.b)&&c===q.w)||(sign==='−'&&a===q.w&&samePair(b,c,q.a,q.b))
+ if(!family)return L('这道算式能算通。故事里的数各在哪里？','That equation works. Where are the numbers from this story?')
+ if(!s.expr.includes('?')&&c!==answer){
+  if(!s.findEntry)return 'point-to-answer'
+  if(s.expr[s.pointed]!==answer)return L('这个数题目已经告诉你了。再看看，求出的是哪一个？','This amount was given. Which one did you find?')
+ }
+ return ''
+}
+function grade(){
+ const n=s.marks.length,too=(x,y)=>x<y?L('还少一些，再找找。','A few more are needed.'):L('有点多，点一下可以放回去。','Too many. Tap to put some back.')
+ switch(q.kind){
+ case 'eq':return gradeEq()
+ case 'take':return n===q.answer?'':too(n,q.answer)
+ case 'split':
+  if(!n||n===q.n)return L('两边都要有梨。','Give each friend at least one pear.')
+  if(q.again&&n===s.lastSplit)return L('两边的数量和上次一样。试着再送一个。','Same amounts as before. Try moving one pear.')
+  break
+ case 'mark':{
+  const correct=targetIds()
+  if(q.stories){
+   const index=correct.findIndex(k=>!inside(k))
+   if(index!==-1)return L('再看'+['橡果','积木','花'][index]+'。你选的这份有几个？','Check the '+['acorns','blocks','flowers'][index]+'. How many are in your chosen part?')
+   break
+  }
+  if(s.marks.some(k=>!correct.includes(k)))return q.queue?L('进场的和我自己，还要算吗？','Are people inside or me still waiting ahead?'):L('有伙伴的那一对，要算进多出来的吗？','Does a matched pair count as extra?')
+  if(n!==correct.length)return q.all?L('别忘了另一排。','Remember both rows.'):L('还有没点到的，找一找。','Look again. Some are missing.')
+  break}
+ case 'act':
+  if(q.create)return s.left&&s.right?'':L('每盘至少有一个。','Put at least one on each plate.')
+  if(s.left!==(q.compare?q.w:q.a)||s.right!==(q.compare?q.a:q.b))return q.compare?L('看看长排、短排能不能对上这两个数。','Check the long and short rows against the numbers.'):L('两盘里的数，要分别和加号两边对上。','Match each plate to its number.')
+  break
+ case 'symbol':return s.pick===(q.role==='whole'?'+':'−')?'':q.hint
+ case 'match':return s.pick===q.answer?'':q.hint
+ case 'point':return s.pick===q.answer?'':L('再读一遍，问的是全部，还是一部分？','Does the question ask for the whole or a part?')
+ case 'num':
+  if(s.pick!==q.answer){
+    if(s.pick===q.w&&q.role==='part')return L('这是全部。题目问的也是全部吗？','That is the whole. Does the story ask for all of it?')
+    return q.hint
+  }
+ }
+ return ''
+}
+function targetIds(){
+ if(q.targets)return q.targets
+ if(q.queue)return seq(q.b).map(j=>j+q.a)
+ return q.all?seq(q.w+q.a):seq(q.b).map(j=>q.a+j)
+}
+function response(){
+ if(q.kind==='split')return X((q.n-s.marks.length)+' 个和 '+s.marks.length+' 个合起来，还是 '+q.n+' 个。',(q.n-s.marks.length)+' and '+s.marks.length+' still make '+q.n+'.')
+ if(q.kind==='author')return created(s.pick).ask
+ if(q.queue&&q.kind==='eq'&&s.expr.map(x=>x==='?'?s.result:x).includes(q.w+1))return X('前 '+(q.w+1)+' 人中，进去了 '+q.a+' 人，去掉他们和我，还有 '+q.b+' 人。','Exclude the '+q.a+' inside and me from the first '+(q.w+1)+'. That leaves '+q.b+'.')
+ return q.explain
+}
+function attempt(){
+ if(!ready())return
+ if(s.ok)return next()
+ if(q.kind==='look')return next()
+ silence()
+ const error=grade()
+ if(error==='point-to-answer'){
+  s.findEntry=true;s.error='';s.tool=false;s.hint=0;drawScreen()
+  $('live').textContent=$('note').textContent;return
+ }
+ if(s.first===null)s.first={right:!error,assist:s.helped,method:s.method||'own',entry:q.kind==='eq'?expression()+(s.expr.includes('?')?' □='+s.result:''):String(s.pick??s.marks.length)}
+ if(error){
+  s.tries++;s.error=error;paintNote()
+  room.querySelectorAll('.narrator .pal').forEach(el=>playPal(el,'think'))
+  $('live').textContent=error;return
+ }
+ if(q.kind==='split'){s.prev=s.marks.slice();s.lastSplit=s.marks.length}
+ if(q.scene==='pick')s.given=s.marks.slice()
+ if(q.kind==='act'&&q.create)s.created=[s.left,s.right]
+ if(q.kind==='author')s.hide=s.pick
+ s.notes.push({k:s.k,type:q.kind,...s.first,tries:s.tries,help:s.helped})
+ s.ok=true;s.error='';s.tool=false
+ if(s.k===s.steps.length-1){
+  s.finished=true
+  logbook.wins[s.i]=Array.from(new Set([...(logbook.wins[s.i]||[]),s.v]))
+  logbook.runs.push({i:s.i,v:s.v,notes:s.notes});logbook.runs=logbook.runs.slice(-90)
+  if(s.i<26){logbook.at=s.i+1;logbook.v=s.v}
+  else{logbook.at=26;logbook.v=s.v}
+  save()
+ }
+ drawScreen(true)
+ room.querySelectorAll('.pal').forEach((el,i)=>{if(i<2&&!q.queue)playPal(el,'counted',i*85)})
+ $('live').textContent=clean(response())
+ $('go').focus({preventScroll:true})
+}
+function next(){
+ silence()
+ if(s.k<s.steps.length-1){const old=bounds();s.k++;initPhase();flip(old);return}
+ if(s.i===26)return openDesk('end')
+ start(s.i+1,s.v);$('ask').focus({preventScroll:true})
+}
+function bounds(){
+ if(stillPals.matches)return null
+ return new Map([...room.querySelectorAll('[data-piece]')].map(el=>[el.dataset.piece,el.getBoundingClientRect()]))
+}
+function flip(old){
+ if(!old||stillPals.matches)return
+ room.querySelectorAll('[data-piece]').forEach((el,j)=>{
+  const r=old.get(el.dataset.piece);if(!r)return
+  const to=el.getBoundingClientRect(),dx=r.left-to.left,dy=r.top-to.top
+  if(Math.abs(dx)+Math.abs(dy)<4)return
+  el.animate([{transform:'translate('+dx+'px,'+dy+'px)'},{transform:'translate('+dx*.48+'px,'+(dy*.5-Math.min(35,Math.abs(dx)*.18))+'px)'},{transform:'translate(0,0)'}],{duration:420,delay:j*14,fill:'backwards',easing:'ease-in-out'})
+ })
+}
+function update(fn,animate=false) {
+ const before=animate?bounds():null,old=document.activeElement,btn=old?.dataset.act,key=old?.dataset.arg
+ const keyboard=old?.matches(':focus-visible')
+ s.error=''
+ fn()
+ drawScreen()
+ if(animate)flip(before)
+ if(keyboard&&btn){const same=Array.from(room.querySelectorAll('[data-act]')).find(el=>el.dataset.act===btn&&el.dataset.arg===key)
+  ;(same||$('go')||$('ask')).focus({preventScroll:true})}
+}
+function editEquation(t){
+ const p=s.slot
+ if(t==='back'){
+  if(s.result!==null){s.result=null;s.slot=4;return}
+  if(!s.expr.length)return
+  s.expr.pop();s.slot=s.expr.length;return
+ }
+ if(p<0)return
+ if(p===4){if(typeof t==='number')s.result=t;return}
+ if(p===1? t!=='+'&&t!=='−':t==='+'||t==='−')return
+ if(t==='?'&&s.expr.some((x,i)=>i!==p&&x==='?'))return
+ s.expr[p]=t
+ if(!s.expr.includes('?'))s.result=null
+ s.slot=s.expr.length<4?s.expr.length:(s.expr.includes('?')&&s.result==null?4:-1)
+}
+function changeMarks(k) {
+ if(q.kind==='fill'&&!inside(k))k=q.a+s.marks.length
+ const ix=s.marks.indexOf(k)
+ if(ix>=0){
+  if(['count','join','fill','look'].includes(q.kind)||q.scene==='row'){
+   if(!stillPals.matches)room.querySelector('[data-arg="'+k+'"][data-act="mark"]')?.animate([{scale:'1'},{scale:'1.11'},{scale:'1'}],{duration:230})
+   return
+  }
+ }
+ update(()=>{
+  if(q.stories&&ix<0)s.marks=s.marks.filter(id=>Math.floor(id/2)!==Math.floor(k/2))
+  if(ix>=0)s.marks.splice(ix,1);else s.marks.push(k)
+  if(q.kind==='split')s.moved=true
+ },['split','join','take'].includes(q.kind))
+ const n=s.marks.length
+ if(q.kind==='count'||q.kind==='look'||q.scene==='row')$('live').textContent=String(n)
+ if(['join','fill'].includes(q.kind))$('live').textContent=L('数到 '+(q.a+n)+'，新放了 '+n,'Reached '+(q.a+n)+'. Added '+n)
+ if(!stillPals.matches){
+ const el=room.querySelector('[data-arg="'+k+'"][data-act="mark"] .prop')
+ if(el)el.animate([{transform:'scale(1)'},{transform:'translateY(-7%) scale(1.09)'},{transform:'scale(1)'}],{duration:265,easing:'ease-in-out'})
+ }
+}
+room.addEventListener('click',e=>{
+ const el=e.target.closest('button');if(!el||el.disabled)return
+ const act=el.dataset.act,raw=el.dataset.arg,k=/^\d+$/.test(raw)?Number(raw):raw
+ if(act==='menu')return openDesk('main')
+ if(act==='voice')return listen()
+ if(act==='say')return speak(q.stories?q.stories[k][1]+' '+storyOptions(k).join(L('，还是',' or '))+'?':q.cards[k][1])
+ if(act==='go')return attempt()
+ if(act==='retry')return start(s.i,s.v)
+ if(act==='hint'&&!s.ok){
+  update(()=>{s.hint=(s.hint+1)%3;s.helped=true
+   if(q.kind==='eq'&&s.hint>0)s.tool=false
+  })
+  if(s.hint)$('live').textContent=clean($('note').innerHTML)
+  return
+ }
+ if(s.ok)return
+ if(act==='role'){s.pointed=k;return attempt()}
+ if(act==='revise')return update(()=>{s.findEntry=false;s.pointed=null;s.slot=0})
+ if(act==='unit')return update(()=>{if(!s.countHelp.includes(k))s.countHelp.push(k)})
+ if(act==='mark')return changeMarks(k)
+ if(act==='pick')return update(()=>s.pick=k)
+ if(act==='slot')return update(()=>s.slot=k)
+ if(act==='digit')return update(()=>{if(!s.method)s.method='eq';editEquation(k)})
+ if(act==='add'){
+  const side=k==='l'?'left':'right'
+  if(s[side]>=10||q.create&&s.left+s.right>=10)return
+  return update(()=>s[side]++)
+ }
+ if(act==='remove')return update(()=>s[k==='l'?'left':'right']--)
+ if(act==='scratch')return update(()=>{s.tool=!s.tool;if(s.tool&&!s.method)s.method='objects'})
+ if(act==='counter')return update(()=>{if(s.board.length<20)s.board.push(k)})
+ if(act==='undo')return update(()=>s.board.pop())
+ if(act==='clear')return update(()=>s.board=[])
+ if(act==='answer')return update(()=>{s.decide=true;s.method=s.method||'mental'})
+})
+function boot(){
+ document.documentElement.lang=L('zh-CN','en')
+ document.title=L('拼拼看 · 从数数到加减法｜女儿的教育 · 数学 00','Piece by Piece · Counting, Adding and Subtracting')
+ const requested=Number(param.get('level'))
+ const i=valid(requested-1,27)?requested-1:logbook.at
+ start(i,requested?0:logbook.v)
+}
+document.addEventListener('keydown',e=>{
+ if(desk.open||e.metaKey||e.ctrlKey||e.altKey||!q)return
+ if(e.key==='Enter'&&!e.target.closest('button')&&ready()){e.preventDefault();return attempt()}
+ if(s.ok||s.findEntry)return
+ const k=e.key
+ if(q.kind==='eq'&&(!q.free||s.decide)&&(s.slot>=0||k==='Backspace')&&(/^\d$/.test(k)||['+','-','Backspace','?'].includes(k))){
+  e.preventDefault();const val=/^\d$/.test(k)?Number(k):k==='-'?'−':k==='Backspace'?'back':k
+  update(()=>editEquation(val))
+ }else if(q.kind==='num'&&/^\d$/.test(k))update(()=>s.pick=Number(k))
+})
+
+function btn(act,arg,body,cl='',label='',pressed,disabled=false) {
+ return '<button type="button" class="'+cl+'" data-act="'+act+'" data-arg="'+arg+'"'+(label?' aria-label="'+label+'"':'')+(pressed!==undefined?' aria-pressed="'+pressed+'"':'')+(disabled?' disabled':'')+'>'+body+'</button>'
+}
+const field=(n,c='')=>'<span class="field '+c+'">'+n+'</span>'
+const cast=(id,dir=1,c='')=>'<div class="friend '+c+(s.ok?' chosen':'')+'">'+queuePal(id,dir)+'</div>'
+const rack=(hero,content,c='')=>'<div class="rack '+c+'">'+(hero?cast(hero,1,'narrator'):'')+'<div class="objects">'+content+'</div></div>'
+const inside=j=>s.marks.includes(j)
+const stamp=(n,cl='')=>'<span class="stamp '+cl+'">'+n+'</span>'
+const badge=n=>'<span class="badge">'+n+'</span>'
+function piece(i,kind,mode='',extra='',active=true){
+ const n=s.marks.indexOf(i)+1
+ const mark=(mode==='count'&&n?stamp(n):mode==='mark'&&n?stamp('✓','tick'):'')
+ const lab=L('第 '+(i+1)+' 个','Item '+(i+1))+(mark?L('，已点',' marked'):'')
+ const obj=(kind?prop(kind):'')+mark+extra
+ const cl='piece '+(mode==='mark'&&n?'picked ':'')+(mode==='count'&&n?'numbered ':'')
+ const item=active&&!s.ok?btn('mark',i,obj,cl,lab,n>0):'<span class="'+cl+'">'+obj+'</span>'
+ return item.replace('class="piece','data-piece="p'+i+'" class="piece')
+}
+const pile=(ids,item=q.item,mode='',tap=false)=>ids.map(i=>piece(i,item,mode,'',tap)).join('')
+const row=(items,len,cl='')=>'<div class="pile '+cl+'" style="--len:'+Math.max(1,len)+'">'+items+'</div>'
+function piecesScene(){
+ const list=seq(q.n)
+ if(q.scene==='scatter'||q.scene==='show'||q.scene==='row'){
+  const content=row(pile(list,q.item,'count',true),q.n,(q.scene==='scatter'?'scatter ':'')+'countable')
+  return rack(q.pal,content,'orchard')
+ }
+ if(q.scene==='split'||q.scene==='pick'){
+  const two=q.scene==='split'
+  const plate=(ids,label)=>'<div class="dishbox">'+row(pile(ids,q.item,'',true),q.n,'dish')+(two&&s.ok?badge(ids.length):'<span class="dishlabel">'+label+'</span>')+'</div>'
+  const left=list.filter(k=>!inside(k)),right=list.filter(inside)
+  return '<div class="divide">'+cast(q.pal,1,'narrator')+plate(left,two?castNames[1]:s.i===10?L('留下的','To keep'):L('还在这里','Stars'))+plate(right,two?castNames[2]:s.i===10?L('送给小猫','For Kitten'):L('我拿的','My share'))+(two||s.i===10?cast(2,-1):'')+'</div>'
+ }
+}
+function showHiding(){
+ const covered=!s.ok
+ const left=row(pile(seq(q.a),q.item),q.a,'onmat')
+ const right=covered?'<div class="lid" aria-label="'+L('盖住的一份','Hidden group')+'">'+prop('bowl')+badge('?')+'</div>':row(pile(seq(q.b).map(j=>q.a+j),q.item),q.b,'onmat revealed')
+ return rack(q.pal,'<div class="hidepair">'+left+right+'</div>','hideScene')
+}
+function filled(){
+ const p=q.scene==='fill',reveal=s.ok||!p
+ return rack(q.pal,row(seq(q.w).map(i=>{
+  const fixed=i<q.a,taken=reveal||inside(i),ordinal=p?s.marks.indexOf(i)+1:i-q.a+1
+  const extra=fixed?(i===q.a-1?stamp(q.a,'up'):''):taken?stamp(q.a+ordinal,'up')+(p?stamp(ordinal,'down'):''):'<span class="emptySlot"></span>'
+  return piece(i,fixed?'block':taken?'gold':null,'',extra,p&&!fixed)
+ }).join(''),q.w,'rail'),'buildScene')
+}
+function comparison(){
+ const big=q.role==='whole'?q.a:q.w,small=q.role==='whole'?q.b:q.a
+ const paired=!q.all&&q.role!=='whole'&&(s.ok||s.hint>0||q.formula)
+ function line(isLong){
+  const n=isLong?big:small,who=(isLong!==!!q.reverse)?1:2
+  const label=q.anon?'':castNames[who]
+  return '<div class="lineup">'+(q.anon?'':('<div class="partner '+(who===1?'narrator':'')+'">'+queuePal(who,1)+'<span>'+label+'</span></div>'))+
+   '<div class="columns">'+seq(n).map(j=>{
+    const id=isLong?j:big+j
+    const cls=paired?(j<small?'paired':s.ok?'surplus':''):''
+    return '<div class="column '+cls+'">'+piece(id,q.item==='block'&&!isLong?'gold':q.item,'mark','',q.kind==='mark')+'</div>'
+   }).join('')+'</div></div>'
+ }
+ return '<div class="versus '+(q.anon?'anon':'')+'" style="--wide:'+big+'">'+line(!q.reverse)+line(!!q.reverse)+'</div>'
+}
+function basket(){
+ const k=q.scene==='join'?s.marks.length:0
+ const taken=seq(q.b).filter(inside)
+ const fruit=seq(q.b).filter(i=>!inside(i))
+ const bucket='<div class="bucket">'+(q.scene==='join'?'<div class="heap">'+pile(taken,'apple','',false)+'</div>':'')+prop('basket')+badge(q.scene==='join'?q.a+k:s.ok?q.w:'?')+'</div>'
+ return rack(1,'<div class="put">'+bucket+(q.scene==='join'?row(pile(fruit,'apple','',true),q.b,'offtree'):'')+'</div>','basketScene')
+}
+function bus(){
+ return rack(4,'<div class="busPair"><div>'+prop('bus')+'<b>'+L('原来 ','Before ')+q.a+'</b></div>'+I('next')+'<div>'+prop('bus')+'<b>'+L('现在 ','Now ')+q.w+'</b></div></div>')
+}
+function queue(){
+ return '<div class="waiting" style="--seats:'+(q.w+1)+'">'+seq(q.w+1).map(j=>{
+ const id=j===q.w?3:(j+1)%6
+ const info=j<q.a?L('已进','In'):j===q.w?L('我','Me'):''
+ const cl='rider '+(j<q.a?'inside':j===q.w?'myself narrator':'')
+ const inn=(info?'<span class="above">'+info+'</span>':'')+queuePal(id,-1)+badge(j+1)+(inside(j)?stamp('✓','tick'):'')
+ return q.kind==='mark'&&!s.ok?btn('mark',j,inn,cl,L((j+1)+' 号','Ticket '+(j+1))+info,inside(j)):'<div class="'+cl+(inside(j)?' counted':'')+'">'+inn+'</div>'
+ }).join('')+'</div>'
+}
+function strip(a,b,mode='answer',part='part',select=null){
+ const whole=a+b
+ const interactive=mode==='point',hide=mode==='hide'
+ const partNames=L(['全部','这一份','另一份'],['Whole','One part','Other part'])
+ const segment=(k,n,lab)=>{
+  const label=interactive?n:hide&&(part==='whole'?k==='whole':k==='right')?'?':n
+  const chosen=part==='whole'?k==='whole':k==='right'
+  const cl='seg '+k+(chosen&&(mode==='answer'||mode==='solution')?' lit':'')
+  return interactive?btn('pick',k,label,cl,partNames[lab]+' '+n,s.pick===k):'<div class="'+cl+'">'+label+'</div>'
+ }
+ return '<div class="strip '+mode+'" style="--l:'+a+'fr;--r:'+b+'fr">'+segment('whole',whole,0)+segment('left',a,1)+segment('right',b,2)+'</div>'
+}
+function matches(){
+ if(s.ok&&q.kind==='match')return rack(q.pal,'<div class="matchedStory">'+prop(q.item)+'<b>'+q.cards[q.answer][1]+'</b></div>','matchResult')
+ if(s.ok)return '<div class="twins">'+[q.source,[q.a,q.b,q.w]].map(([a,b,w],i)=>'<div class="twin"><small>'+(i?L('它的朋友','Its twin'):L('第一个故事','First story'))+'</small>'+model(a,b,q.words[i],q.role)+'</div>').join('')+'</div>'
+ if(q.kind==='point')return rack(q.pal,strip(q.a,q.b,'point',q.role),'pointScene')
+ return '<div class="stories">'+q.cards.map(([kind,text],j)=>'<div class="storyOption">'+
+ btn('pick',j,prop(kind)+'<span>'+text+'</span>','choice','',s.pick===j)+btn('say',j,I('sound'),'round readChoice',L('听第 '+(j+1)+' 个故事','Read story '+(j+1)))+'</div>').join('')+'</div>'
+}
+function parts(){
+ return rack(q.pal,'<div class="hidepair">'+row(pile(seq(q.a)),q.a,'onmat')+row(pile(seq(q.b).map(j=>q.a+j)),q.b,'onmat')+'</div>','hideScene')
+}
+function storyStage(){
+ const group=(side,n,kind,txt)=>'<div class="workPlate">'+
+  '<div class="arrange">'+(n?seq(n).map(j=>btn('remove',side,prop(kind),'loose',L('拿回一个','Remove one'))).join(''):'<span class="rest"></span>')+'</div>'+
+  btn('add',side,prop(kind)+txt,'supply','',undefined,n>=10||q.create&&s.left+s.right===10)+'</div>'
+ return '<div class="playtable '+(q.compare?'longShort':'')+'">'+
+ group('l',s.left,q.compare?'block':'apple',q.compare?L('放蓝块','Add blue'):L('放苹果','Add apple'))+
+ group('r',s.right,q.compare?'gold':'pear',q.compare?L('放金块','Add gold'):L('放梨','Add pear'))+'</div>'
+}
+function author(){
+ const [l,r]=s.created
+ const choose=(i,n)=>btn('pick',i,s.pick===i?'?':n,'hideNumber',L('藏起','Hide ')+n,s.pick===i)
+ return '<div class="author"><div class="bothPlates">'+L('一共 ','In all ')+choose(0,l+r)+'</div><div class="hidepair">'+[l,r].map((n,j)=>'<div class="ownGroup">'+row((s.pick===j+1?'<span class="littleLid">'+prop('bowl')+'</span>':pile(seq(n).map(i=>i+10*j),j?'pear':'apple')),n,'onmat')+choose(j+1,n)+'</div>').join('')+'</div></div>'
+}
+function scratchBoard(){
+ if(!s.tool)return ''
+ const rows=[0,1].map(t=>{
+  const n=s.board.filter(j=>j===t).length
+  return '<div class="counterRow">'+btn('counter',t,prop(t?'gold':'block')+I('next'),'supply',L(t?'放一块金色积木':'放一块蓝色积木',t?'Add gold':'Add blue'),undefined,s.board.length>=20||n>=10)+'<div class="boardLine">'+seq(n).map(()=>prop(t?'gold':'block')).join('')+'</div></div>'
+ }).join('')
+ return '<div class="scratch">'+rows+'<div class="boardAction">'+btn('undo','',L('撤回一块','Undo'),'ink','',undefined,!s.board.length)+btn('clear','',L('清空','Clear'),'ink','',undefined,!s.board.length)+'</div></div>'
+}
+function connections(){
+ const choices=r=>storyOptions(r).map((name,j)=>btn('mark',r*2+j,name,'relPick','',inside(r*2+j))).join('')
+ const show=(n,title,lit)=>'<div class="chosenPart '+(lit?'lit':'')+'" style="flex:'+n+'">'+title+' '+n+'<div class="beads">'+seq(n).map((_,j)=>'<i style="--j:'+j+'"></i>').join('')+'</div></div>'
+ return '<div class="relate">'+q.stories.map(([kind,text,l,r],j)=>{
+  const clue=btn('say',j,prop(kind)+'<span>'+text+'</span>'+I('sound'),'shortStory')
+  return '<div class="relation">'+clue+'<div class="rels">'+(s.ok?show(q.a,l,false)+show(q.b,r,true):choices(j))+'</div></div>'
+ }).join('')+'</div>'
+}
+function mainScene(){
+ if(q.stories)return connections()
+ if(!s.ok&&s.hint===2&&q.kind==='num'&&['hide','bus','goal','remain','basket','parts'].includes(q.scene)){
+   const counters=seq(q.w).map(i=>{
+    const n=s.countHelp.indexOf(i)+1,item=prop(i<q.a?'block':'gold')
+    return i<q.a&&q.role==='part'?'<div class="piece">'+item+'</div>':btn('unit',i,item+(n?stamp(n):''),'piece',L('第 '+(i+1)+' 块','Block '+(i+1)),!!n)
+   }).join('')
+   return rack(q.pal,row(counters,q.w,'rail'),'buildScene')
+ }
+ if(q.kind==='eq'){
+  if(s.ok)return q.queue?queue():strip(q.a,q.b,'answer',q.role)
+  if(s.tool)return scratchBoard()
+  if(s.hint>1&&!q.queue)return strip(q.a,q.b,'hide',q.role)
+  if(q.scene==='compare')return comparison()
+  if(q.queue&&s.hint>0)return queue()
+  if(q.own)return authorPuzzle()
+  return cast(q.pal,1,'narrator guide')
+ }
+ if(s.ok&&['act','mark','match','point','symbol','split','author','join','take','count','fill'].indexOf(q.kind)<0&&q.scene!=='row'&&q.scene!=='filled'&&q.scene!=='compare') {
+  if(q.scene==='hide')return showHiding()
+  if(q.scene==='basket'||q.scene==='parts')return parts()
+  return rack(q.pal,model(q.a,q.b,q.scene==='bus'?L(['现在','原来','上车'],['Now','Before','New']):q.scene==='remain'?L(['原来','送出','还剩'],['Before','Gift','Left']):L(['想要','已有','还差'],['Goal','Have','Need']),q.role),'pointScene')
+ }
+ switch(q.scene){
+ case 'scatter':case 'row':case 'split':case 'pick':case 'show':return piecesScene()
+ case 'hide':return showHiding()
+ case 'fill':case 'filled':return filled()
+ case 'goal':return rack(q.pal,row(pile(seq(q.a),'star')+(s.hint?seq(q.b).map(()=>'<i class="goalGap"></i>').join(''):''),s.hint?q.w:q.a,'goalrow'))
+ case 'compare':return comparison()
+ case 'bus':return bus()
+ case 'remain':return rack(q.pal,row(pile(seq(q.w).filter(i=>!inside(i))),q.b,'onmat'))
+ case 'join':case 'basket':return basket()
+ case 'match':case 'strip':return matches()
+ case 'parts':return parts()
+ case 'stage':return storyStage()
+ case 'author':return author()
+ case 'queue':return queue()
+ }
+ return ''
+}
+function authorPuzzle(){
+ const [a,b]=s.created
+ return '<div class="hidepair">'+[a,b].map((n,i)=>s.hide===i+1?'<div class="lid">'+prop('bowl')+badge('?')+'</div>':row(pile(seq(n).map(j=>10*i+j),i?'pear':'apple'),n,'onmat')).join('')+'</div>'
+}
+function numbers(act='pick',upto=10,allowBox=false) {
+ const opts=seq(upto+1)
+ if(allowBox)opts.push('?')
+ return '<div class="numbers '+(upto>10?'more':'')+'">'+opts.map(x=>btn(act,x,x==='?'?'□':x,'key',x==='?'?L('要找的数','Unknown'):'',act==='pick'?s.pick===x:undefined)).join('')+'</div>'
+}
+function formula(){
+ if(q.kind==='eq')return writing()
+ if(s.ok&&q.both)return '<div class="formula double"><b>'+q.a+' ＋ '+field(q.b)+' = '+q.w+'</b><b>'+q.w+' − '+q.a+' = '+field(q.b)+'</b></div>'
+ if(q.kind==='symbol'){
+ const plus=q.role==='whole',op=s.ok?(plus?'＋':'−'):(s.pick||'?')
+ return '<div class="formula">'+(plus?q.a:q.w)+field(op)+(plus?q.b:q.a)+' = '+(s.ok||q.both?trueResult():'?')+'</div>'
+ }
+ if(!q.formula)return ''
+ const slot=field(s.ok?q.answer:(s.pick??'?'))
+ const str=q.formula==='sum'?q.a+' ＋ '+q.b+' = '+slot:q.formula==='missing'?q.a+' ＋ '+slot+' = '+q.w:q.w+' − '+q.a+' = '+slot
+ return '<div class="formula">'+str+'</div>'
+}
+function writing(){
+ if(s.ok||s.findEntry){
+  const part=j=>s.ok?(s.expr[j]==='?'||s.pointed===j?field(trueResult()):s.expr[j]):btn('role',j,s.expr[j],'entry','',s.pointed===j)
+  return '<div class="formula done">'+part(0)+' '+s.expr[1]+' '+part(2)+' = '+part(3)+(s.ok?'':btn('revise','',I('redo'),'round undo',L('改算式','Edit equation')))+'</div>'
+ }
+ if(q.free&&!s.decide)return ''
+ const name=L(['第一个数','运算符号','第二个数','等号后面的数','方框的答案'],['First number','Operation','Second number','Number after equals','Answer in the box'])
+ const values=[...s.expr]
+ const slot=j=>{
+  const display=values[j]==='?'?'□':(values[j]??'')
+  return btn('slot',j,display,'entry '+(s.slot===j?'current':'')+(j===1?' op':''),name[j]+(display!==''?' '+display:''),undefined,j>s.expr.length)
+ }
+ return '<div class="formula editor">'+slot(0)+slot(1)+slot(2)+'<span>=</span>'+slot(3)+
+ (s.expr.includes('?')&&s.expr.length===4?'<span class="answerbox">□ = '+btn('slot',4,s.result??'','entry '+(s.slot===4?'current':''),name[4])+'</span>':'')+
+ (s.expr.length?btn('digit','back',I('redo'),'round undo',L('撤回','Undo')):'')+'</div>'
+}
+function operators(act){return '<div class="numbers ops">'+['+','−'].map(k=>btn(act,k,k==='+'?'＋':k,'key',k==='+'?L('加','Plus'):L('减','Minus'),act==='pick'?s.pick===k:undefined)).join('')+'</div>'}
+function controls(){
+ if(s.ok||s.findEntry)return ''
+ if(q.kind==='symbol')return operators('pick')
+ if(q.kind==='num')return numbers()
+ if(q.kind==='eq'){
+   if(q.free&&!s.decide)return '<div class="self">'+btn('scratch','',s.tool?L('收起积木','Hide blocks'):L('摆一摆','Use blocks'),'secondary')+btn('answer','',L('写算式','Write it'),'secondary')+'</div>'
+   if(s.slot<0)return ''
+   return s.slot===1?operators('digit'):numbers('digit',10,s.slot!==4&&(!s.expr.includes('?')||s.expr[s.slot]==='?'))
+ }
+ return ''
+}
+function paintNote(){
+ const note=$('note')
+ let tip=q.tip
+ if(q.kind==='fill'&&!ready())tip=L('点空位，积木会从左边接着排','Tap a gap to add the next block')
+ if(q.kind==='count'&&ready())tip=L('都点过了。最后数到几？','All counted. What was the last number?')
+ if(q.kind==='split'&&q.again)tip=L('上次小兔有 '+(q.n-s.lastSplit)+' 个，换一换','Bunny had '+(q.n-s.lastSplit)+' last time. Try a different share.')
+ if(q.kind==='act'&&s.left+s.right>0)tip=L('点盘里的可以拿回','Tap an item to take it back.')
+ if(q.compare&&s.left+s.right>0)tip=L('点积木可以拿回','Tap a block to take it back.')
+ if(q.kind==='author'&&s.pick!==null)tip=created(s.pick).story+' '+created(s.pick).ask
+ if(q.kind==='eq'){
+  if(s.slot===1)tip=L('你要用哪个记号？','Which sign?')
+  else if(s.slot===4)tip=L('方框里是几？','What goes in the box?')
+  else if(s.slot<0)tip=L('看看每个数，分别说的是谁？','What does each number count?')
+  else if(s.slot===0)tip=L('先写一个数，或用方框表示不知道的数','Start with a number, or use □ for the unknown')
+  else tip=L('接着填。点上面的数可以改。','Keep going. Tap a number above to change it.')
+  if(q.free&&!s.decide)tip=s.tool?L('点两种积木试试','Use the two colors to show your idea.'):L('你想怎么解决？','How would you solve it?')
+ }
+ if(s.hint===2&&q.kind==='eq')tip=q.queue?q.hint:L('长的一条表示全部。方框可以放在算式里。','The long bar is the whole. You can write a box in your equation.')
+ note.innerHTML=s.ok?response():s.error||(s.findEntry?L('这道算式说得通。点一下你求出来的那个数。','That works. Tap the number you found.'):s.hint===1?q.hint:s.hint===2&&q.kind!=='eq'?secondHint():tip)
+ note.className=s.ok?'success':s.error?'error':s.hint?'helping':''
+}
+function secondHint(){
+ if(q.stories)return X('每次都从 '+q.w+' 里面找出 '+q.a+'，余下的一份呢？','Set aside '+q.a+' of '+q.w+'. Which part remains?')
+ if(q.kind==='num'&&['hide','bus','goal','remain','basket','parts'].includes(q.scene))return q.role==='whole'?L('一个积木算一个。两种颜色都点一点。','One block for each object. Count both colors.'):L('蓝色是已经知道的那份。点金色的数一数。','Blue is the part you know. Tap the gold blocks to count them.')
+ if(q.kind==='match'||q.kind==='point')return q.role==='whole'?L('哪一个要把两份都数进去？','Which asks you to count both groups?'):L('两份合起来是全部。我们要找其中一份。','Two parts make a whole. Find one of the parts.')
+ if(q.kind==='act')return q.create?L('两盘可以一样多，也可以不一样。','Make the same or different amounts.'):q.compare?L('蓝块和金块各排成一行。','Blue and gold form separate rows.'):q.hint
+ if(q.kind==='num'&&q.role==='part'&&q.scene!=='compare')return X('从 '+q.a+' 往上数到 '+q.w+'。数了几下？','Count up from '+q.a+' to '+q.w+'. How many steps?')
+ if(q.scene==='compare')return q.all?L('上下两排，一个也别漏。','Count every one in both rows.'):L('从左边开始配对，看右边还剩哪些。','Match from the left. Look for extras on the right.')
+ return q.hint
+}
+function actionLabel(){
+ if(s.ok){
+  if(s.k<s.steps.length-1)return q.kind==='count'?L('排成一排','Make a row'):q.kind==='author'?L('猜一猜','Solve it'):q.kind==='split'?L('再分一次','Split again'):q.kind==='match'?L('指给我看','Show me'):L('接着试','Continue')
+  return s.i===26?L('看看我走了多远','My journey'):L('下一关','Next')
+ }
+ if(q.kind==='look')return L('盖起来','Cover some')
+ if(q.kind==='count')return L('数好了','Done')
+ if(q.kind==='fill'||q.kind==='join'||q.kind==='act')return L('放好了','Ready')
+ if(q.kind==='split')return L('分好了','Done')
+ if(q.kind==='author')return L('出题','Ask it')
+ if(q.kind==='eq')return L('写好了','Check')
+ return L('选好了','Check')
+}
+function drawScreen(animate=false){
+ const old=animate?bounds():null
+ const mode=q.kind+(s.ok?' solved':'')+(q.kind==='eq'?' equation':'')+(q.free&&!s.decide&&!s.ok?' free':'')+(s.tool?' tools':'')
+ room.className=mode
+ const showScratch=q.kind==='eq'&&!s.ok&&!s.findEntry&&(!q.free||s.decide)
+ const round=(id,ico,name)=>btn(id,'',I(ico),'round',name)
+ const actions=(!s.ok&&(s.findEntry||q.free&&!s.decide))?'':btn('go','',actionLabel(),'primary','',undefined,!ready()).replace('<button','<button id="go"')
+ room.innerHTML='<div class="top"><div>'+btn('menu','',I('menu')+L('第 '+(s.i+1)+' 关','Level '+(s.i+1)),'level')+'</div><div class="topright">'+(showScratch?btn('scratch','',I('pencil'),'round',L('摆一摆','Use blocks'),s.tool):'')+round('voice','sound',s.ok?L('听结果','Listen to result'):L('听题','Listen'))+(s.findEntry&&!s.ok?'':s.ok?round('retry','redo',L('重玩这一关','Replay level')):round('hint','help',L('帮帮我','Hint')))+'</div></div>'+
+ '<div class="question">'+(q.story?'<p>'+q.story+'</p>':'')+'<h1 id="ask" tabindex="-1">'+q.ask+'</h1></div>'+
+ '<div class="scene '+q.scene+'">'+mainScene()+'</div>'+
+ '<div class="bottom">'+formula()+controls()+'<p id="note"></p>'+(actions?'<div class="actions">'+actions+'</div>':'')+'</div>'
+ paintNote()
+ if(animate)flip(old)
+}
+
+// The two lower lengths add up to the upper length. Each dot is one unit.
+// The child sees the corresponding regions only after pointing independently.
+function model(a,b,words,role){
+ const dots=(n,start)=>'<span class="beads" aria-hidden="true">'+seq(n).map(i=>'<i style="--j:'+(start+i)+'"></i>').join('')+'</span>'
+ const part=(n,start,label,cl,lit)=>'<div class="segment '+cl+(lit?' emphasis':'')+'" style="flex:'+n+'">'+
+   '<div><small>'+label+'</small> '+n+'</div>'+dots(n,start)+'</div>'
+ return '<div class="model" style="--units:'+(a+b)+'">'+part(a+b,0,words[0],'many',role==='whole')+
+  '<div class="pairParts">'+part(a,0,words[1],'one',false)+part(b,a,words[2],'other',role==='part')+'</div></div>'
+}
+
+const completed=()=>Object.keys(logbook.wins).length
+function urlQueue(){
+ return 'https://xinghua.space/'+(EN?'en/':'')+'education/math/queue/play/'
+}
+function deskHeader(title,back=true){
+ return '<div class="drawerHead">'+(back?btn('desk','main',I('arrow'),'round reverse',L('返回','Back')):'')+'<h2 id="deskTitle" tabindex="-1">'+title+'</h2>'+btn('close','','×','round close',L('继续游戏','Resume'))+'</div>'
+}
+function observation(){
+ const logs=logbook.runs
+ const ideas=L([
+ '换了摆法，能不能说说为什么总数没变？重新数也可以。',
+ '积木补齐了，问她“新放的有几块”。如果她报的是总数，请她只摸一摸新放的。',
+ '让她先找多出来的一段，再把两堆合起来。她的手指指向了哪里？',
+ '遮住最后的画面，让她演一下刚才发生了什么。',
+ '追问“这两个故事哪里一样”。听她说的是数字、结果，还是在找哪一份。',
+ '同样是 8 减 3，为什么一会儿是藏着的，一会儿又是多出来的？请她挑一个故事，指给你看。',
+ '请她给算式中每个数找一个对象。知道为什么这样算，比记住“多”和“少”更有用。',
+ '只给算式，请她出一道没有物品被拿走的减法题。',
+ '先听她自己的想法，再问要不要积木。用数数、补加或减法，都请她指出结果对应的对象。'
+ ],[
+ 'Can the child tell why moving the objects keeps the total? Recounting is fine.',
+ 'Ask which blocks were added. Let the child touch only those blocks.',
+ 'Point out the gap, then combine both rows. Where does the finger go?',
+ 'Cover the last scene and ask the child to act out what happened.',
+ 'Do the stories match in numbers, answers, or the role of the unknown?',
+ 'Build each side of the equation. Do they balance?',
+ 'Ask what each number means. Listen for more than a keyword.',
+ 'Invite a subtraction story in which nothing is taken away.',
+ 'Listen first. Ask which objects the answer counts, whichever strategy was used.'
+ ])
+ const report=logs.slice(-8).reverse().map(r=>{
+  const print=n=>{
+   const method=n.method==='objects'?L('先摆','Blocks first'):n.method==='mental'?L('先写','Writing first'):''
+   return [n.type==='eq'?L('第一次写 ','First equation ')+n.entry:'',method,n.right?L('首次答对','First try'):L('改了 '+n.tries+' 次','Revised '+n.tries+' times'),n.help?L('用过提示','Used hint'):''].filter(Boolean).join(' · ')
+  }
+  return '<li><b>'+(r.i+1)+'　'+titleFor(r.i)+'</b>'+r.notes.map(n=>'<small>'+print(n)+'</small>').join('')+'</li>'
+ }).join('')
+ return deskHeader(L('陪她一起想','For grown-ups'))+
+ '<div class="guideText"><p>'+L('先听孩子怎么想。她即使数出了答案，也值得再问一句“你刚才数的是谁？”同一堆东西换一个问题，看她的手会指向哪里。','Listen first. Ask “Which things did you count?” Change the question, leaving the objects in place. See where the child points.')+'</p>'+
+ '<h3>'+unitName(Math.floor(s.i/3))+'</h3><p>'+ideas[Math.floor(s.i/3)]+'</p><h3>'+L('九段路，慢慢走','The nine stages')+'</h3>'+
+ units.map((u,i)=>'<details><summary>'+(3*i+1)+'–'+(3*i+3)+'　'+unitName(i)+'</summary><p>'+u[EN?3:2]+' '+ideas[i]+'</p></details>').join('')+
+ '<h3>'+L('最近完成的关卡','Recent levels')+'</h3><p>'+L('这里只记录本机上最近的尝试。看过提示或改过答案，都可以再换一组数字试试。第一次做对也不表示已经掌握。','These attempts stay on this device. Try a new set later. A correct first answer alone does not show mastery.')+'</p><ul class="logs">'+(report||'<li>'+L('还没有完成的关卡。','No completed levels yet.')+'</li>')+'</ul>'+
+ '<p>'+L('最后三关先不给图。选“摆一摆”或“写算式”只代表先用了哪个工具，不代表脑子里一定用了哪种算法。','The last three levels start without diagrams. The first button used cannot tell us how the child thought.')+'</p>'+btn('desk','reset',L('清除本机记录','Clear local records'),'ink')+'</div>'
+}
+function openDesk(name='main'){
+ silence()
+ const lang=new URL(location.href);lang.searchParams.set('lang',EN?'zh':'en');lang.searchParams.delete('level')
+ let html=''
+ if(name==='main')html=deskHeader(L('拼拼看','Piece by Piece'),false)+
+ '<p class="quiet">'+L('女儿的教育 · 数学 00　从数数到加减法','Math 00 · Counting, adding and subtracting')+'</p>'+
+ '<div class="deskButtons">'+btn('close','',L('继续第 '+(s.i+1)+' 关','Resume level '+(s.i+1)),'primary')+
+ btn('desk','map',L('闯关路线','Level map'),'secondary')+btn('variant','',L('换一组数字','Change numbers'),'secondary')+
+ btn('begin',s.i,L('重玩这一关','Replay level'),'secondary')+btn('desk','parent',L('给家长','For grown-ups'),'secondary')+
+ '<a class="secondary" id="language" href="'+lang.href.replaceAll('"','%22')+'">'+L('English','中文')+'</a></div>'+
+ '<p class="quiet">'+(storage?L('已完成 '+completed()+' / 27 关 · 进度保存在本机',completed()+' of 27 complete · Saved on this device'):L('暂时无法保存进度。','Progress cannot be saved.'))+'</p>'
+ else if(name==='map')html=deskHeader(L('闯关路线','Level map'))+'<p class="quiet">'+L('从第 1 关慢慢玩，也可以选一关试试。','Start at level 1 or pick a stop.')+'</p>'+units.map((unit,j)=>'<section class="group"><h3>'+unitName(j)+'</h3><div>'+seq(3).map(k=>{
+ const i=j*3+k;return btn('begin',i,'<span>'+(i+1)+'</span>'+titleFor(i)+(logbook.wins[i]?' ✓':''),'mapLevel '+(s.i===i?'here':''))}).join('')+'</div></section>').join('')
+ else if(name==='parent')html=observation()
+ else if(name==='reset')html=deskHeader(L('清除本机记录？','Clear local records?'))+'<p class="quiet">'+L('会清除《拼拼看》的闯关进度和观察记录，不能撤回。','This removes this game’s progress and observations permanently.')+'</p><div class="deskButtons">'+btn('desk','parent',L('保留记录','Keep records'),'primary')+btn('reset','yes',L('确认清除','Clear records'),'secondary')+'</div>'
+ else if(name==='end'){
+ const next=seq(27).find(i=>!logbook.wins[i])
+ html=deskHeader(L('从数数到加减法','Counting to equations'))+'<div class="farewell">'+cast(1)+cast(2)+cast(3)+'</div><p class="quiet">'+(completed()===27?L('27 关走完啦！挑一道题，考考爸爸妈妈。','All 27 complete! Make a puzzle for your family.'):L('已经走过 '+completed()+' 关。看看还有哪些朋友在等你。','You finished '+completed()+' levels. See who else is waiting.'))+'</p><div class="deskButtons">'+
+ btn('begin',next??23,next===undefined?L('我来出题','Make a story'):L('接着闯关','Keep playing'),'primary')+btn('desk','map',L('看路线','Level map'),'secondary')+'<a class="secondary" href="'+urlQueue()+'">'+L('去玩《排排看》','Play Line Up')+'</a>'+btn('desk','parent',L('给家长','For grown-ups'),'secondary')+'</div>'
+ }
+ desk.innerHTML=html
+ if(!desk.open)desk.showModal()
+ desk.scrollTop=0;$('deskTitle').focus({preventScroll:true})
+ if(name==='map')desk.querySelector('.here')?.scrollIntoView({block:'nearest'})
+}
+desk.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return
+ const action=b.dataset.act,arg=b.dataset.arg
+ if(action==='close')desk.close()
+ else if(action==='begin')start(Number(arg),s.v)
+ else if(action==='variant')start(s.i,(s.v+1)%3)
+ else if(action==='desk')openDesk(arg)
+ else if(action==='reset'&&arg==='yes'){logbook={at:0,v:0,wins:{},runs:[]};start(0,0)}
+})
+
+boot()
+</script>
+</body></html>
