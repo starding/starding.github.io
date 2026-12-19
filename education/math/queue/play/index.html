@@ -405,13 +405,365 @@ header{flex-wrap:wrap;gap:10px;justify-content:center;padding:11px 0}.brand{widt
  html[lang="en"] #stage .flowGuide{padding-bottom:6px}
 }
 
+/* The play room and the book cover share one landscape. */
+:root{
+ --dark:#233f3c;--forest:#116352;--green:#156654;
+ --mid:#365954;--touch:clamp(46px,6.7dvh,98px);--font:clamp(17px,min(1.7vw,2.52dvh),47px);
+ --bar:clamp(70px,11dvh,190px);--space:clamp(16px,3.65vw,170px);
+ --hTitle:clamp(27px,min(4.2vw,5.75dvh),116px);
+ --hStory:clamp(21px,min(3.05vw,3.92dvh),78px);
+ --action:clamp(21px,min(2.7vw,3.45dvh),62px);
+}
+body{background:#faf7ed;color:var(--dark);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif}
+body>header,body main #mobileTools,.modeHidden{display:none!important}
+.visuallyHidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.pageArt{position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden;contain:paint}
+.pageArt svg{width:100%;height:100%}
+.pageArt:after{content:"";position:absolute;inset:0;background:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTYwIj48ZGVmcz4gIDxmaWx0ZXIgaWQ9InBhcGVyIj48ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iLjU2IiBudW1PY3RhdmVzPSIyIiBzdGl0Y2hUaWxlcz0ic3RpdGNoIi8+PC9maWx0ZXI+PC9kZWZzPjxyZWN0IHdpZHRoPSIxNjAiIGhlaWdodD0iMTYwIiBmaWx0ZXI9InVybCgjcGFwZXIpIiBvcGFjaXR5PSIuNTciIHN0eWxlPSJtaXgtYmxlbmQtbW9kZTpzb2Z0LWxpZ2h0IiBwb2ludGVyLWV2ZW50cz0ibm9uZSIvPjwvc3ZnPg==');mix-blend-mode:multiply;opacity:.24}
+body.travelling:not(:has(.quietTask.count)) .pageArt,body:not(.travelling):not(:has(#card:not([hidden]) #stage:not(.flat) .face .pic)) .pageArt{opacity:.2}
+#journey,body.travelling:has(.travelTask) #journey,body main{width:100%;max-width:100%;margin:0;padding:0;outline:none}
+#journey .quietTask,main .content{min-height:100dvh;max-width:none;width:100%;display:flex;flex-direction:column;position:relative}
+.calmBar{flex:none;display:flex;align-items:center;justify-content:space-between;position:relative;width:100%;padding:0 var(--space);min-height:var(--bar);font-size:var(--font);color:var(--mid)}
+.calmBar .row,.actions{gap:clamp(9px,1vw,30px)}
+.calmBar button,#journey .roundTool,.menuCard .shut,body main .calmBar #read{border:none;background:#fffdf6aa;color:var(--mid);border-radius:999px;display:inline-flex;justify-content:center;align-items:center;padding:0;min-height:var(--touch);font-size:var(--font);font-weight:650;box-shadow:0 1px 3px #31463809;transition:background .18s ease}
+.calmBar .roundTool,#journey .roundTool,#modeBar #modeSound #read,.menuCard .shut{width:var(--touch);height:var(--touch)}
+.calmBar .homeTool,.calmBar button:not(.roundTool){padding-inline:.92em;gap:.5em}
+.calmBar button:hover,#journey .roundTool:hover,body main .calmBar #read:hover{background:#fffef7}
+.calmBar .ico,#journey .roundTool .ico{width:calc(var(--touch) * .48);height:calc(var(--touch) * .48);stroke-width:1.85}
+.calmBar .homeTool .ico{width:1.1em;height:1.1em}
+.calmBar .homeTool{background:#fffdf672;font-size:calc(var(--font) * .91);letter-spacing:.04em}
+.quietTask .focusBody{display:flex;flex-direction:column;flex:1;min-width:0}
+#journey .quietTask .question,#card .question{padding:2dvh var(--space) 0;text-align:center;text-wrap:balance;width:min(100%,172dvh);margin:0 auto;position:relative}
+#journey .quietTask .question p,#card .question p{font-size:var(--hStory);color:#365653;margin:0 auto .27em;line-height:1.48;font-weight:590}
+#journey .quietTask .question h1,#card .question h1{font-size:var(--hTitle);font-weight:800;letter-spacing:.025em;line-height:1.32;text-wrap:balance}
+#journey .quietTask .question strong,#card .question strong{font-size:1.07em;color:var(--forest);font-weight:850}
+html[lang="en"] .question{--hTitle:clamp(25px,min(3.65vw,5dvh),90px);--hStory:clamp(19px,min(2.7vw,3.53dvh),68px)}
+.taskCenter{display:flex;flex-direction:column;justify-content:center;flex:1;min-width:0}
+#journey .quietTask .tPlay,#journey .quietTask .tControl,#card #stage,#card #interaction,#card{border:none;background:none;box-shadow:none;border-radius:0;margin:0;overflow:visible}
+.quietTask #playBox{min-width:0;position:relative;width:min(100%,206dvh);margin:0 auto}
+#card .land{display:none}
+#journey .tPlay .line,#card #stage:not(.flat,.gap) #board .line{
+ min-height:0;padding:clamp(66px,9.15dvh,190px) 4% clamp(12px,2.6dvh,60px);
+}
+#journey .tPlay .node,#card #stage:not(.flat) #board .node{max-width:clamp(105px,min(21.7vw,33dvh),745px)}
+#journey .tPlay .face .pic,#card #stage:not(.flat) .line .face .pic{width:86%;max-width:clamp(105px,24dvh,510px);transform-origin:50% 94%;filter:drop-shadow(0 .4dvh .06dvh #664c2e17)}
+#journey .tPlay .line:has(.booth) .face .pic,#card #stage:not(.flat) .line .face .pic{max-width:clamp(88px,20.5dvh,420px)}
+#journey .tPlay .face:not(.empty),#card .face{animation:none;transition:none;outline-offset:2px}
+#journey .tPlay .line .face,#card .line .face{gap:clamp(5px,1.4dvh,35px)}
+#journey .line .mark,#card .line .mark{background:#ffcf68;font-size:var(--font);line-height:1.3;color:#513910;border-radius:.67em;padding:.22em .7em;bottom:calc(100% + .3em);box-shadow:0 2px #a7781d25}
+#journey .line .mark:after,#card .line .mark:after{left:50%;transform:translateX(-50%);border-width:.31em;border-top-color:#ffcf68}
+#journey .line .mark.dark,#card .line .mark.dark{background:#285d52;color:white}
+#journey .line .mark.dark:after,#card .line .mark.dark:after{border-top-color:#285d52}
+#journey .line .booth~.mark,#card .line .booth~.mark{bottom:calc(100% + .96em);font-size:calc(var(--font) * .9)}
+#journey .booth,#card .booth{bottom:12%;top:-.35em;left:5%;right:5%;border-color:#c48150;background:#ffe0a0;border-width:.24em}
+.tPlay .face:has(.pic) .none,#card #stage:not(.flat,.grow) .face:has(.pic) .none {
+ position:absolute;bottom:-.27em;left:50%;transform:translateX(-50%);z-index:1;
+ width:clamp(28px,5dvh,102px);min-width:0;height:auto;aspect-ratio:1;opacity:0;
+}
+#journey .tPlay .face .none:after,#card .line .face .none:after{font-size:clamp(18px,3.15dvh,59px)!important;line-height:1!important}
+#journey .tPlay .face.chosen .none,#card #stage:not(.flat,.grow) .face:is(.chosen,.lit,.blue,.peach) .none{opacity:1;border:.13em solid #fffdf4;box-shadow:0 .12em .29em #1f4d4935}
+#journey .tPlay .chosen .pic,#card .chosen .pic{transform:translateY(-4%);filter:drop-shadow(0 .4dvh 0 #36522e26)}
+#journey .tPlay .line .face .bubble:not(.none),#card .line .face .bubble:not(.none){font-size:calc(var(--font) * 1.18);min-width:1.85em;padding:0 .21em;height:1.55em;box-shadow:0 3px #284c3712}
+#journey .tPlay.resolved .face .pic,#journey .tPlay.resolved .booth{opacity:0}
+#journey .resolved .line .face .bubble{position:absolute;bottom:4%;left:50%;transform:translateX(-50%);opacity:1;font-size:var(--font)}
+#journey .resolved .line .face .bubble.none{width:clamp(36px,7.3dvh,148px);border:2px solid #316a5e}
+#journey .resolved .line .mark{bottom:calc(4% + clamp(36px,7.3dvh,148px) + .55em)}
+#journey .resolved .line .node:not(:last-child):before{content:'';position:absolute;left:50%;width:100%;height:.25em;background:#74a89d;bottom:calc(4% + clamp(18px,3.65dvh,74px) - .11em);z-index:-1}
+#journey .resolved .line .node:has(.bubble:not(.none)):not(:last-child):before{bottom:calc(4% + var(--font) * .9)}
+#journey .resolved .line .face.raised .bubble:after{top:-1.8em!important;line-height:1.5!important}
+#journey .resolved .line .face .bubble:not(.none){font-size:var(--font)}
+#journey .tPlay.resolved{pointer-events:none}
+#journey .resolved .face .pic{transition:none}
+.flowGuide{position:relative;width:min(86%,150dvh);padding:0;min-height:2em;margin:0 auto;color:#426454;font-size:var(--font);line-height:1.36}
+.flowGuide>span:not(.flowCue){border-radius:0;background:none;padding:0;box-shadow:none}
+.flowCue{font-size:.91em;font-weight:600;color:#426454}
+.flowArrow{height:.12em}
+.flowArrow:after{border-width:.13em .13em 0 0}
+:where(.tPlay,#board) .flowGuide.rowDirection:not(.both) .flowCue{position:absolute}
+.flowGuide.rowDirection.east .flowCue{left:3.35em}
+.flowGuide.rowDirection.west .flowCue{right:3.35em}
+.flowGuide.rowDirection:not(.both) .flowCue b{display:none}
+.flowGuide.rowDirection .flowArrow{width:clamp(34px,6vw,132px)}
+.flowGuide.rowDirection.both .flowArrow{width:clamp(22px,3vw,100px)}
+#journey .quietTask .tControl{width:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:clamp(10px,1.55dvh,33px);padding:1dvh var(--space) 5.1dvh}
+#journey .quietTask .say,#card #hint{font-size:var(--font);line-height:1.45;color:#325748;font-weight:600;text-align:center;text-wrap:balance;max-width:70ch;min-height:1.5em}
+#journey .quietTask .tControl .msg{font-size:inherit;min-height:0;margin:0}
+#journey .quietTask .msg.error,#card #hint.error{color:#883613;background:#fff8e3;border-radius:1em;padding:.28em 1em}
+#tripMsg:not(:empty)+#tripTip,.quietTask:has(#tripHint:not([hidden])) #tripTip{display:none}
+#journey .solvedTask .say{color:var(--forest);font-size:calc(var(--font) * 1.18);font-weight:720}
+.actions{display:flex;align-items:center;justify-content:center;position:relative}
+#journey .quietTask .actions .roundTool{position:absolute;right:calc(100% + 1em);color:#315f51;background:#fffdf4aa}
+#journey .quietTask #tripCheck,#journey .quietTask #tripGo,#card .foot #finish,#journey #trailStart,#journey .celebrate .gold{
+ font-size:var(--action);font-weight:780;line-height:1.38;border:none;padding:.51em 1.56em;min-width:7em;min-height:48px;
+ color:#51320f;background:#ffca54;border-radius:1.65em;box-shadow:0 .13em 0 #de952c, inset 0 .09em .07em #ffe4a0,0 .25em .5em #6b43121a;letter-spacing:.03em;
+}
+#journey .quietTask #tripGo,#card #finish.green,#journey .solvedTask #tripGo{background:#166659;color:white;box-shadow:0 .13em #0c493e, inset 0 .09em .04em #ffffff28,0 .2em .5em #174c3718}
+#journey .actions button:active,#card #finish:active{translate:0 .1em}
+#journey .tipsBox{align-self:center;border-radius:.95em;color:#57441c;max-width:90%;font-size:var(--font);padding:.5em 1.2em;margin:.65em auto 0;text-align:center}
+#journey .tipsBox .hintArt{margin:.4em 0}
+#journey .tipsBox span{margin:.2em 0}
+@media(hover:hover){
+ .tPlay:not(.resolved) .face:hover .pic,#card #board .face:not(:disabled,:is(.chosen,.lit)):hover .pic{translate:0 -.18em}
+}
+@media(prefers-reduced-motion:reduce){.face .pic{translate:none!important}}
+
+/* Put choices for grown-ups in a separate, dismissible layer. */
+.menuCard{width:min(92vw,clamp(485px,61dvh,820px));padding:clamp(16px,2.8dvh,45px);border-radius:1.45em;background:#fffdf7;max-height:91dvh;color:var(--dark);border:none;box-shadow:0 .8em 4em #0f47373d;font-size:clamp(16px,2.32dvh,36px)}
+.menuCard::backdrop,dialog::backdrop{background:#143b3c59;backdrop-filter:blur(5px)}
+.menuCard .boxTop{display:flex;align-items:center;justify-content:space-between;margin-bottom:.9em}
+.menuCard .shut{background:#eaf2eb;font-size:1.4em;width:1.8em;min-height:1.8em;height:1.8em}
+.menuCard .boxTop .brand small{display:none}
+#desk #nav{display:grid;grid-template-columns:1fr 1fr;gap:.5em;width:auto}
+#desk #nav button{background:#edf4ec;border-radius:.9em;font-size:1em;min-height:3.2em;box-shadow:none;line-height:1.25;padding:8px}
+#desk #nav button.on{background:#196858;color:white}
+#desk #nav .ico{width:1.15em;height:1.15em}
+#deskMore,.menuCard .familyBar,body.travelling:has(.travelTask) #desk .familyBar,body:not(.travelling) #desk .familyBar{display:flex;flex-wrap:wrap;width:100%;gap:.4em;justify-content:space-between;margin:.6em 0 0;align-items:center;padding:.4em 0 0;line-height:1.4}
+#desk .familyBar{border-top:1px solid var(--line)}
+#desk .familyBar #seriesLink,#desk .familyBar button,#desk .familyBar a,#deskMore button{margin:0;font-size:.84em;background:none;border:none;color:#285d50;font-weight:620;padding:.55em .28em;min-height:42px}
+#desk .familyBar #seriesLink{flex:1 0 100%;text-align:left}
+#settings #side{display:block;width:100%;border-top:1px solid #dde6da;margin-top:.85em;padding-top:1em}
+#settings #side button{font-size:.91em;min-height:43px;line-height:1.25}
+#settings #side .bar small,#settings #side small{font-size:.72em}
+#settings #view{display:flex;width:100%;border-radius:.7em;background:#ecf1e9;align-items:stretch;margin:.75em 0}
+#settings #view button{flex:1;padding:.45em .24em;font-size:.86em;min-height:42px}
+#settings #opts{display:flex;max-width:100%;flex-wrap:wrap}
+#settings #opts select{font-size:.9em;max-width:100%;padding:.56em;flex:1}
+#settings #switches{display:flex;flex-wrap:wrap;gap:5px}
+#settings #pair,#settings #family{font-size:.79em}
+#settings #family[open] #config{display:flex;flex-wrap:wrap}
+#settings #family #config label{font-size:1em}
+#settings .tile{width:1.9em;height:1.9em}
+#settings.challenge #view{display:none}
+#journey .journeyHome{display:block;margin:auto;width:min(92%,145dvh);max-width:none}
+#journey .travelRail,#journey .switcher,#journey .meadow,#journey .underMap button,#journey .tierBadge,#journey .pathHead p,#journey .tripFoot p{display:none}
+#journey .underMap{text-align:center;display:flex;justify-content:center;padding:1em 0}
+#journey .pathPanel:not(.celebrate){overflow:hidden;border-radius:1.6em;box-shadow:0 .4em 1.8em #2153470a;background:#fffdf8c9;border:0}
+#journey .pathHead,#journey .tripFoot{display:flex;flex-direction:row;align-items:center;justify-content:space-between;padding:clamp(12px,2dvh,38px) 3.7%;gap:14px}
+#journey .pathHead>.bar{flex:1}
+#journey .pathHead h1{font-size:calc(var(--font) * 1.5);margin:.08em 0}
+#journey .pathScene{height:clamp(298px,52dvh,995px)}
+#journey .tripFoot h2{font-size:var(--font)}
+#journey #trailStart{font-size:calc(var(--font)*1.06);white-space:nowrap;padding:.55em 1.1em}
+#journey .celebrate,.content #summary{margin:6dvh auto;max-width:min(94%,960px);border-radius:2em;display:block}
+#journey .celebrate{margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4dvh 4vw;box-shadow:none;border:none;background:none;font-size:var(--font);max-width:min(100%,115dvh)}
+#journey .celebrate h2{font-size:calc(var(--font)*1.65)}
+#journey .celebrate .sol,#journey .celebrate .talkCard{font-size:.9em}
+#journey .celebrate .talkCard{background:#fffff785}
+#journey .celebrate .gold{font-size:1em}
+#journey .celebrate .row{flex-wrap:wrap;justify-content:center}
+#journey .quietTask:not(.count) .question,#card .question{--hTitle:clamp(25px,min(3.65vw,5dvh),100px);--hStory:clamp(20px,min(2.65vw,3.49dvh),70px);padding-top:1dvh}
+#journey .paper,#journey .tripMath,#journey .savedDrawing,#journey .scratch{background:transparent;border:none;box-shadow:none}
+#journey .quietTask .paper,#journey .quietTask .tripMath{width:95%;max-width:155dvh;margin:auto}
+#journey .quietTask .paper{padding:1em;background:#fffcf6bf;border-radius:1.65em;box-shadow:0 4px 32px #514e2608}
+#journey .drawTools:not(:has(button)),.drawTools button[hidden]{display:none}
+#journey .drawTools{margin:.6em auto 0}
+#journey .drawTools button{min-height:46px;border-radius:1.5em}
+#journey .drawSheet .spot{max-width:7.8dvh;box-shadow:none}
+#journey .drawSheet .position{max-width:min(18vw,16dvh)}
+#journey .drawSheet .cue{color:#46675e}
+#journey .quietTask .drawSheet .pic{animation:none}
+#journey .scratch{width:min(90%,100dvh);margin:auto}
+#journey .scratch canvas{background:#fffef7c7}
+#journey .scratch summary{text-align:center;font-size:calc(var(--font) * .95);color:#345d53}
+#journey .savedDrawing{margin:0;padding:1dvh}
+#journey .mathKeys button,#journey .tripMath .bar button{border-radius:.67em}
+#journey .mathKeys{gap:clamp(6px,1.1dvh,22px)}
+#journey .quietTask:has(#myPaper[open]){padding-bottom:1em}
+#journey .solvedTask .tripMath .bar>button{background:none;border:none;box-shadow:none;padding:4px;min-width:auto}
+#journey .solvedTask .edit:after{display:none}
+#journey .tripMath #mathDisplay{font-size:var(--font)}
+#journey .quietTask.draw .tControl:has(#tripCheck[hidden]):not(:has(#tripGo)) .actions{min-height:var(--touch)}
+#journey .quietTask.draw .tControl:has(#tripCheck[hidden]):not(:has(#tripGo)) .roundTool{position:static}
+/* Practice uses the same focus and orientation as the path. */
+body:not(.travelling) main{display:block;margin:0 auto;padding:0}
+#card{display:flex;flex:1;flex-direction:column;min-width:0}
+#card .topline{display:none}
+#card #stage{position:relative;width:min(100%,196dvh);flex:1;min-height:0;margin:auto;display:flex;flex-direction:column;justify-content:center}
+#modeMiddle{display:flex;align-items:center;justify-content:center;gap:1em;flex-wrap:wrap}
+#modeBar #opts:empty{display:none}
+#modeBar .dots{display:none}
+#modeBar #topic{background:transparent;box-shadow:none}
+#card #stage .tools{display:flex;justify-content:center;position:relative;order:1;padding:.6dvh 0}
+#card #stage #demo{background:none;border:none;box-shadow:none;font-size:calc(var(--font) * .9);padding:.33em .9em;min-height:41px}
+#card #interaction{display:flex;flex-direction:column;align-items:center;gap:2dvh;padding:1.6dvh 3vw 4.3dvh}
+#card #interaction .foot{justify-content:center;position:relative;gap:.65em;margin:0}
+#card #interaction .foot .row{gap:1em}
+#card #interaction .foot .row:first-child{position:absolute;right:100%;margin-right:1.7em}
+#card #counter{display:none}
+#card #interaction .foot button{white-space:nowrap}
+#card #clear,#card .foot #next{border:none;background:#ffffff87;color:var(--mid);border-radius:2em;box-shadow:none;font-size:var(--font);min-height:var(--touch)}
+#card #clear:empty{display:none}
+#card #legend{padding:.55em 0 0}
+#card #legend:not(:has(button,span)){display:none}
+#card #legend:not(:has(button)) b{font-weight:500}
+#card .flowGuide{font-size:calc(var(--font) * .9)}
+#card .line .node .face .bubble:after{display:grid;place-items:center}
+@media(min-width:821px){
+ #card #interaction .foot .row:nth-child(2):has(#finish:not([hidden])) #next{position:absolute;left:calc(100% + 1.75em)}
+}
+@media(max-width:820px){
+ :root{--space:4.4vw;--hStory:clamp(21px,4.6vw,32px);--hTitle:clamp(27px,6vw,40px)}
+ .calmBar{min-height:clamp(72px,11dvh,105px)}
+ .quietTask #playBox{width:100%}
+ #journey .quietTask .question,#card .question{padding-top:3dvh;width:100%}
+ #journey .quietTask .tControl{padding-bottom:6dvh;gap:2.4dvh}
+ #journey .tPlay .line,#journey .tPlay .line:has(.booth),#card #stage:not(.flat,.gap) #board .line{padding-inline:2.7%}
+ #journey .line .mark,#card .line .mark{font-size:17px}
+ #journey .line .booth~.mark,#card .line .booth~.mark{font-size:12px}
+ #journey .tPlay .line .face .bubble:not(.none),#card .line .face .bubble:not(.none){font-size:17px;min-width:33px;height:32px}
+ #journey .tPlay .node,#card #stage:not(.flat) #board .node{max-width:28vw}
+ #journey .tPlay .face .pic,#card #stage:not(.flat) .line .face .pic{width:94%}
+ #journey .resolved .line .face .bubble.none{width:min(9vw,55px);bottom:0}
+ #journey .resolved .line .node:not(:last-child):before{bottom:min(4.5vw,27px)}
+ #journey .resolved .line .mark{bottom:calc(min(9vw,55px) + 1em)}
+ #journey .resolved .line:has(.booth) .mark{font-size:13px}
+ #journey .resolved .line .face .bubble:not(.none){bottom:0}
+ #journey .resolved .line .node:has(.bubble:not(.none)):not(:last-child):before{bottom:14px}
+ #journey .resolved .line:has(.booth) .node{min-height:90px}
+ #journey .quietTask .actions .roundTool{right:calc(100% + 10px)}
+ #card #stage .tools{padding-top:4px}
+ #card #interaction .foot{flex-wrap:wrap}
+ #card #interaction .foot .row:first-child{position:static;margin:0}
+ #card .foot #finish{min-width:0;font-size:18px;padding:.7em 1.25em}
+ #card #interaction .foot .row{gap:7px}
+ #card #clear,#card .foot #next{font-size:15px;padding:.46em .62em}
+ #card #counter{display:none}
+ #modeBar #topic,#modeMenu button,#modeBar #opts{font-size:15px;padding-inline:.55em}
+ #modeBar .ico{width:18px}
+ #modeMiddle{gap:0}
+ #card #interaction .foot{gap:6px}
+ #card #interaction .foot .row:nth-child(2){flex-wrap:wrap;justify-content:center}
+ #journey .pathScene .level{width:52px;height:46px}
+ #journey .tripFoot h2{font-size:15px}
+ #journey .tripFoot #trailStart{font-size:16px;min-width:0}
+ #journey .quietTask .paper{padding:1em 6px}
+ #journey .quietTask .tripMath{width:100%;padding:1.3dvh 10px}
+ #journey .flowGuide,#card .flowGuide{font-size:16px;width:88%}
+ .pageArt svg{width:145%;margin-left:-22.5%}
+ .menuCard{font-size:16px}
+}
+@media(max-height:730px){
+ #journey .quietTask .tControl{padding-bottom:3dvh;gap:1dvh}
+ #journey .quietTask .question,#card .question{padding-top:0}
+ #journey .quietTask .paper{padding-block:6px}
+ #journey .tripMath .mathKeys{margin-top:1dvh}
+}
+@media(max-width:420px){
+ #journey .line .booth~.mark,#card .line .booth~.mark{padding-inline:3px;font-size:11px}
+ #journey .quietTask .drawSheet .spot{max-width:87%}
+ #journey .quietTask #tripGo{min-width:6.15em;max-width:63vw;padding-inline:1em}
+ #journey .quietTask .question strong{font-size:1em}
+ #desk #nav button{font-size:15px;gap:4px}
+}
+
+.flowGuide > span:last-child{grid-column:3}
+.flowGuide > span:first-child{grid-column:1}
+#journey .tPlay.resolved .line .face .bubble{bottom:50%;transform:translate(-50%,50%);border-radius:100%;line-height:1}
+#journey .tPlay.resolved .line .face .bubble:not(.none){height:1.93em;min-width:1.93em}
+#journey .tPlay.resolved .line .node:not(:last-child):before{bottom:calc(50% - .115em);height:.23em}
+#journey .tPlay.resolved .line .mark{bottom:calc(50% + clamp(27px,5.5dvh,100px))}
+#journey .tPlay.resolved .line .node{min-height:0}
+#journey .tPlay.resolved .face.raised .bubble:after{font-size:.8em!important;position:absolute!important;color:#71461b!important;background:#fff7d7!important}
+#journey .tPlay.resolved .face.raised .bubble{overflow:visible}
+#journey .tPlay.resolved .face .bubble.none:after,#journey .tPlay:not(.resolved) .face .bubble.none:after{display:grid;place-items:center}
+#journey .tPlay.resolved .face:has(.bubble:not(.none)){padding-bottom:calc(var(--font)*1.83 + 1.4dvh)}
+#journey .tPlay.resolved .booth~.mark{bottom:calc(50% + 1.5em)}
+#settings #opts:has(#scene) #scene{flex:1 0 46%;width:46%;max-width:50%}
+#settings #opts:has(#scene) #kind{flex:1 0 48%;width:48%;max-width:52%}
+#journey .tPlay.resolved .line .face .bubble.none{width:clamp(33px,min(10vw,7.3dvh),148px)}
+#journey .tPlay.resolved .face{pointer-events:none}
+#journey .quietTask .actions:has(#tripGo) .roundTool{position:absolute}
+#journey .quietTask .actions:has(#tripGo) #tripClear{display:none}
+#journey .quietTask .actions .roundTool.again{position:absolute;right:calc(100% + .65em)}
+#journey .tControl .say:not(:has(.error)){min-height:calc(var(--font) * 1.78)}
+#journey .quietTask .actions:has(#tripGo) #tripGo{outline-offset:6px}
+#journey .tPlay .line .face .bubble.none{border-radius:100%;display:grid;place-items:center}
+@media(max-width:460px){
+ #journey .tPlay.resolved .line .face .bubble:not(.none){font-size:16px}
+ #journey .tPlay.resolved .line .face .bubble:after{font-size:14px!important;line-height:1}
+ #journey .tPlay.resolved .line .face:has(.bubble:not(.none)){padding-bottom:calc(32px + 1.4dvh)}
+}
+
+.face .eye{transform-box:fill-box;transform-origin:center}
+#journey .tPlay.resolved .face .pic{transform-origin:50% 50%;translate:none}
+#journey .tPlay.resolved.reveal .line .node:not(:last-child):before,
+#journey .tPlay.resolved.reveal .mark{animation:showAnswer .2s ease .52s backwards}
+@keyframes showAnswer{from{opacity:0}to{opacity:1}}
+#journey .quietTask #tripHint{margin:0 auto;max-width:96vw;padding:.25em .8em;font-size:inherit}
+#journey .quietTask #tripHint:not([hidden]) ~ #tripTip{display:none}
+#journey .quietTask .tControl:has(#tripHint:not([hidden])) .say{max-width:92vw}
+#settings.challenge.hasAnswer #view{display:flex}
+#settings.challenge:has(#view:not([hidden])) #side .guide{display:none}
+body[data-mode="review"] #settings #side:has(:not(.guide)){display:none}
+body[data-mode="review"]:has(#view[hidden]) #topic{display:none}
+#journey .pathScene{background:#f2f4e3a6}
+#journey .journeyHome .pathPanel{background:#fffdf7a6}
+body.travelling:has(.journeyHome) .pageArt{opacity:1}
+#journey .pathScene .here{animation:none}
+#journey .tPlay.resolved .line .mark.dark{border-radius:.63em}
+#journey .quietTask .actions #tripGo:focus:not(:focus-visible){outline:none}
+#journey .quietTask .actions:not(:has(#tripCheck[hidden])) #tripCheck{position:relative}
+#journey .tPlay.resolved .face .none:after{width:auto;height:auto;position:static}
+#journey .tPlay.resolved .face .bubble.none{transform:translate(-50%,50%);border-radius:50%}
+@media(max-width:820px){
+ .pageArt svg{width:140%;height:94%;margin-left:-20%}
+ .pageArt{background:#f4e5b8}
+ #journey .tPlay.resolved .line .face .bubble.none:after{height:auto;width:auto;display:block}
+}
+
+#journey .pathScene>svg path{stroke-linejoin:round}
+#journey .quietTask .tControl .actions:has(#tripCheck[hidden]):not(:has(#tripGo)) #tripClear{background:#fff9}
+#card #hint.err{color:#883613}
+#card #next:only-child,#card #finish[hidden]+#next{background:var(--green);color:#fff;color-scheme:light;padding-inline:1.35em}
+@media(max-width:460px){
+ html[lang="en"] #modeMiddle{max-width:38%}
+ html[lang="en"] #modeMiddle #opts{font-size:13px}
+ #modeBar .homeTool{white-space:nowrap}
+ #modeBar #modeMenu .homeTool{padding-inline:10px}
+}
+
+@media(max-width:380px){
+ #journey .quietTask .actions .roundTool,#journey .quietTask .actions:has(#tripGo) .roundTool{position:static;flex-shrink:0}
+ #journey .quietTask .actions #tripCheck,#journey .quietTask .actions #tripGo{min-width:0;padding-inline:1.2em;max-width:68vw;font-size:19px}
+ #journey .quietTask .savedDrawing{flex-wrap:wrap;gap:3px}
+ #journey .quietTask .savedDrawing small{font-size:11px}
+ #journey .quietTask .savedDrawing .drawingLine{max-width:100%}
+ #journey .quietTask .savedDrawing .miniDot{width:19px;height:19px}
+ #journey .quietTask .tripMath .mathKeys{gap:4px}
+ #journey .quietTask .tControl{padding-bottom:3dvh;gap:1.5dvh}
+ #journey .quietTask .scratch summary{padding-block:5px}
+ #journey .quietTask:not(.count) .question{padding-top:0}
+ #journey .quietTask .mathKeys button{min-width:0;padding-inline:1px}
+}
+
 </style></head>
 <body>
+<div class="pageArt" aria-hidden="true">
+ <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 810" preserveAspectRatio="none">
+ <defs>  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#d3eaf2"/><stop offset=".43" stop-color="#edf6f5"/><stop offset=".74" stop-color="#fffbed"/><stop offset="1" stop-color="#fff5d8"/></linearGradient>
+  <linearGradient id="hill" x2="0" y2="1"><stop stop-color="#ebedc1"/><stop offset=".74" stop-color="#f6ecca"/><stop offset="1" stop-color="#f4e5b8"/></linearGradient>
+  <filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".56" numOctaves="2" stitchTiles="stitch"/></filter>
+  <path id="pine" d="M0-280Q-27-172-64-137L-29-146Q-61-87-93-63L-43-75Q-68-22-117 3Q-10-3 106 7Q65-22 39-74L87-56Q48-105 28-149L56-137Q20-193 0-280Z"/>
+  <path id="tuft" d="M0 0Q-5-10-20-15Q-8-15-2-8Q-6-21-1-26Q3-19 2-7Q10-15 19-13Q8-10 5 0"/>
+  <path id="leaf" d="M0 0Q-34-47-23-91Q15-71 0 0"/>
+  <g id="stalk" fill="#8ba977" stroke="#8ba977" stroke-width="2"><path d="M0 0Q-15-56-51-82" fill="none"/><use href="#leaf" transform="translate(-26 -58) rotate(-29) scale(.45)"/><use href="#leaf" transform="translate(-14 -37) rotate(28) scale(.39)"/><use href="#leaf" transform="translate(-9 -28) rotate(-51) scale(.37)"/></g></defs><rect width="1440" height="810" fill="url(#sky)"/>
+ <g transform="translate(0 -80)"><g transform="translate(-72 339) scale(1.43)"><path fill="#ffffff" opacity=".78" d="M0 15Q35 12 64 0Q110-24 158-4C182 6 269 13 298 17Z"/></g><g transform="translate(1221 383) scale(1.08)"><path fill="#ffffff" opacity=".78" d="M0 15Q35 12 64 0Q110-24 158-4C182 6 269 13 298 17Z"/></g><g transform="translate(1258 300) scale(0.9)"><path fill="#ffffff" opacity=".78" d="M0 15Q35 12 64 0Q110-24 158-4C182 6 269 13 298 17Z"/></g><g transform="translate(196 383) scale(1.4)"><path fill="#ffffff" opacity=".78" d="M0 15Q35 12 64 0Q110-24 158-4C182 6 269 13 298 17Z"/></g><g transform="translate(911 343) scale(1.47)"><path fill="#ffffff" opacity=".78" d="M0 15Q35 12 64 0Q110-24 158-4C182 6 269 13 298 17Z"/></g></g>
+ <g transform="translate(0 52) scale(1 .707)"> <path fill="#d4e7da" d="M0 350 Q138 394 227 443 Q389 501 528 448 Q668 387 866 464 Q1010 516 1204 425 Q1294 375 1440 393 V790 H0Z"/>
+ <path fill="#b9d9c6" d="M0 442 C193 414 333 423 555 552 Q765 654 1034 489 Q1279 419 1440 519 V790 H0Z"/>
+ <path fill="#bad8b8" d="M0 522 Q145 494 363 563 T740 593 Q890 548 1067 545 Q1295 583 1440 443 V790H0Z"/>
+ <g opacity=".83"><use href="#pine" transform="translate(5 587) scale(0.96)" fill="#95bea4"/><use href="#pine" transform="translate(125 592) scale(0.56)" fill="#95bea4"/><use href="#pine" transform="translate(1378 587) scale(1.2)" fill="#95bea4"/><use href="#pine" transform="translate(1456 582) scale(0.83)" fill="#95bea4"/></g></g>
+ <g transform="translate(0 -88) scale(1 .967)"><path d="M0 582 Q432 528 820.8 583 T1440 572 V1000H0Z" fill="url(#hill)"/></g>
+ <g transform="translate(0 100)" opacity=".47"><use href="#tuft" transform="translate(1404 661) scale(0.5)" fill="#6d9873"/><use href="#tuft" transform="translate(44 707) scale(0.8)" fill="#6d9873"/><use href="#tuft" transform="translate(56 642) scale(0.5)" fill="#4a8470"/><use href="#tuft" transform="translate(58 630) scale(0.9)" fill="#6d9873"/><use href="#stalk" transform="translate(140 649) scale(1)"/><use href="#stalk" transform="translate(1400 676) scale(1.2)"/><use href="#stalk" transform="translate(1341 690) scale(0.61)"/></g>
+ </svg></div>
+<dialog id="desk" aria-labelledby="brandName" class="menuCard"><div class="boxTop"><button class="shut" onclick="this.closest('dialog').close()">×</button></div><div id="deskMore"></div></dialog>
+<dialog id="settings" aria-labelledby="settingsTitle" class="menuCard"><div class="boxTop"><h2 id="settingsTitle"></h2><button class="shut" onclick="this.closest('dialog').close()">×</button></div></dialog>
+
 <header><div class="brand"><span id="logo"></span><div><span id="brandName">排排看</span><small id="brandSub">一年级数学练习</small></div></div><nav id="nav"></nav></header>
-<div class="familyBar"><a id="seriesLink" href="/works/education/">女儿的教育 · 数学 01</a><button id="togetherBtn" onclick="together()">亲子出题</button><button id="parentsBtn" onclick="parentNotes()">给家长</button><a id="langLink" class="langLink" href="/en/education/math/queue/play/">EN</a></div><div id="journey"></div>
+<div class="familyBar"><a id="seriesLink" href="/works/education/">女儿的教育 · 数学 01</a><button id="togetherBtn" onclick="together()">亲子出题</button><button id="parentsBtn" onclick="parentNotes()">给家长</button><a id="langLink" class="langLink" href="/en/education/math/queue/play/">EN</a></div><div id="journey" tabindex="-1"></div>
 <main>
 <aside id="side"></aside>
 <div class="content">
+<div class="calmBar" id="modeBar"><div id="modeMenu"></div><div id="modeMiddle"><button id="topic" class="homeTool"></button></div><div id="modeSound"></div></div>
 <div class="headrow mobile" id="mobileTools"></div>
 <section class="panel" id="card">
 <div class="bar topline"><div class="opts" id="opts"></div><button id="read"></button></div>
@@ -432,6 +784,7 @@ header{flex-wrap:wrap;gap:10px;justify-content:center;padding:11px 0}.brand{widt
 <dialog id="modal"><div class="bar"><h2 id="modalTitle"></h2><button id="closeModal" onclick="$('modal').close()" aria-label="关闭">✕</button></div><div id="modalBody"></div></dialog>
 <script>
 
+let drawingNo=0
 function pic(kind, i = 0, uid, facing = 0) {
   const ink = '#493835', milk = '#fff8e8', pink = '#f59387', mint = '#55b79c'
   const path = (d, color = 'none', stroke = ink, w = 3.6) =>
@@ -485,7 +838,7 @@ function pic(kind, i = 0, uid, facing = 0) {
     const paw = animal === 4 ? '#574746' : fur
     const cloth = ['#f6bd4d', '#f18383', '#52b0bf', '#ff9e61', '#ad9ddd', '#54bca4'][animal]
     const seam = (d, color = ink, w = 3) => path(d, 'none', color, w)
-    const eye = (x, y) => dot(x, y, 4.6, 6.1, ink) + dot(x + 1, y - 2.5, 1.6, 1.6, '#fff')
+    const eye = (x, y) => '<g class="eye">'+dot(x, y, 4.6, 6.1, ink) + dot(x + 1, y - 2.5, 1.6, 1.6, '#fff')+'</g>'
     const blush = (x, y) => dot(x, y, 8, 4.5, animal === 5 ? '#f07977' : pink)
     const round = path('M16 50C17 29 34 18 53 18C72 18 84 29 85 46C91 48 94 54 92 61C90 71 77 78 53 78C27 78 15 67 16 50Z', fur)
     const muzzle = tint('M57 69Q60 49 82 48C95 48 93 66 77 71Q64 76 57 69Z', milk) +
@@ -529,7 +882,7 @@ function pic(kind, i = 0, uid, facing = 0) {
         trim = tint('M57 80L60 86L67 87L62 92L63 99L57 95L51 99L52 92L47 87L54 86Z', '#fff6a6')
         face = dot(65, 25, 14, 14, paw, ink) + round + dot(25, 26, 15, 15, paw, ink) +
           tint('M47 52C48 43 56 34 65 34C83 35 72 60 54 60Q46 59 47 52Z', paw) +
-          dot(64, 46, 6.1, 7.1, milk) + dot(66, 46, 4, 5.2, ink) + blush(48, 63) +
+          dot(64, 46, 6.1, 7.1, milk) + "<g class='eye'>"+dot(66, 46, 4, 5.2, ink)+dot(67,44,1.5,1.5,'white')+'</g>'  + blush(48, 63) +
           dot(88, 51, 6.3, 4.3, ink) + seam('M85 54Q84 66 74 61')
         break
       case 5:
@@ -547,7 +900,14 @@ function pic(kind, i = 0, uid, facing = 0) {
       path('M61 74Q68 81 77 79C88 77 90 91 78 93L62 94Z', paw)
     const body = path('M37 68H58Q70 77 70 96Q71 104 61 104H35Q23 104 26 93Q29 77 37 68Z', cloth) +
       trim + path('M33 79L24 88C17 98 31 104 38 95L44 86', paw)
-    const animalArt = tail + stride + body + face
+    const uid='portrait'+(++drawingNo)
+    const gradient=(name,light,base,deep)=>'<linearGradient id="'+uid+name+'" x1=".56" y1="0" x2=".22" y2="1"><stop stop-color="'+light+'"/><stop offset=".56" stop-color="'+base+'"/><stop offset="1" stop-color="'+deep+'"/></linearGradient>'
+    const skins=[['#f0b785','#b96e42'],['#fffefa','#f0d4c2'],['#ffd78d','#ee9846'],['#b4e082','#76b454'],['#fffefa','#efdbcc'],['#ffd0c5','#eb9693']]
+    const clothes=[['#ffe4a0','#f19c39'],['#ffa092','#df6964'],['#85d1ce','#379aa8'],['#ffc080','#e27d4b'],['#cbc1ff','#9682cc'],['#8bd7b2','#379781']]
+    const [glow,shade]=skins[animal], [collar,hem]=clothes[animal]
+    const defs='<defs>'+gradient('coat',glow,fur,shade)+gradient('fabric',collar,cloth,hem)+'</defs>'
+    const art=(tail+stride+body+face).replaceAll('fill="'+fur+'"','fill="url(#'+uid+'coat)"').replaceAll('fill="'+cloth+'"','fill="url(#'+uid+'fabric)"').replaceAll('stroke-width="3.6"','stroke-width="3.05"')
+    const animalArt=defs+dot(50,111,39,4.5,'#71513a26')+art
     return svg(facing < 0 ? '<g transform="translate(100 0) scale(-1 1)">' + animalArt + '</g>' : animalArt)
   }
 
@@ -770,7 +1130,7 @@ function directionGuide(p,turned=false){
   const label=row?(two?L('从两边数','Both sides'):fromRight?L('从右数','From the right'):L('从左数','From the left')):p.booth?L('面向'+p.counterName,'Face the counter'):L('向前','Forward')
   const arrow=direction=>'<span class="flowArrow '+direction+'"></span>'
   const dir=two?'both':(row?!back:turned)?'east':'west'
-  return '<div class="flowGuide '+dir+'" aria-label="'+label+'"><span>'+a+'</span><span class="flowCue">'+(two?arrow('east'):dir==='west'?arrow('west'):'' )+'<b>'+label+'</b>'+(two?arrow('west'):dir==='east'?arrow('east'):'')+'</span><span>'+b+'</span></div>'
+  return '<div class="flowGuide '+(row?'rowDirection ':'')+dir+'" aria-label="'+label+'"><span>'+a+'</span><span class="flowCue">'+(two?arrow('east'):dir==='west'?arrow('west'):'' )+'<b>'+label+'</b>'+(two?arrow('west'):dir==='east'?arrow('east'):'')+'</span><span>'+b+'</span></div>'
 }
 
 function fields(c) {
@@ -1356,8 +1716,8 @@ const chapters = [
 const trailData = (() => {
   const sets = new Map()
   function assign(g, kinds, ...samples) { kinds.forEach(k => sets.set(g + ':' + k, samples)) }
-  assign(1, [0, 2], [3, 3], [4, 4], [1, 1])
-  assign(1, [1, 3], [4, 1], [2, 1], [5, 1])
+  assign(1, [0, 2], [4, 3], [5, 4], [3, 1])
+  assign(1, [1, 3], [5, 2], [4, 3], [5, 5])
   assign(1, [6, 7], [5, 3], [4, 4], [3, 2])
   assign(1, [8, 9], [5, 3], [6, 5], [7, 4])
   assign(0, [0, 1, 2, 3, 4, 5, 6], [12, 18], [3, 7, 0, 1], [8, 9])
@@ -1414,7 +1774,6 @@ $('closeModal').setAttribute('aria-label', L('关闭', 'Close'))
 $('read').innerHTML = I('sound') + '<span>' + L('听题', 'Read') + '</span>'
 $('read').setAttribute('aria-label', L('听题', 'Read aloud'))
 $('pair').innerHTML = I('redo') + L('同一组数，换个问法', 'Same numbers, new question')
-$('land').innerHTML = '<svg viewBox="0 0 940 300" preserveAspectRatio="none"><circle cx="794" cy="84" r="39" fill="#ffefae" opacity=".55"/><circle cx="794" cy="84" r="30" fill="#ffda76"/><g fill="#fff" opacity=".84"><path d="M330 77q0-19 22-18 17-37 45-6 26-5 29 19t-96 5"/><path d="M640 39q8-16 22-12 16-20 30 0 15 0 15 13zM17 105q5-22 28-17 25-39 48 0 28-3 28 18z"/></g><path fill="#aedab0" d="M0 178Q85 104 264 189T589 192Q821 105 940 175V257H0Z"/><path fill="#82bf99" d="M0 168Q34 132 51 185Q82 167 102 203L129 229H0M940 137Q905 132 894 192Q874 182 840 226H940Z"/><path fill="#d7eaa9" d="M0 220Q221 190 434 220T940 212V310H0Z"/><path fill="#f5e6b9" opacity=".95" d="M0 273Q165 233 415 242T940 258V281Q740 271 501 286T0 289Z"/><path d="M31 250l-4-8m5 8 7-10M123 287l-5-9m7 8 5-8M904 232l-3-10m6 9 8-8M797 292l-5-9m7 8 6-9" stroke="#8abc73" stroke-width="4" stroke-linecap="round"/><g fill="white"><circle cx="59" cy="213" r="5"/><circle cx="879" cy="245" r="6"/><circle cx="230" cy="278" r="4"/></g></svg>'
 
 let config = fresh(0), q, mode = 'practice', quizScope = 'core', tab = 0, solved = new Set(), selected = new Set(), opts = [], digits = '', hint = '', wrong = false, phase = 1, quiz = [], results = [], answer = null, record = {}, timers = [], playing = false, storage = true, speechId = 0
 const lesson = () => groups[config.g]
@@ -1466,13 +1825,15 @@ function scopeButtons() {
 }
 function header() {
   document.body.classList.toggle('travelling', mode === 'trail')
+  document.body.dataset.mode=mode
   const missed = Object.keys(record).length, pr = mode === 'practice', rev = ['list', 'review'].includes(mode)
   const navLabels = EN ? ['Practice', 'Challenge', 'Review'] : ['自由练习', '混合挑战', '错题本']
-  $('nav').innerHTML = '<button id="adventure" class="' + (mode === 'trail' ? 'on' : '') + '" onclick="trailHome()">' + I('flag') + L('闯关', 'Path') + '</button>' + navLabels.map((t, i) => '<button class="' + ([pr, !pr && !rev && mode !== 'trail', rev][i] ? 'on' : '') + '" onclick="navigate(' + i + ')">' + I(['pencil', 'redo', 'book'][i]) + '<span>' + t + (i === 2 && missed ? '<i>' + missed + '</i>' : '') + '</span></button>').join('')
+  $('nav').innerHTML = '<button id="adventure" class="' + (mode === 'trail' ? 'on' : '') + '" onclick="trailHome()">' + I('flag') + L('闯关路线图', 'Level map') + '</button>' + navLabels.map((t, i) => '<button class="' + ([pr, !pr && !rev && mode !== 'trail', rev][i] ? 'on' : '') + '" onclick="navigate(' + i + ')">' + I(['pencil', 'redo', 'book'][i]) + '<span>' + t + (i === 2 && missed ? '<i>' + missed + '</i>' : '') + '</span></button>').join('')
   $('side').innerHTML = (pr ? '<div class="bar"><b>' + L('选择题组', 'Topics') + '</b><small>' + L('7 组 · ' + totalKinds + ' 种问法', '7 groups · ' + totalKinds + ' types') + '</small></div>' + menu() : mode === 'quiz' ? '<h3>' + L('先思考，再填数', 'Think first, then answer') + '</h3>' + scopeButtons() + '<p class="note">' + L('每组抽取一道题。提交后再查看图解，与自己的思路对照。', 'One question from each group in scope. View the diagram after submitting to check your reasoning.') + '</p>' : rev ? '<h3>' + L('再试一次', 'Try again') + '</h3><p class="note">' + L('独立答对后，题目会自动从错题本移出。', 'Solve independently to remove a question from Review.') + '</p>' : '<h3>' + L('本轮回顾', 'Round Summary') + '</h3>' + scopeButtons()) + '<div class="guide"><button onclick="showMap()">' + I('menu') + L('题型清单', 'Checklist') + ' <small>' + covered() + '/' + totalKinds + '</small></button><button onclick="guide()">' + I('help') + L('陪孩子练习', 'Guide') + '</button></div>'
   $('mobileTools').innerHTML = (pr ? '<button id="openMenu" onclick="openBox(\'' + L('选择题组', 'Choose a topic') + '\',\'<div id=menu>\'+menu()+\'</div>\')">' + tile(config.g) + lesson()[0] + I('down') + '</button>' : '<b>' + ({ quiz: L('混合挑战', 'Challenge'), results: L('本轮回顾', 'Summary'), review: L('错题重练', 'Retry'), list: L('错题本', 'Review') }[mode]) + '</b>') + '<button class="ghost" onclick="showMap()">' + L('题型清单', 'Checklist') + '</button><button class="ghost" onclick="guide()">' + I('help') + L('指引', 'Guide') + '</button>'
   $('card').hidden = ['results', 'list'].includes(mode)
   $('switches').hidden = !pr; $('summary').hidden = !$('card').hidden
+  setPracticeHeader()
 }
 function navigate(i) {
   if (mode === 'trail') { t = null; window.scrollTo(0, 0) }
@@ -1638,7 +1999,7 @@ function typeDigit(n) {
   $('digits').textContent = digits || '?'; statusLine()
 }
 document.addEventListener('keydown', e => {
-  if (mode === 'trail' || $('modal').open || !$('digits') || e.target.matches('select') || e.ctrlKey || e.metaKey || e.altKey) return
+  if (mode === 'trail' || document.querySelector('dialog[open]') || !$('digits') || e.target.matches('select') || e.ctrlKey || e.metaKey || e.altKey) return
   if (/^\d$/.test(e.key) || e.key === 'Backspace') { e.preventDefault(); typeDigit(e.key === 'Backspace' ? '⌫' : e.key) }
   if (e.key === 'Enter' && !e.target.closest('button')) { e.preventDefault(); send() }
 })
@@ -1654,7 +2015,7 @@ function message(t, err = false, good = false) { $('hint').className = err ? 'er
 function statusLine() {
   const pr = mode === 'practice', checked = answer !== null, win = solved.has(tab), num = tab === 3 || q.find && tab !== 2
   $('counter').textContent = pr && tab < 2 && !num && phase && !win ? L('已选 ' + selected.size + (q.arc ? ' 段' : ' 个'), 'Selected: ' + selected.size) : ''
-  $('clear').hidden = !pr || tab === 2 || !phase
+  $('clear').hidden = !pr || tab === 2 || !phase || (!win && (num ? !digits : !selected.size))
   $('clear').textContent = win ? L('再来一次', 'Reset') : num ? L('清空', 'Clear') : L('重选', 'Clear')
   $('finish').hidden = !pr && checked || pr && tab === 2
   $('finish').textContent = win ? (tab === 0 ? L('看点线图', 'View Dots') : q.direct ? L('看名次', 'See Rank') : L('选算式', 'Equation')) : !phase ? L('看变化', 'See Change') : num ? L('提交答案', 'Submit') : L('选好了', 'Done')
@@ -1672,7 +2033,7 @@ function toggle(i) {
   if (playing) { stop(); phase = 1; draw(); statusLine(); return }
   stop(); if (!phase || solved.has(0)) return
   selected.has(i) ? selected.delete(i) : selected.add(i)
-  const el = target(i); el.classList.toggle('chosen', selected.has(i)); el.setAttribute('aria-pressed', selected.has(i))
+  const el = target(i); selectMotion(el,selected.has(i)); el.classList.toggle('chosen', selected.has(i)); el.setAttribute('aria-pressed', selected.has(i))
   document.querySelectorAll('.want,.bad').forEach(n => n.classList.remove('want', 'bad'))
   statusLine()
 }
@@ -1820,8 +2181,7 @@ function routeScene(j, first, last) {
   const len = last - first + 1
   const coords = len === 7 ? [[9, 45], [35, 36], [62, 46], [89, 36], [78, 78], [49, 69], [17, 79]] : len === 6 ? [[13, 45], [48, 35], [85, 44], [83, 78], [48, 70], [15, 78]] : [[13, 45], [49, 35], [86, 45], [67, 78], [24, 73]]
   const path = coords.map(([u, v], idx) => idx ? ' Q ' + (idx === 3 && len !== 7 || idx === 4 && len === 7 ? 98 : (u + coords[idx - 1][0]) / 2) + ' ' + (idx === 3 && len !== 7 || idx === 4 && len === 7 ? 60 : v + (idx % 2 ? 9 : -9)) + ' ' + u + ' ' + v : 'M ' + u + ' ' + v).join(' ')
-  const [sky, grass, hill] = [['#ccebf6', '#d7eaa9', '#a1ce9a'], ['#ffedca', '#e2ebb8', '#b7d394'], ['#cee8ef', '#b9e3c8', '#8ecaa7'], ['#f3e3fb', '#e4e5b8', '#bed4a5']][Math.floor((j + 1) / 3)]
-  return '<div class="pathScene"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><rect width="100" height="100" fill="' + sky + '"/><g fill="white" opacity=".87"><path d="M56 15q0-6 4-5 3-11 7 0 4-1 4 5Z"/><path d="M7 23q0-5 5-5 3-9 6 0 6-1 6 5Z"/></g><path d="M0 31Q23 15 50 31T100 21V100H0Z" fill="' + hill + '"/><path d="M0 38Q28 24 56 37T100 30V100H0Z" fill="' + grass + '"/><path d="' + path + '" fill="none" stroke="#f8e5b4" stroke-width="12" stroke-linecap="round"/><path d="' + path + '" fill="none" stroke="white" stroke-width="1.1" stroke-dasharray="2.5 2.5"/><g stroke="#85b875" stroke-linecap="round" stroke-width="1.2"><path d="M8 67l-1-3m2 3 1-2M67 94l-1-3m2 3 1-2M35 58l-1-3m2 3 1-2M93 89l-1-3m2 3 1-2"/></g></svg><div class="meadow">' + L('第 ' + (j + 1) + ' 章　·　', 'Ch. ' + (j + 1) + ' · ') + phaseName(j) + '</div>' + [[2, 88], [97, 65], [28, 26]].map(([u, v], p) => '<div class="sceneProp" style="left:' + u + '%;top:' + v + '%;' + (p === 2 ? 'width:44px' : '') + '">' + pic('tree', p) + '</div>').join('') + coords.map(([u, v], idx) => {
+  return '<div class="pathScene"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="' + path + '" fill="none" stroke="#b6cfaa" stroke-width="14" stroke-linecap="round"/><path d="' + path + '" fill="none" stroke="#f8e5b4" stroke-width="12" stroke-linecap="round"/><path d="' + path + '" fill="none" stroke="white" stroke-width="1.1" stroke-dasharray="2.5 2.5"/></svg>' + coords.map(([u, v], idx) => {
     const i = first + idx, done = i < trail.done, open = i === trail.done
     return '<button style="left:' + u + '%;top:' + v + '%" class="level ' + (done ? 'past' : open ? 'here' : '') + '" aria-label="' + L('第 ' + (i + 1) + ' 关 ', 'Level ' + (i + 1) + ' ') + nameAt(i) + (done ? L(' 已过关', ' completed') : open ? L(' 可挑战', ' current') : L(' 未解锁', ' locked')) + '" onclick="chooseTrail(' + i + ')">' + (open ? pic('animal', (j + 1) % 6, null, v > 60 ? -1 : 1) : '') + (i + 1) + (done ? '<span class="prize">' + (trail.stars.includes(i) ? '★' : '✓') + '</span>' : '') + '</button>'
   }).join('') + '</div>'
@@ -1830,10 +2190,7 @@ function trailHome(j = station(Math.min(trail.done, 58))) {
   tourMode(); routePage = j; t = null
   const first = chapterStart[j], last = lastAt(j), cleared = trail.done > last, locked = trail.done < first, current = Math.min(58, trail.done), all = trail.done === 59
   const heading = all ? L('59 关全部完成', 'All 59 levels complete') : locked ? L('先过第 ' + (current + 1) + ' 关', 'Complete Level ' + (current + 1) + ' first') : cleared ? L('本章已完成', 'Chapter complete') : L('第 ' + (current + 1) + ' 关 · ', 'Level ' + (current + 1) + ' · ') + nameAt(current)
-  const railItem = (ch, k) => '<button class="' + (k === j ? 'current' : '') + (trail.done < chapterStart[k] ? ' closed' : '') + '" onclick="trailHome(' + k + ')"><span class="pennant">' + (trail.done > lastAt(k) ? '✓' : k + 1) + '</span>' + ch.title + '<small>' + clamp(0, trail.done - chapterStart[k], ch.pairs.length) + '/' + ch.pairs.length + '</small></button>'
-  const rail = '<div class="tierHead">' + L('一年级核心', 'Grade 1 Core') + '</div>' + chapters.slice(0, 5).map((ch, k) => railItem(ch, k)).join('') + '<div class="tierHead ext">' + L('进阶拓展', 'Extension') + '</div>' + chapters.slice(5).map((ch, idx) => railItem(ch, idx + 5)).join('')
-  const badge = chapters[j].tier === 'core' ? '<span class="tierBadge">' + L('一年级核心', 'Grade 1 Core') + '</span>' : '<span class="tierBadge ext">' + L('进阶拓展', 'Extension') + '</span>'
-  journey.innerHTML = '<div class="journeyHome"><div class="travelRail"><div class="bar"><b>' + L('阶梯闯关', 'Guided Path') + '</b><small>' + L('10 章', '10 ch.') + '</small></div>' + rail + '</div><div><div class="pathPanel"><div class="pathHead"><div class="bar"><div><button class="switcher" onclick="bookMap()">' + I('menu') + L('全部章节', 'All Chapters') + '</button><div class="chapterLabel">' + L('第 ' + (j + 1) + ' 章　/　共 10 章', 'Chapter ' + (j + 1) + ' of 10') + badge + '</div><h1>' + chapters[j].title + '</h1></div><div class="stampMeter"><small>' + L('已过关', 'Cleared') + '</small><b>' + trail.done + ' / 59</b><div class="track"><div style="width:' + 100 * trail.done / 59 + '%"></div></div></div></div><p>' + coach[j] + '</p></div>' + routeScene(j, first, last) + '<div class="tripFoot"><div><h2>' + heading + '</h2><p>' + (all ? L('点绿色关卡换一组数字，试着独立列算式。', 'Tap any completed level to practice writing equations with new numbers.') : locked ? L('过完前面的关卡，就能走到这里。', 'Finish earlier levels to unlock this chapter.') : cleared ? L('点绿色关卡可以重玩。', 'Tap any green level to replay it.') : L('每章最后，换一组数字再试一次。', 'At the end of each chapter, try once more with fresh numbers.')) + '</p></div><button class="gold" id="trailStart" onclick="' + (all ? 'reviewPick()' : locked || cleared ? 'trailHome()' : 'chooseTrail(' + current + ')') + '">' + (all ? L('独立再练', 'Independent Retry') : locked || cleared ? L('回到当前关', 'Go to Current') : trail.done || trail.resume ? L('继续闯关', 'Continue') : L('开始闯关', 'Start')) + I('next') + '</button></div></div><div class="underMap"><small>★ ' + L('独立再练 ', 'Independent Stars ') + trail.stars.length + ' / 59' + (storage ? '' : L(' · 仅本页有效', ' · Session only')) + '</small><button class="ghost" onclick="introGuide()">' + I('help') + L('闯关说明', 'How it works') + '</button></div></div></div>'
+  journey.innerHTML = mapToolbar()+'<div class="journeyHome"><div><div class="pathPanel"><div class="pathHead"><div class="bar"><div><div class="chapterLabel">' + L('第 ' + (j + 1) + ' 章　/　共 10 章', 'Chapter ' + (j + 1) + ' of 10') + '</div><h1>' + chapters[j].title + '</h1></div><div class="stampMeter"><small>' + L('已过关', 'Cleared') + '</small><b>' + trail.done + ' / 59</b><div class="track"><div style="width:' + 100 * trail.done / 59 + '%"></div></div></div></div><p>' + coach[j] + '</p></div>' + routeScene(j, first, last) + '<div class="tripFoot"><div><h2>' + heading + '</h2><p>' + (all ? L('点绿色关卡换一组数字，试着独立列算式。', 'Tap any completed level to practice writing equations with new numbers.') : locked ? L('过完前面的关卡，就能走到这里。', 'Finish earlier levels to unlock this chapter.') : cleared ? L('点绿色关卡可以重玩。', 'Tap any green level to replay it.') : L('每章最后，换一组数字再试一次。', 'At the end of each chapter, try once more with fresh numbers.')) + '</p></div><button class="gold" id="trailStart" onclick="' + (all ? 'reviewPick()' : locked || cleared ? 'trailHome()' : 'chooseTrail(' + current + ')') + '">' + (all ? L('独立再练', 'Independent Retry') : locked || cleared ? L('回到当前关', 'Go to Current') : trail.done || trail.resume ? L('继续闯关', 'Continue') : L('开始闯关', 'Start')) + I('next') + '</button></div></div><div class="underMap"><small>★ ' + L('独立再练 ', 'Independent Stars ') + trail.stars.length + ' / 59' + (storage ? '' : L(' · 仅本页有效', ' · Session only')) + '</small><button class="ghost" onclick="introGuide()">' + I('help') + L('闯关说明', 'How it works') + '</button></div></div></div>'
   window.scrollTo(0, 0)
 }
 function reviewPick() { const i = seq(0, 58).find(i => !trail.stars.includes(i)); beginTrail(i ?? pick(59), 2, true) }
@@ -1846,6 +2203,15 @@ function chooseTrail(i) {
 function beginTrail(i, v = 0, extra = false, resume = null) {
   $('modal').close(); tourMode()
   const c = trailConfig(i, v), p = problem(c), j = station(i)
+  if(j===0 && c.k<4){
+    if(EN){
+      p.ask=p.ask.replace('people','friends')
+      p.story=p.story.replace('people','friends').replace('person','friend')
+    }else{
+      p.ask=p.ask.replace('几个人','几个小伙伴')
+      p.story=p.story.replace(' 人。',' 个小伙伴。')
+    }
+  }
   const steps = extra || j >= 7 ? ['write'] : j === 0 ? ['count'] : j === 1 ? ['count', 'draw'] : j < 5 ? ['draw'] : ['draw', 'fill']
   t = { i, j, v, c, p, steps, extra, step: Math.min(resume?.step || 0, steps.length - 1), helped: !!resume?.helped, bonus: v === 1, repeat: i < trail.done, firstLine: '', ink: [] }
   beginStep()
@@ -1864,8 +2230,9 @@ function beginStep() {
 }
 function currentTip() {
   const { p, c, task, j, paint } = t
-  if (task === 'count' && p.row && !p.raised && !p.ordinal) return p.rev ? L('点一点我右边的小动物。','Tap the animals to my right.') : L('点一点我左边的小动物。','Tap the animals to my left.')
-  if (task === 'count') return p.raised ? L('点出没有举手的小动物。', 'Tap everyone who did not raise a hand.') : p.ordinal ? L('从' + fromSide(p) + '数到我，数一个，点一个。', 'Count from the ' + fromSide(p) + ' up to me, tapping each one.') : L('点出要数的小动物。再点一次可以取消。', 'Tap each character you need to count. Tap again to unselect.')
+  if (task === 'count' && c.g===1 && c.k<4 && p.aim.length) return L('点一点要数的小动物','Tap the animals you want to count.')
+  if (task === 'count' && !p.aim.length) return L('如果一个也没有，可以直接按“选好了”。','If there are none, press Done.')
+  if (task === 'count') return p.raised ? L('点出没有举手的小动物。', 'Tap everyone who did not raise a hand.') : p.ordinal ? L('从' + fromSide(p) + '数到我，数一个，点一个。', 'Count from the ' + fromSide(p) + ' up to me, tapping each one.') : L('点一点要数的小动物','Tap the animals you want to count.')
   if (task === 'draw') {
     if (paint === 'trace') return L('照着小动物，在每只下面点出一个圆圈。', 'Tap under each character to place a matching dot.')
     if (paint === 'build') {
@@ -1889,49 +2256,211 @@ function currentTip() {
 }
 function travelRead() {
   silence(); if (!window.speechSynthesis) { tripMessage(L('这台设备暂时不能朗读。', 'Speech is unavailable on this device.'), true); return }
-  const id = speechId, utter = new SpeechSynthesisUtterance(t.p.story + ' ' + t.p.ask + ' ' + $('tripTip').textContent + ' ' + ($('tripHint').hidden ? '' : $('tripHint').innerText) + ' ' + ($('tripMsg').classList.contains('error') || t.ok ? $('tripMsg').textContent : ''))
+  const clue = !$('tripHint').hidden ? $('tripHint').innerText : $('tripMsg').textContent || $('tripTip').textContent
+  const id = speechId, utter = new SpeechSynthesisUtterance(t.ok ? clue : t.p.story + ' ' + t.p.ask + ' ' + clue)
   utter.lang = EN ? 'en-US' : 'zh-CN'; utter.rate = .85; utter.onerror = () => { if (id === speechId && $('tripMsg')) tripMessage(L('暂时无法朗读，可以请家人帮忙。', 'Speech playback failed.'), true) }; speechSynthesis.speak(utter)
 }
-function tripMessage(s, err = false) { $('tripMsg').textContent = s; $('tripMsg').className = 'msg ' + (err ? 'error' : '') }
+// One persistent game menu. Opening it never resets the puzzle.
+function roundTool(id,icon,caption,fn){
+  return '<button '+(id?'id="'+id+'" ':'')+'class="roundTool" aria-label="'+caption+'" title="'+caption+'" onclick="'+fn+'">'+I(icon)+'</button>'
+}
+function homeTool(name){
+  return '<button class="homeTool" aria-haspopup="dialog" aria-label="'+name+L('，打开菜单',', open menu')+'" onclick="openDesk()">'+I('menu')+'<span>'+name+'</span></button>'
+}
+function openDesk() {
+  silence()
+  if(playing){stop();phase=1;draw();statusLine()}
+  $('desk').showModal()
+}
+function chooseOptions() {
+  if(playing){stop();phase=1;draw();statusLine()}
+  $('settings').showModal()
+  $('settings').scrollTop = 0
+}
+function prepareMenus(){
+  const desk = $('desk'), settings = $('settings')
+  desk.querySelector('.boxTop').prepend(document.querySelector('.brand'))
+  desk.insertBefore($('nav'),$('deskMore'))
+  desk.append(document.querySelector('.familyBar'))
+  settings.append($('view'), $('opts'), $('switches'), $('side'))
+  for (const box of [desk,settings]) {
+    box.querySelector('.shut').setAttribute('aria-label', L('关闭','Close'))
+    box.addEventListener('click',e=>{
+      if (e.target === box) {
+        const r=box.getBoundingClientRect()
+        if(e.clientX<r.x||e.clientX>r.right||e.clientY<r.y||e.clientY>r.bottom)box.close()
+      }
+      if (e.target.closest('button:not(#pair),a')) box.close()
+    },true)
+  }
+  $('settingsTitle').textContent=L('练习设置','Practice settings')
+  $('deskMore').innerHTML='<button onclick="bookMap()">'+L('全部章节','Chapters')+'</button><button onclick="showMap()">'+L('题型清单','Question types')+'</button><button onclick="introGuide()">'+L('闯关说明','How to play')+'</button>'
+  $('modeSound').append($('read'))
+  $('read').title=L('听题','Read aloud')
+  $('read').innerHTML=I('sound')
+  $('modeMenu').innerHTML=homeTool(L('菜单','Menu'))
+  $('topic').onclick = chooseOptions
+}
+function setPracticeHeader(){
+  const pr=mode==='practice'
+  const label=pr?L('自由练习','Practice'):mode==='quiz'?L('混合挑战','Challenge'):mode==='review'?L('错题重练','Retry'):mode==='list'?L('错题本','Review'):L('回顾','Results')
+  $('modeMenu').innerHTML=homeTool(label)
+  $('topic').hidden=!pr && !['quiz','review'].includes(mode)
+  $('topic').innerHTML= (pr ? lesson()[0] : answer!==null ? L('图解','View') : L('范围','Scope'))+ I('down')
+  $('settingsTitle').textContent= pr ? L('练习设置','Practice settings') : label
+  $('settings').classList.toggle('challenge',!pr)
+  if(!pr) { $('settings').append($('view')); $('settings').classList.toggle('hasAnswer',answer!==null) }
+  if(pr) $('settings').append($('opts'),$('view'),$('switches'),$('side'))
+  else $('modeMiddle').append($('opts'))
+  $('modeSound').hidden=['list','results'].includes(mode)
+  $('modeMiddle').hidden=['list','results'].includes(mode)
+  $('modeMenu').querySelector('button').title=L('菜单','Menu')
+}
+function mapToolbar(){
+  return '<div class="calmBar">'+homeTool(L('路线图','Level map'))+'<button class="homeTool" onclick="bookMap()">'+L('全部章节','Chapters')+I('down')+'</button></div>'
+}
 function tripRender() {
-  let { i, j, p, task, step, steps, extra, bonus } = t
-  const title = extra ? L('独立再练', 'Independent Retry') : bonus ? L('章末挑战', 'Chapter Check') : ({ count: L('数一数', 'Count'), draw: L('画一画', 'Draw'), fill: L('补算式', 'Complete Eq.'), write: L('自己写', 'Write Eq.') })[task]
-  journey.innerHTML = '<div class="travelTask"><div class="bar tripBar"><button onclick="trailHome(' + j + ')">' + I('menu') + L('路线图', 'Map') + '</button><div class="railProgress"><small>' + L('第 ' + (j + 1) + ' 章 · 第 ' + (i + 1) + ' 关', 'Ch. ' + (j + 1) + ' · Level ' + (i + 1)) + '</small><div class="track"><div style="width:' + ((i - chapterStart[j] + 1) / chapters[j].pairs.length * 100) + '%"></div></div></div><button id="helpBtn" onclick="trailHelp()">' + I('help') + L('帮帮我', 'Hint') + '</button></div><div class="pathPanel"><div class="bar topline"><span class="tripPill ' + (bonus || extra ? 'bonus' : '') + '">' + title + (steps.length > 1 ? '　' + (step + 1) + ' / ' + steps.length : '') + '</span><button onclick="travelRead()">' + I('sound') + L('听一听', 'Read') + '</button></div><div class="question"><p>' + numText(p.story) + '</p><h1>' + numText(p.ask) + '</h1></div><div class="guideBox">' + pic('animal', 0) + '<span id="tripTip">' + currentTip() + '</span></div><div class="tipsBox" id="tripHint" hidden></div><div id="playBox"></div><div id="scratchBox"></div><div class="tControl"><div id="tripMsg" role="status" class="msg"></div><div class="bar"><div class="row"><b id="tally" class="counter"></b><button id="tripClear" onclick="resetStep()">' + L('重来', 'Reset') + '</button></div><button id="tripCheck" class="gold" onclick="tripCheck()">' + L('选好了', 'Done') + '</button></div></div></div></div>'
+  const {i, p, task, extra, bonus}=t
+  const name = extra ? L('独立再练','Retry') : bonus ? L('换数字','New numbers') : L('第 '+(i+1)+' 关','Level '+(i+1))
+  journey.innerHTML = '<div class="travelTask quietTask '+task+'"><div class="calmBar">'+homeTool(name)+'<div class="row">'+
+   roundTool('readTip','sound',L('听题','Listen'),'travelRead()')+
+   roundTool('helpBtn','help',L('帮帮我','Hint'),'trailHelp()')+'</div></div>'+
+   '<div class="focusBody"><div class="question"><p>'+numText(p.story)+'</p><h1>'+numText(p.ask)+'</h1></div>'+
+
+   '<div class="taskCenter"><div id="playBox"></div><div id="scratchBox"></div></div>'+
+   '<div class="tControl"><div class="say"><div class="tipsBox" id="tripHint" hidden></div><div id="tripMsg" role="status" class="msg"></div><div id="tripTip">'+ currentTip()+'</div></div>'+
+   '<div class="actions"><b id="tally" class="visuallyHidden" aria-live="polite"></b>'+
+   roundTool('tripClear','redo',L('重来','Reset'),'resetStep()')+
+   '<button id="tripCheck" class="gold" onclick="tripCheck()">'+L('选好了','Done')+'</button></div></div></div></div>'
   if (task === 'count') animals()
   else if (task === 'draw') paper()
   else { mathBoard(); scratch() }
+  if(document.activeElement===document.body) $('journey').focus({preventScroll:true})
 }
+function tripMessage(s, err=false, important=false) {
+  const msg=$('tripMsg')
+  msg.textContent = err || important ? s : ''
+  msg.className=err?'msg error':'msg'
+  const hasWork=t.marks.size || t.n || t.expr || t.result || t.ops.some(Boolean)
+  $('tripClear').hidden = t.ok || !hasWork || t.task==='count' || (t.task==='draw' && t.paint==='build')
+  if(t.task==='count'&&!t.ok){
+    $('tripTip').textContent= t.marks.size ? '' : currentTip()
+  }
+}
+function selectMotion(el,on){
+  if (!el || !on || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  const character=el.querySelector('.pic')
+  const blink = character?.querySelector('.eye')
+  if(blink)blink.animate([{scale:'1 1'},{scale:'1 .095'},{scale:'1 1'}],{delay:125,duration:155,easing:'ease-in-out'})
+  if(character) character.animate([
+    {translate:'0 0',scale:'1 1'},
+    {translate:'0 1%',scale:'1.035 .965',offset:.15},
+    {translate:'0 -6%',scale:'.99 1.015',offset:.51},
+    {translate:'0 0',scale:'1.02 .985',offset:.83},
+    {translate:'0 0',scale:'1 1'}
+  ],{duration:365,easing:'ease-in-out'})
+}
+// Keep the coordinates fixed when an animal is represented by a dot.
+// The reader can repeat the mapping without changing the answer.
+function toDots(){
+  const scene=$('playBox').querySelector('.tPlay')
+  if(!scene)return
+  const back=t.p.rev,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
+  const faces=Array.from(scene.querySelectorAll('.face'))
+  scene.classList.add('resolved')
+  if(!reduce) {
+    scene.getAnimations({subtree:true}).forEach(anim=>anim.cancel())
+    scene.classList.remove('reveal')
+    void scene.offsetWidth
+    scene.classList.add('reveal')
+  }
+  for(const [n,el] of faces.entries()){
+    const i=n+1, animal=el.querySelector('.pic'), dot=el.querySelector('.bubble')
+    el.disabled=true
+    if(t.p.raised?.includes(i))el.classList.add('raised')
+    if(!animal||!dot)continue
+    if(reduce)continue
+    const delay=(back?faces.length-i:n)*Math.min(95,500/faces.length)
+
+    const y=el.querySelector('.none') ? 0 : (el.clientHeight-animal.clientHeight)/2
+    animal.animate([{opacity:1,transform:'translateY(0) scale(1)'},{opacity:1,transform:'translateY(-2%) scale(.94)',offset:.25},{opacity:0,transform:'translateY('+y+'px) scale(.14)'}],{duration:440,delay,easing:'ease-in-out',fill:'backwards'})
+    dot.animate([{opacity:0,scale:'.34'},{opacity:1,scale:'1.08',offset:.78},{opacity:1,scale:'1'}],{duration:260,delay:delay+308,fill:'backwards'})
+  }
+}
+function countFeedback(){
+  const {c,p}=t
+  const more=t.step<t.steps.length-1
+  if(c.g===1 && c.k<4){
+    const left=c.k===0||c.k===2,side=left?L('左','left'):L('右','right')
+    if(p.ordinal) return L('从'+side+'数到我，我是第 '+p.value+' 个。','Count me too. I’m '+ordEn(p.value)+' from the '+side+'.')
+    return L('我'+side+'边有 '+p.value+' 个小伙伴。','There '+(p.value===1?'is 1 friend':'are '+p.value+' friends')+' to my '+side+'.')
+  }
+  if(c.g===1&&p.raised) return L('有 '+p.value+' 个小伙伴没举手。',p.value+' did not raise their hands.')
+  if(c.g===0&&c.k===0)return L('还在排队的有 '+p.value+' 人。',p.value+' still waiting in line.')
+  return more ? L('每只小动物，画成一个点。','One dot for each animal.') : p.why
+}
+function resolvedFeedback(more){
+  const {task,p}=t
+  const info = task==='count' ? countFeedback() : more ? L('画好了，试试用算式来表示。','Now show it with numbers.') :
+    task==='draw' && !p.direct ? p.formula+' = '+p.value : task==='draw' ? p.answer : p.why
+  $('tripTip').textContent=info
+  tripMessage('',false)
+  $('tripHint').hidden=true
+  $('helpBtn').hidden=true
+  $('readTip').setAttribute('aria-label',L('听结果','Listen to result'))
+  $('tally').textContent=L('答对了。','Correct. ')+info
+  $('tripHint').replaceChildren()
+  if(task==='count'){
+    const again=document.createElement('button')
+    again.className='roundTool again'
+    again.innerHTML=I('redo')
+    again.title=L('再看一遍','Replay')
+    again.setAttribute('aria-label',again.title)
+    again.onclick=toDots
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches)$('tripGo').before(again)
+  }
+  if(task==='write'||task==='fill') $('scratchBox').replaceChildren()
+  if(task==='draw')$('scratchBox').replaceChildren()
+  document.querySelector('.quietTask').classList.add('solvedTask')
+  if(document.activeElement===document.body && !matchMedia('(pointer:coarse)').matches)$('tripGo').focus({preventScroll:true})
+}
+function explainCount(extra,miss) {
+  const {p,c}=t
+  if(c.g===1 && c.k<4){
+    const side=p.rev?L('右','right'):L('左','left')
+    if(extra!==undefined && p.tags[extra]===ME) return L('再看看题目，要把我也算进去吗？','Look again. Do you count me too?')
+    if(!extra && p.tags[miss]===ME)return L('数到第几个，最后要点到谁？','Whom do you reach when counting my position?')
+    if(extra)return L('你点到了另一边。哪边是'+side+'边？','Which side is the '+side+'?')
+    return L('从最'+side+'边开始，再点着数一遍。','Start on the '+side+' and count again.')
+  }
+  return (extra && p.tags[extra]===ME) ? L('这次要把我也数进去吗？','Do you count me this time?') : p.tip
+}
+
 function resetStep() { if (!t || t.ok) return; let hint = t.help; beginStep(); if (hint) { t.help = hint - 1; trailHelp() } }
-function animals(flat = false) {
+function animals() {
   const { p, marks } = t
-  const originals = flat ? [...$('playBox').querySelectorAll('.face .pic')].map(e => [e.cloneNode(true), e.getBoundingClientRect()]) : []
-  $('playBox').innerHTML = '<div class="tPlay">' + (!flat ? '<div class="land">' + $('land').innerHTML + '</div>' : '') + '<div class="scroll"><div class="line ' + (flat ? 'dotOnly' : '') + '" style="min-width:' + (p.nodes.length * 39 + 15) + 'px">' + p.nodes.map(i => '<div class="node"><button class="face ' + (marks.has(i) ? 'chosen' : '') + ((flat && p.raised?.includes(i)) ? ' raised' : '') + '" onclick="travelMark(' + i + ')" aria-pressed="' + marks.has(i) + '" aria-label="' + (p.tags[i] || '') + posLabel(i) + '" ' + (flat ? 'disabled' : '') + '>' + (!flat && p.booth && i === 1 ? '<span class="booth"></span>' : '') + (p.tags[i] ? '<span class="mark ' + (p.tags[i] === ME ? '' : 'dark') + '">' + p.tags[i] + '</span>' : '') + (flat ? '' : pic(p.kind, i, null, p.row ? 1 : -1)) + '<span class="bubble ' + (p.labels[i] ? '' : 'none') + '">' + (p.labels[i] || '') + '</span></button></div>').join('') + '</div></div>' + directionGuide(p) + '<div class="legend">' + (flat ? L('一个圆圈代表一只小动物。', 'Each dot stands for one character.') : p.dir) + '</div></div>'
+  $('playBox').innerHTML = '<div class="tPlay"><div class="scroll"><div class="line" style="min-width:' + (p.nodes.length * 40 + 10) + 'px">' + p.nodes.map(i =>
+    '<div class="node"><button class="face" onclick="travelMark(' + i + ')" aria-pressed="false" aria-label="' + (p.tags[i] || '') + (p.labels[i] ? L(p.labels[i]+'号','#'+p.labels[i]) : posLabel(i)) + '">' +
+    (p.booth && i===1 ? '<span class="booth"></span>' : '') +
+    (p.tags[i]?'<span class="mark '+(p.tags[i]===ME?'':'dark')+'">'+p.tags[i]+'</span>':'') +
+    pic(p.kind, i, null, p.row ? 1 : -1) + '<span class="bubble '+(p.labels[i]?'':'none')+'">'+ (p.labels[i] || '') +'</span></button></div>'
+    ).join('') + '</div></div>' + directionGuide(p) + '</div>'
   const area = $('playBox').querySelector('.scroll')
   if (p.rev) area.scrollLeft = area.scrollWidth
-  if (flat && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const stage = $('playBox').firstChild, r = stage.getBoundingClientRect()
-    originals.forEach(([el, box], i) => {
-      let circle = stage.querySelectorAll('.bubble')[i], end = circle.getBoundingClientRect()
-      Object.assign(el.style, { position: 'absolute', width: box.width + 'px', left: (box.left - r.left) + 'px', top: Math.max(0, box.top - r.top - 30) + 'px', pointerEvents: 'none', zIndex: '2' })
-      stage.append(el)
-      const start = el.getBoundingClientRect(), dx = end.left + end.width / 2 - start.left - start.width / 2, dy = end.top + end.height / 2 - start.top - start.height / 2
-      el.animate([{ transform: 'translate(0,0) scale(1)' }, { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(.18)', opacity: 0 }], { duration: 520, delay: 80 * i, easing: 'ease-in-out', fill: 'both' }).onfinish = () => el.remove()
-      circle.animate([{ opacity: 0, transform: 'scale(.35)' }, { opacity: 1, transform: 'scale(1)' }], { duration: 310, delay: 80 * i + 250, fill: 'backwards' })
-    })
-  }
-  if (!flat) { $('tally').textContent = L('已选 ', 'Selected: ') + marks.size; tripMessage(p.aim.length ? L('数完按“选好了”。', 'Press Done when finished.') : L('如果一个也没有，直接按“选好了”。', 'If none should be counted, press Done directly.')) }
+  $('tally').textContent=''
+  tripMessage('')
 }
 function travelMark(i) {
   if (t.ok) return
   if (t.marks.has(i)) t.marks.delete(i); else t.marks.add(i)
   if (t.task === 'count') {
-    const el = $('playBox').querySelectorAll('.face')[i - 1]; el.classList.toggle('chosen', t.marks.has(i)); el.setAttribute('aria-pressed', t.marks.has(i)); $('tally').textContent = L('已选 ', 'Selected: ') + t.marks.size; tripMessage(L('数完按“选好了”。', 'Press Done when finished.'))
+    const el = $('playBox').querySelectorAll('.face')[i - 1]; selectMotion(el,t.marks.has(i)); el.classList.toggle('chosen', t.marks.has(i)); el.setAttribute('aria-pressed', t.marks.has(i)); $('tally').textContent = L('已选 ', 'Selected: ') + t.marks.size; tripMessage('')
   } else paper()
 }
 function drawN() { return t.c.g === 4 ? t.p.value : t.p.nodes.length }
 function nextDot(i = 0) {
   if (t.ok || !['trace', 'build'].includes(t.paint)) return
-  if (t.j === 2 && t.n === drawN()) return tripMessage(L('虚线圈都画好了，按“画好了”检查一下。', 'All dotted circles are filled. Press Check Drawing.'))
+  if (t.j === 2 && t.n === drawN()) return tripMessage(L('圈都画好了，检查一下吧。','All circles filled. Check your drawing.'),false,true)
   if (t.paint === 'trace') { if (!i) return; t.marks.has(i) ? t.marks.delete(i) : t.marks.add(i); t.n = t.marks.size }
   else if (t.n < 10) t.n++
   else return tripMessage(L('纸上已经有 10 个圈了，先检查一下。', 'There are already 10 dots on the sheet. Check your count first.'), true)
@@ -1959,13 +2488,14 @@ function paper() {
     const label = trace || build ? '' : p.labels[i] || ''
     return '<div class="position ' + (has ? 'filled' : '') + '" ' + (wheel ? 'style="left:' + (50 + 40 * Math.sin(a)) + '%;top:' + (50 - 40 * Math.cos(a)) + '%"' : '') + '>' + (trace ? pic('animal', i, null, p.row ? 1 : -1) : '') + (tag ? '<span class="tagTxt">' + tag + '</span>' : '') + '<button onclick="dotPress(' + i + ')" class="spot ' + (on ? 'chosen ' : '') + (has ? '' : 'faint ') + (p.skip === i ? 'absent' : '') + '" aria-label="' + posLabel(i) + '" ' + (ok ? 'disabled' : '') + '>' + (label || (on ? '✓' : '')) + '</button>' + (paint === 'mark' && p.arc && i < total ? '<button class="bridge ' + (marks.has(i) ? 'chosen' : '') + '" aria-label="' + L('第 ' + i + ' 段', 'Interval ' + i) + '" onclick="travelMark(' + i + ')" ' + (ok ? 'disabled' : '') + '>' + (p.kind === 'wood' ? '✂' : '→') + '</button>' : '') + '</div>'
   }).join('')
-  $('playBox').innerHTML = '<div class="paper"><div class="drawSheet ' + (wheel ? 'wheel' : '') + '" id="drawRow">' + (html || '<span class="cue">' + L('点纸面画第一个圈', 'Tap the paper to draw the first dot') + '</span>') + '</div><div class="drawTools">' + (build && !ok ? '<button onclick="unDraw()">↶ ' + L('撤销', 'Undo') + '</button><button class="green" onclick="nextDot()">＋ ' + L('画一个圈', 'Add Dot') + '</button>' : c.g === 4 ? L('从队头数到我，点亮每一个圈。','Select the dots from the front up to me.') : pin ? L('看题目，从左边还是右边数？', 'Read the clue. Which side do you start from?') : paint === 'mark' && p.arc ? L('两点之间的线表示一段。', 'The link between two dots is one interval.') : trace ? L('点虚线圈，画好再检查。', 'Tap each dashed circle, then check.') : p.ring ? L('从上方开始，绕一圈。', 'Start at the top and go around.') : p.row ? L('每个圈代表一个人。','Each dot represents one person.') : p.booth ? L('从窗口开始，一个圈代表一人。','One dot per person, starting at the counter.') : L('每个圈代表一个位置。', 'Each dot represents one position.')) + '</div></div>'
+  $('playBox').innerHTML = '<div class="paper"><div class="drawSheet ' + (wheel ? 'wheel' : '') + '" id="drawRow">' + (html || '<span class="cue">' + L('点纸面画第一个圈', 'Tap the paper to draw the first dot') + '</span>') + '</div><div class="drawTools">' + (build && !ok ? '<button onclick="unDraw()">↶ ' + L('撤销', 'Undo') + '</button><button class="green" onclick="nextDot()">＋ ' + L('画一个圈', 'Add Dot') + '</button>' : '') + '</div></div>'
   if (build && !ok) $('drawRow').onclick = e => { if (!e.target.closest('button')) nextDot() }
   $('tripTip').textContent = currentTip()
+  if (build && n===0) $('playBox').querySelector('.drawTools button').hidden=true
   $('tally').textContent = build || trace ? L('已画 ', 'Dots: ') + n : pin ? '' : L('已选 ', 'Selected: ') + marks.size
   $('tripCheck').hidden = pin
   $('tripCheck').textContent = build || trace ? L('画好了', 'Check Drawing') : L('选好了', 'Done')
-  tripMessage(build || trace ? L('画错了可以重来。', 'You can undo or reset anytime.') : pin ? L('先标出题目里的人。', 'Mark the people named in the problem first.') : p.aim.length ? L('点完后，检查有没有漏掉。', 'Review your selection before submitting.') : L('没有要数的，也可以直接按“选好了”。', 'If none should be selected, press Done directly.'))
+  tripMessage('')
 }
 function mathState() {
   t.split = t.c.g === 3 && t.c.k === 6
@@ -2002,7 +2532,7 @@ function mathBoard() {
   $('playBox').innerHTML = (task === 'fill' ? drawingStrip() : '') + '<div class="tripMath">' + (t.firstLine ? '<div class="previous">' + L('小豆从左数第 ' + t.c.x + '　', P2 + ' from left: ' + ordEn(t.c.x) + ' · ') + t.firstLine + '</div>' : '') + '<div id="mathDisplay" class="bar"></div><div class="mathKeys ' + (direct ? 'simple' : '') + '">' + keys.map(k => '<button class="' + (k === '⌫' ? 'del' : k === '＝' ? 'equal' : typeof k === 'string' ? 'symbol' : '') + '" onclick="mathKey(\'' + k + '\')">' + k + '</button>').join('') + '</div></div>'
   displayMath()
   $('tripCheck').textContent = direct ? L('提交', 'Submit') : L('写好了', 'Check')
-  tripMessage(direct ? L('想好后点击数字。', 'Tap the number once ready.') : task === 'fill' ? L('点击方框可以修改。', 'Tap any box to edit.') : L('左边写算式，右边填得数，点击方框可切换。', 'Write the expression on the left and the result on the right.'))
+  tripMessage('')
 }
 function mathKey(k) {
   if (!t || t.ok || !['write', 'fill'].includes(t.task)) return
@@ -2030,7 +2560,7 @@ function mathKey(k) {
   displayMath(); tripMessage(t.focus === 'result' ? L('填好得数后再检查一遍。', 'Enter the result and double-check.') : t.focus === 'op' ? L('选择加号或减号。', 'Pick + or −.') : L('写完算式后按等号。', 'Press = after finishing the expression.'))
 }
 document.addEventListener('keydown', e => {
-  if (mode !== 'trail' || !t || t.ok || $('modal').open || !$('mathDisplay') || e.ctrlKey || e.altKey || e.metaKey) return
+  if (mode !== 'trail' || !t || t.ok || document.querySelector('dialog[open]') || !$('mathDisplay') || e.ctrlKey || e.altKey || e.metaKey) return
   if (/^[0-9()+\-=]$/.test(e.key) || e.key === 'Backspace') { e.preventDefault(); mathKey(e.key === 'Backspace' ? '⌫' : e.key) }
   else if (e.key === 'Enter' && (!e.target.closest('button') || e.target.closest('.mathKeys,#mathDisplay'))) { e.preventDefault(); tripCheck() }
 })
@@ -2055,6 +2585,7 @@ function scratch() {
 }
 function tripCheck() {
   if (!t || t.ok || !$('tripCheck')) return
+  $('tripHint').hidden=true; t.help=0; $('helpBtn').innerHTML=I('help'); $('helpBtn').classList.add('roundTool'); $('helpBtn').title=L('帮帮我','Hint'); $('helpBtn').setAttribute('aria-label',$('helpBtn').title)
   silence()
   const { task, p, c, marks, paint } = t
   function fail(msg) { t.err++; tripMessage(msg, true); if (t.err >= 2) $('helpBtn').style.background = '#ffefbf' }
@@ -2072,9 +2603,9 @@ function tripCheck() {
       if (c.g === 0 && c.k === 0 && marks.size === p.nodes.length - 1 && marks.has(1) !== marks.has(p.nodes.length)) {
         fail(marks.has(1) ? L('你数到了我前面的所有人。窗口那位还在等吗？', 'You counted everyone ahead of me, including the window. Are they still waiting?') : L('你数出了还要叫几次号。最后一次叫的是谁？', 'You counted how many calls remain. Who is called last?')); return
       }
-      fail((marks.size === p.aim.length ? L('数量对了，位置再核对一下。', 'Right count, but check which spots are selected. ') : extra ? L('有多选的位置。', 'Too many selected. ') : L('还有漏选的位置。', 'Some spots are missing. ')) + (tag === ME ? L('这一次要不要数我自己？', 'Should I be counted this time?') : p.tip)); return
+      fail(explainCount(extra,miss)); return
     }
-    if (task === 'count') animals(true)
+    if (task === 'count') toDots()
     else if (t.step === t.steps.length - 1 && !p.direct) $('scratchBox').innerHTML = '<div style="text-align:center;padding:9px;background:#f3f9f3"><b style="color:var(--green);font-size:21px">' + p.formula + ' = ' + p.value + '</b></div>'
   } else {
     let expr = t.expr
@@ -2088,27 +2619,25 @@ function tripCheck() {
       return fail(grade.reason)
     }
     const line = (expr ? expr + ' = ' : '') + t.result
-    if (t.split && !t.firstLine) { t.firstLine = line; beginStep(); tripMessage(L('第一步正确，现在两人都从左边数了。', 'Step 1 correct. Now both positions are counted from the left.')); return }
+    if (t.split && !t.firstLine) { t.firstLine = line; beginStep(); tripMessage(L('现在两人都从左边数了。','Both positions are now from the left.'), false,true); return }
     t.equation = line
     $('playBox').querySelector('.mathKeys').hidden = true
   }
   const more = t.step < t.steps.length - 1
   t.ok = true; $('helpBtn').disabled = true; $('tripClear').hidden = true; $('tripCheck').hidden = true
-  $('tripTip').textContent = more ? (task === 'count' ? L('一个小动物可以画成一个圆圈。', 'Each character becomes one dot.') : L('图画对了，再用数字写一写。', 'Drawing looks right. Now express it with numbers.')) : L('回答正确：' + p.answer + '。', 'Correct: ' + p.answer + '.')
-  tripMessage(more ? L('接着用同一道题试一试。', 'Continue with the same problem.') : p.why)
-  $('tally').textContent = L('✓ 正确', '✓ Correct')
   const go = document.createElement('button'); go.id = 'tripGo'; go.className = 'green'
   const end = t.i === lastAt(t.j) && !t.extra && !t.bonus
-  go.textContent = more ? (task === 'count' ? L('我来画', 'Draw It') : L('补算式', 'Write Eq.')) : end ? L('换数字试一试', 'Try New Numbers') : L('继续 →', 'Continue →')
+  go.textContent = more ? (task === 'count' ? L('我来画', 'Draw It') : L('补算式', 'Write Eq.')) : end ? L('换数字试一试', 'Try New Numbers') : L('下一关','Next')
   go.onclick = () => { if (more) { t.step++; beginStep() } else if (end) beginTrail(t.i, 1); else afterTrail() }
   $('tripCheck').after(go)
   if (!more && !end) finishTrail()
   else if (end && !t.repeat) { trail.resume = { i: t.i, v: 1, step: 0, helped: false }; persist() }
   if (t.task === 'draw') {
     $('playBox').querySelectorAll('button').forEach(el => el.disabled = true)
-    if (more) $('playBox').querySelector('.drawTools').textContent = L('这幅图会保留在算式上方。', 'Your drawing stays above the equation.')
+    $('playBox').querySelector('.drawTools').replaceChildren()
   }
-  if (task === 'count' && !more) $('scratchBox').innerHTML = '<div class="firstEq">' + p.formula + ' = ' + p.value + '</div>'
+  if(!more&&!end&&t.i===lastAt(t.j))go.textContent=L('完成','Finish')
+  resolvedFeedback(more)
 }
 function finishTrail() {
   if (t.extra && !t.helped && !trail.stars.includes(t.i)) trail.stars.push(t.i)
@@ -2133,19 +2662,27 @@ function trailHelp() {
   const hint = task === 'write' || task === 'fill' ? t.mathP.tip : p.tip
   $('tripHint').hidden = false
   let s = hint
-  if (t.help >= 2) {
+  if (t.help === 2) {
     let data = c.g === 4 && !t.split ? seq(1, p.value) : p.nodes
-    s += '<div class="hintArt">' + data.map(i => '<b class="chip ' + (!p.arc && p.aim.includes(i) ? 'y' : '') + '">' + (p.labels[i] || p.tags[i] || '·') + '</b>' + (p.arc && i < data.length ? '<b class="arrow">' + (p.rev ? '←' : '→') + '</b>' : '')).join('') + '</div><span>' + (p.arc ? L('两个位置之间的箭头就是一段。', 'Each arrow between two spots is one interval.') : p.find ? L('从已知的一头往另一头数。', 'Count from the known end toward the unknown end.') : p.ring ? L('这些点围成一圈，最后回到第一棵。', 'These spots form a loop returning to the first tree.') : p.aim.length ? L('绿色的圈是要数的。', 'The green circles are the ones to count.') : L('这里没有要选的圈。', 'None of the circles should be selected.')) + '</span>'
+    s = '<div class="hintArt">' + data.map(i => '<b class="chip ' + (!p.arc && p.aim.includes(i) ? 'y' : '') + '">' + (p.labels[i] || p.tags[i] || '·') + '</b>' + (p.arc && i < data.length ? '<b class="arrow">' + (p.rev ? '←' : '→') + '</b>' : '')).join('') + '</div><span>' + (p.arc ? L('两个位置之间的箭头就是一段。', 'Each arrow between two spots is one interval.') : p.find ? L('从已知的一头往另一头数。', 'Count from the known end toward the unknown end.') : p.ring ? L('这些点围成一圈，最后回到第一棵。', 'These spots form a loop returning to the first tree.') : p.aim.length ? L('绿色的圈是要数的。', 'The green circles are the ones to count.') : L('这里没有要选的圈。', 'None of the circles should be selected.')) + '</span>'
   }
-  if (t.help >= 3) {
-    const now = task === 'write' || task === 'fill' ? t.mathP : p
-    s += '<span>' + now.why + '</span>' + (task === 'count' ? '' : '<b>' + (now.direct ? now.answer : now.formula + ' = ' + now.value) + '</b>')
+  if(t.help===3){
+    const model = task==='write' || task==='fill'?t.mathP:p
+    s=model.why+(model.direct?'':'<b>　'+model.formula+' = '+model.value+'</b>')
   }
+
   $('tripHint').innerHTML = s
+  $('helpBtn').classList.remove('roundTool')
   $('helpBtn').textContent = t.help === 1 ? L('看看图', 'Show Visual') : t.help === 2 ? L('看示范', 'Show Solution') : L('收起提示', 'Hide Hint')
-  if (t.help > 3) { $('tripHint').hidden = true; $('helpBtn').textContent = L('帮帮我', 'Hint'); t.help = 0 }
+  if (t.help > 3) { $('tripHint').hidden = true; $('helpBtn').innerHTML = I('help'); $('helpBtn').classList.add('roundTool'); t.help = 0 }
+  $('helpBtn').setAttribute('aria-label',t.help?$('helpBtn').textContent:L('帮帮我','Hint'))
+  $('helpBtn').title=$('helpBtn').getAttribute('aria-label')
+  $('tripMsg').textContent=''
+
 }
-trailHome()
+prepareMenus()
+if(trail.done<59) chooseTrail(trail.done)
+else trailHome()
 
 function together() {
   let first = 12, last = 18, kid = true, revealed = false
@@ -2260,7 +2797,7 @@ const reflection = EN ? [
 ]
 function parentNotes() {
   const j = mode === 'trail' ? (t?.j ?? routePage) : station(Math.min(58, trail.done))
-  const essayUrl = EN ? '/en/education/math/queue/' : '/education/math/queue/'
+  const essayUrl = (location.protocol === 'file:' ? 'https://xinghua.space':'') + (EN ? '/en/education/math/queue/' : '/education/math/queue/')
   openBox(L('给家长的说明', 'Notes for Parents'), EN ?
     '<h3>Grade 1 Core vs. Extension</h3><p>Chapters 1–5 (and Free Practice Groups 1–4) focus on Grade 1 foundations: distinguishing ordinal rank from cardinal count, checking endpoints, and moving from objects to drawings. Chapters 6–10 are extensions for later grades; there is no need for a first grader to memorize all 59 types.</p><h3>When a child answers "6"</h3><p>Ask "Which six? Can you point to them?" Both 12–17 and 13–18 contain six numbers. Seeing which items they chose reveals whether the issue is arithmetic or wording.</p><div class="note"><small>Chapter ' + (j + 1) + ' · ' + chapters[j].title + '</small><h3>' + reflection[j][0] + '</h3><p>' + reflection[j][1] + '</p></div><div class="wrap"><button class="green" onclick="$(\'modal\').close();together()">You Ask, I Guess</button><a class="familyLink" href="' + essayUrl + '">Read the essay ↗</a></div><p><small>Progress and scratch drawings stay locally in your browser and are never uploaded.</small></p>' :
     '<h3>一年级核心与进阶拓展</h3><p>第 1–5 章（以及自由练习前 4 组）聚焦小学一年级核心目标：区分次序与数量、判断端点取舍、从点数实物过渡到自主画图。第 6–10 章属于中高年级拓展内容，一年级阶段不必追求完成全部 59 种问法。</p><h3>如果孩子回答“6”</h3><p>先请她指出是哪六个。12 到 17 和 13 到 18 都包含六个数字，看清她选了哪几个，才能判断偏差出在题意理解还是计算步骤。</p><div class="note"><small>第 ' + (j + 1) + ' 章 · ' + chapters[j].title + '</small><h3>' + reflection[j][0] + '</h3><p>' + reflection[j][1] + '</p></div><div class="wrap"><button class="green" onclick="$(\'modal\').close();together()">你出题，我来猜</button><a class="familyLink" href="' + essayUrl + '">阅读配套随笔 ↗</a></div><p><small>练习进度与草稿仅保存在当前浏览器，不会上传。语音朗读调用设备自带功能。</small></p>')
