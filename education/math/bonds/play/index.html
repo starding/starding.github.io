@@ -51,6 +51,9 @@ h1:focus,h2:focus{outline:none}strong{color:var(--forest);font-weight:820}
 .top .level{padding:0 1.05em;gap:.55em;letter-spacing:.03em}
 .top .ico,.round .ico{width:calc(var(--touch)*.48);height:auto}
 .top .level .ico{width:1.05em}
+.top .restart{padding:0 1em;gap:.42em;color:var(--forest)}
+.top .restart .ico{width:1.15em}
+.top button{white-space:nowrap;flex-shrink:0}
 .question{padding:1.75dvh 3vw 1dvh;max-width:min(98vw,185dvh);margin:auto;line-height:1.38;text-wrap:balance}
 .question p{color:var(--mid);font-size:var(--hStory);font-weight:610;margin-bottom:.31em}
 h1{font-size:var(--hTitle);font-weight:800;letter-spacing:.015em}
@@ -393,6 +396,32 @@ summary{cursor:pointer;font-weight:700;line-height:2}
 @media(max-height:510px) and (orientation:landscape){
  .longShort .supply{min-height:44px}
  .mark .versus{--size:max(44px,10.7dvh)}
+}
+
+
+/* Keep the same touch targets when the equation toolbar is open. */
+@media(max-width:460px){
+ .top{padding-inline:clamp(8px,3vw,13px);--touch:clamp(44px,12.3vw,54px)}
+ .top>div{gap:clamp(4px,1.5vw,7px)}
+ .top .level,.top .restart{gap:.3em;padding-inline:.68em;font-size:15px}
+}
+@media(max-width:380px){
+ .top{padding-inline:6px}
+ .top>div{gap:4px}
+ .top .level,.top .restart{padding-inline:.45em;gap:.24em;font-size:14px}
+}
+@media(max-width:345px){
+ .top .level,.top .restart{padding-inline:.36em;font-size:13px}
+}
+@media(max-height:510px) and (orientation:landscape){
+ .top .level,.top .restart{font-size:14px;gap:.24em;padding:0 .5em;min-height:44px}
+ .top>div{gap:6px}
+ .question h1{line-height:1.21}
+ .question,.equation .question{width:min(61vw,96vw - 384px);max-width:none;line-height:1.27}
+}
+@media(max-height:510px) and (orientation:landscape) and (max-width:710px){
+ .top{position:static;padding-block:3px;min-height:50px}
+ .question,.equation .question{width:100%;padding:0 2vw}
 }
 
 </style></head><body><div class="pageArt" aria-hidden="true">
@@ -1104,13 +1133,20 @@ function listen(){
  if(!s.ok&&q.kind==='point')text+=L('。上面是 '+q.w+'，下面是 '+q.a+' 和 '+q.b+'。','. Top: '+q.w+'. Bottom: '+q.a+' and '+q.b+'.')
  speak(text)
 }
-function start(i=0,v=0){
+function start(i=0,v=0,remember=true){
  if(!valid(i,27)||!valid(v,3))return
  silence()
  if(desk.open)desk.close()
  s={i,v,k:0,steps:makePlan(i,v),notes:[],created:null,lastSplit:null,finished:false}
- logbook.at=i;logbook.v=v;save()
+ if(remember){logbook.at=i;logbook.v=v;save()}
  initPhase()
+}
+function restartLevel(){
+ // If this level is already finished, leave the saved next level intact.
+ start(s.i,s.v,false)
+ $('ask').focus({preventScroll:true})
+ $('live').textContent=L('从第 '+(s.i+1)+' 关的第一步重来。','Restarted level '+(s.i+1)+'.')
+ if(!stillPals.matches)room.querySelector('.restart .ico')?.animate([{transform:'rotate(0deg)'},{transform:'rotate(-360deg)'}],{duration:390,easing:'ease-out'})
 }
 function initPhase(){
  q=s.steps[s.k]
@@ -1321,7 +1357,7 @@ room.addEventListener('click',e=>{
  if(act==='voice')return listen()
  if(act==='say')return speak(q.stories?q.stories[k][1]+' '+storyOptions(k).join(L('，还是',' or '))+'?':q.cards[k][1])
  if(act==='go')return attempt()
- if(act==='retry')return start(s.i,s.v)
+ if(act==='retry')return restartLevel()
  if(act==='hint'&&!s.ok){
   update(()=>{s.hint=(s.hint+1)%3;s.helped=true
    if(q.kind==='eq'&&s.hint>0)s.tool=false
@@ -1631,6 +1667,7 @@ function actionLabel(){
  if(q.kind==='eq')return L('写好了','Check')
  return L('选好了','Check')
 }
+icons.restart='M3 11a9 9 0 1 1 2.6 7.3M3 4v7h7'
 function drawScreen(animate=false){
  const old=animate?bounds():null
  const mode=q.kind+(s.ok?' solved':'')+(q.kind==='eq'?' equation':'')+(q.free&&!s.decide&&!s.ok?' free':'')+(s.tool?' tools':'')
@@ -1638,7 +1675,12 @@ function drawScreen(animate=false){
  const showScratch=q.kind==='eq'&&!s.ok&&!s.findEntry&&(!q.free||s.decide)
  const round=(id,ico,name)=>btn(id,'',I(ico),'round',name)
  const actions=(!s.ok&&(s.findEntry||q.free&&!s.decide))?'':btn('go','',actionLabel(),'primary','',undefined,!ready()).replace('<button','<button id="go"')
- room.innerHTML='<div class="top"><div>'+btn('menu','',I('menu')+L('第 '+(s.i+1)+' 关','Level '+(s.i+1)),'level')+'</div><div class="topright">'+(showScratch?btn('scratch','',I('pencil'),'round',L('摆一摆','Use blocks'),s.tool):'')+round('voice','sound',s.ok?L('听结果','Listen to result'):L('听题','Listen'))+(s.findEntry&&!s.ok?'':s.ok?round('retry','redo',L('重玩这一关','Replay level')):round('hint','help',L('帮帮我','Hint')))+'</div></div>'+
+ const level=btn('menu','',I('menu')+L('第 '+(s.i+1)+' 关','Level '+(s.i+1)),'level')
+ const replay=btn('retry','',I('restart')+L('重来','Restart'),'restart',L('重来这一关','Restart level'))
+ room.innerHTML='<div class="top"><div>'+level+replay+'</div><div class="topright">'+
+ (showScratch?btn('scratch','',I('pencil'),'round',L('摆一摆','Use blocks'),s.tool):'')+
+ round('voice','sound',s.ok?L('听结果','Listen to result'):L('听题','Listen'))+
+ (s.ok||s.findEntry?'':round('hint','help',L('帮帮我','Hint')))+'</div></div>'+
  '<div class="question">'+(q.story?'<p>'+q.story+'</p>':'')+'<h1 id="ask" tabindex="-1">'+q.ask+'</h1></div>'+
  '<div class="scene '+q.scene+'">'+mainScene()+'</div>'+
  '<div class="bottom">'+formula()+controls()+'<p id="note"></p>'+(actions?'<div class="actions">'+actions+'</div>':'')+'</div>'
@@ -1708,7 +1750,7 @@ function openDesk(name='main'){
  '<p class="quiet">'+L('女儿的教育 · 数学 00　从数数到加减法','Math 00 · Counting, adding and subtracting')+'</p>'+
  '<div class="deskButtons">'+btn('close','',L('继续第 '+(s.i+1)+' 关','Resume level '+(s.i+1)),'primary')+
  btn('desk','map',L('闯关路线','Level map'),'secondary')+btn('variant','',L('换一组数字','Change numbers'),'secondary')+
- btn('begin',s.i,L('重玩这一关','Replay level'),'secondary')+btn('desk','parent',L('给家长','For grown-ups'),'secondary')+
+ btn('again','',L('重玩这一关','Replay level'),'secondary')+btn('desk','parent',L('给家长','For grown-ups'),'secondary')+
  '<a class="secondary" id="language" href="'+lang.href.replaceAll('"','%22')+'">'+L('English','中文')+'</a></div>'+
  '<p class="quiet">'+(storage?L('已完成 '+completed()+' / 27 关 · 进度保存在本机',completed()+' of 27 complete · Saved on this device'):L('暂时无法保存进度。','Progress cannot be saved.'))+'</p>'
  else if(name==='map')html=deskHeader(L('闯关路线','Level map'))+'<p class="quiet">'+L('从第 1 关慢慢玩，也可以选一关试试。','Start at level 1 or pick a stop.')+'</p>'+units.map((unit,j)=>'<section class="group"><h3>'+unitName(j)+'</h3><div>'+seq(3).map(k=>{
@@ -1729,6 +1771,7 @@ desk.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return
  const action=b.dataset.act,arg=b.dataset.arg
  if(action==='close')desk.close()
+ else if(action==='again')restartLevel()
  else if(action==='begin')start(Number(arg),s.v)
  else if(action==='variant')start(s.i,(s.v+1)%3)
  else if(action==='desk')openDesk(arg)

@@ -432,6 +432,24 @@ body.travelling:not(:has(.quietTask.count)) .pageArt,body:not(.travelling):not(:
 .calmBar .ico,#journey .roundTool .ico{width:calc(var(--touch) * .48);height:calc(var(--touch) * .48);stroke-width:1.85}
 .calmBar .homeTool .ico{width:1.1em;height:1.1em}
 .calmBar .homeTool{background:#fffdf672;font-size:calc(var(--font) * .91);letter-spacing:.04em}
+.quietTask>.calmBar{gap:clamp(9px,1vw,30px)}
+.quietTask #restartLevel{margin-right:auto;font-size:calc(var(--font) * .91);white-space:nowrap}
+.quietTask #restartLevel .ico{width:1.13em;height:1.13em;stroke-width:2.2}
+@media(max-width:500px){
+ .quietTask>.calmBar{--touch:clamp(44px,6.4dvh,52px);padding-inline:3vw}
+ .quietTask>.calmBar,.quietTask>.calmBar .row{gap:6px}
+ .quietTask>.calmBar .homeTool,.quietTask #restartLevel,.quietTask #helpBtn:not(.roundTool){font-size:15px;letter-spacing:0;gap:.35em;padding-inline:.68em;line-height:1.25}
+ .quietTask>.calmBar #readTip{flex:none}
+ .quietTask>.calmBar .homeTool span:lang(en){min-width:4.4em}
+ .quietTask #helpBtn:not(.roundTool){text-wrap:balance}
+}
+@media(max-width:389px){
+ .quietTask>.calmBar .homeTool,.quietTask #restartLevel,.quietTask #helpBtn:not(.roundTool){font-size:14px;padding-inline:.58em;gap:.27em}
+}
+@media(max-width:349px){
+ .quietTask>.calmBar{--touch:44px;padding-inline:8px}
+ .quietTask>.calmBar .homeTool,.quietTask #restartLevel,.quietTask #helpBtn:not(.roundTool){font-size:13px;padding-inline:.52em}
+}
 .quietTask .focusBody{display:flex;flex-direction:column;flex:1;min-width:0}
 #journey .quietTask .question,#card .question{padding:2dvh var(--space) 0;text-align:center;text-wrap:balance;width:min(100%,172dvh);margin:0 auto;position:relative}
 #journey .quietTask .question p,#card .question p{font-size:var(--hStory);color:#365653;margin:0 auto .27em;line-height:1.48;font-weight:590}
@@ -1834,6 +1852,7 @@ const icons = {
   book: 'M12 6Q8 3 3 5v14q5-2 9 1 4-3 9-1V5q-5-2-9 1v14',
   next: 'M5 12h14m-6-6 6 6-6 6', arrow: 'm9 5 7 7-7 7', down: 'm5 9 7 7 7-7',
   play: 'M6 4v16l13-8z', stop: 'M5 5h14v14H5z',
+  restart: 'M3 11a9 9 0 1 1 2.6 7.3M3 4v7h7',
   redo: 'M20 7H9a5 5 0 0 0 0 10h10M16 3l4 4-4 4M15 13l4 4-4 4',
   help: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20M9 9a3 3 0 1 1 4 3q-1 .5-1 2M12 17h.01',
   menu: 'M4 6h16M4 12h16M4 18h16'
@@ -2283,7 +2302,7 @@ function chooseTrail(i) {
   const r = trail.resume?.i === i ? trail.resume : null
   beginTrail(i, r?.v || 0, false, r)
 }
-function beginTrail(i, v = 0, extra = false, resume = null) {
+function beginTrail(i, v = 0, extra = false, resume = null, repeat = i < trail.done) {
   $('modal').close(); tourMode()
   const c = trailConfig(i, v), p = problem(c), j = station(i)
   if(j===0 && c.k<4){
@@ -2296,7 +2315,7 @@ function beginTrail(i, v = 0, extra = false, resume = null) {
     }
   }
   const steps = extra || j >= 7 ? ['write'] : j === 0 ? ['count'] : j === 1 ? ['count', 'draw'] : j < 5 ? ['draw'] : ['draw', 'fill']
-  t = { i, j, v, c, p, steps, extra, step: Math.min(resume?.step || 0, steps.length - 1), helped: !!resume?.helped, bonus: v === 1, repeat: i < trail.done, firstLine: '', ink: [] }
+  t = { i, j, v, c, p, steps, extra, step: Math.min(resume?.step || 0, steps.length - 1), helped: !!resume?.helped, bonus: v === 1, repeat, firstLine: '', ink: [] }
   beginStep()
 }
 function keepTrip() {
@@ -2402,10 +2421,17 @@ function setPracticeHeader(){
 function mapToolbar(){
   return '<div class="calmBar">'+homeTool(L('路线图','Level map'))+'<button class="homeTool" onclick="bookMap()">'+L('全部章节','Chapters')+I('down')+'</button></div>'
 }
+function restartLevel() {
+  if (!t || mode !== 'trail') return
+  // Keep the original route even if answering just unlocked the next level.
+  beginTrail(t.i, t.v, t.extra, null, t.repeat)
+  $('tally').textContent=L('已从这关的第一步重新开始。','Restarted from the first step of this level.')
+}
 function tripRender() {
   const {i, p, task, extra, bonus}=t
   const name = extra ? L('独立再练','Retry') : bonus ? L('换数字','New numbers') : L('第 '+(i+1)+' 关','Level '+(i+1))
-  journey.innerHTML = '<div class="travelTask quietTask '+task+'"><div class="calmBar">'+homeTool(name)+'<div class="row">'+
+  journey.innerHTML = '<div class="travelTask quietTask '+task+'"><div class="calmBar">'+homeTool(name)+
+   '<button id="restartLevel" type="button" aria-label="'+L('重来，重玩这一关','Restart this level')+'" onclick="restartLevel()">'+I('restart')+L('重来','Restart')+'</button><div class="row">'+
    roundTool('readTip','sound',L('听题','Listen'),'travelRead()')+
    roundTool('helpBtn','help',L('帮帮我','Hint'),'trailHelp()')+'</div></div>'+
    '<div class="focusBody"><div class="question"><p>'+numText(p.story)+'</p><h1>'+numText(p.ask)+'</h1></div>'+
@@ -2413,7 +2439,7 @@ function tripRender() {
    '<div class="taskCenter"><div id="playBox"></div><div id="scratchBox"></div></div>'+
    '<div class="tControl"><div class="say"><div class="tipsBox" id="tripHint" hidden></div><div id="tripMsg" role="status" class="msg"></div><div id="tripTip">'+ currentTip()+'</div></div>'+
    '<div class="actions"><b id="tally" class="visuallyHidden" aria-live="polite"></b>'+
-   roundTool('tripClear','redo',L('重来','Reset'),'resetStep()')+
+   roundTool('tripClear','redo',L('清空这一步','Clear this step'),'resetStep()')+
    '<button id="tripCheck" class="gold" onclick="tripCheck()">'+L('选好了','Done')+'</button></div></div></div></div>'
   if (task === 'count') animals()
   else if (task === 'draw') paper()
