@@ -2,7 +2,642 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
 <title>Knots &amp; Nets</title><subtitle>Rather than wishing for fish by the water, go home and weave a net.</subtitle>
 <link href="https://xinghua.space/en/atom.xml" rel="self"/><link href="https://xinghua.space/en/"/>
-<id>https://xinghua.space/en/</id><updated>2026-12-18T01:47:00.000Z</updated><author><name>XingHua</name></author>
+<id>https://xinghua.space/en/</id><updated>2026-12-19T13:09:32.000Z</updated><author><name>XingHua</name></author>
+<entry><title>Why Don’t Kids Think to Add or Subtract When They Already Know How?</title><link href="https://xinghua.space/en/education/math/bonds/"/><id>https://xinghua.space/en/education/math/bonds/</id><published>2026-12-19T13:09:32.000Z</published><updated>2026-12-19T13:09:32.000Z</updated><category term="Learning &amp; Thinking"/><content type="html"><![CDATA[<p>After I finished <a href="https://xinghua.space/en/education/math/queue/">my last post on queue problems</a>, I realized there was a bit I hadn’t quite figured out myself.</p>
+<p>In the problem, the bank is serving ticket 12 and I’m holding ticket 18. Toward the end of the post I asked a question. If my daughter can write out the numbers 13 through 17, go back to the beginning and count how many people are waiting ahead of me, why bother learning to write an equation?</p>
+<p>My solution was to change ticket 18 to ticket 180.</p>
+<p>Come to think of it, changing 18 to 180 would be a pretty good way to convince my daughter there was something wrong with her father. What on earth was he making her draw a hundred and sixty-odd circles for? But once she’d decided that drawing all those circles was a pain, how exactly was it supposed to occur to her to subtract?</p>
+<p>I skipped right over that question and went on at some length about why we subtract 12 from 179.</p>
+<p>Something’s been puzzling me lately as I’ve been doing math with my daughter, who’s in first grade. If I write down the numbers and put a plus or minus sign between them, she can work out the answer just fine. Give her an actual problem to solve, even one involving a couple of very small numbers, and she may never make the connection with the addition and subtraction she’s learned.</p>
+<p>At first I thought she had a pretty good grasp of addition and a much shakier grasp of subtraction. In particular, I had the impression she didn’t know what subtraction was good for. Then I started to wonder how I’d decided she had such a good grasp of addition in the first place.</p>
+<h2 id="put-down-5-more-and-keep-going-until-you-have-8">“Put Down 5 More” and “Keep Going Until You Have 8”</h2>
+<p>Suppose there are 3 blocks on the table and a whole basket of them nearby. I ask my daughter to take 5 more from the basket and tell me how many there are altogether.</p>
+<p>If she puts down the 5 blocks, counts the lot from the beginning and tells me there are 8, she’s got the answer right. What if, once we’ve counted the first 3, I turn a box upside down over them and then ask her to put down 5 more?</p>
+<p>To keep counting, she has to do something with that 3 we just got. When she puts down the first new block, she says “4.” When she puts down the second, she says “5.” And so on.</p>
+<p>If all I asked her was how many blocks there were on the table, she could count them, tell me “3” and be done with it. Here she gets to keep the answer from one count and pick up from there the next time she counts.</p>
+<p>With a whole basket of blocks to choose from, <strong>what number should she stop at?</strong></p>
+<p>Eight, obviously. But the whole point of asking her the question was for her to find out how many blocks there were altogether. How can I expect her to know ahead of time that she should stop at 8?</p>
+<p>Give it a try. Each time you put down a block, count aloud from where you left off at 3. On your fingers, start over at 1. Keep track of both counts.</p>
+<style>
+.bFig{font-size:16px;line-height:1.55;font-weight:450;letter-spacing:normal;text-align:center;font-variant-numeric:tabular-nums;container-type:inline-size;color:var(--on);--gap:clamp(10px,3cqw,22px)}
+.bFig *{box-sizing:border-box}
+.bFig [hidden]{display:none!important}
+.bFig .b-panel{padding:var(--gap);background:var(--tone);border-radius:14px}
+.bFig button{font:inherit;font-weight:590;color:var(--primary);cursor:pointer;border:0;display:inline-flex;align-items:center;justify-content:center;background:none;line-height:1.35;min-height:44px;min-width:44px;padding:0 10px;border-radius:10px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.bFig button:focus-visible{outline:3px solid var(--primary);outline-offset:3px;z-index:5}
+.bFig button:disabled{cursor:default;opacity:.46}
+.bFig.bFig svg{margin:0;background:none;display:block;width:100%;height:auto;border-radius:0;touch-action:pan-y;user-select:none;pointer-events:none;overflow:visible}
+.bFig .b-line{display:flex;align-items:center;justify-content:center;gap:10px}
+.bFig .b-actions{margin-top:16px;flex-wrap:wrap;gap:6px}
+.bFig .b-action{background:var(--primary);color:var(--paper);padding:0 1.35em;border-radius:25px}
+.bFig .b-minor{background:var(--primary-soft);color:var(--on-primary-soft);border-radius:25px;padding:0 1.2em}
+.bFig .b-options{display:inline-flex;align-items:stretch;justify-content:center;max-width:100%;background:var(--tone-2);border-radius:30px;padding:4px;gap:2px}
+.bFig .b-options button{font-size:15px;padding:3px 1.2em;color:var(--muted);border-radius:28px;min-height:39px}
+.bFig .b-options button[aria-pressed=true]{color:var(--primary);background:var(--paper);box-shadow:0 2px 4px #27366f10}
+.bFig .b-readout{min-height:1.65em;font-size:clamp(15px,2.5cqw,17px);line-height:1.6;font-weight:540;text-wrap:balance}
+.bFig .b-kicker{color:var(--muted);font-size:14px}
+.bFig.bFig figcaption{color:var(--muted);font-size:14px;line-height:1.65;margin:10px auto 0;text-align:left}
+.bFig .b-tiny{font-size:14px;font-weight:525}
+.bFig .b-board{background:var(--paper);border-radius:10px}
+.bFig .b-action:active,.bFig .b-minor:active{transform:translateY(1px)}
+.bFig .b-pic{display:block;position:relative}
+.bFig .b-worm{position:absolute;width:45%;left:58%;top:41%;display:block;z-index:2}
+.bFig .b-worm svg{transform:rotate(-13deg)}
+@container (max-width:440px){
+.bFig .b-options button{font-size:14px;padding:4px .88em;min-height:41px}
+.bFig .b-actions button{font-size:15px}
+.bFig .b-kicker,.bFig.bFig figcaption{font-size:13px}
+}
+@container (max-width:330px){
+.bFig .b-actions button{padding:0 .8em;font-size:14px}
+.bFig .b-options button{padding:3px .65em;font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){.bFig *{animation:none!important;transition:none!important}}
+.b-stop .b-board{margin:1.1em 0 .8em;padding:clamp(10px,2.1cqw,20px) 1.5cqw}
+.b-stop .b-track{display:grid;grid-template-columns:10% 29% repeat(6,1fr);font-size:clamp(16px,3.3cqw,23px);line-height:1.25;align-items:center;font-weight:590}
+.b-stop .b-track>div{display:grid;grid-template-rows:1.7em clamp(58px,13.6cqw,100px) 1.7em;align-items:center;justify-items:center;position:relative}
+.b-stop .b-key{font-size:1em;color:var(--muted)}
+.b-stop .b-key span{font-size:clamp(12px,2.45cqw,16px);white-space:nowrap}
+.b-stop .b-track>div>span:last-child{grid-row:3}
+.b-stop .b-first>span,.b-stop .b-cell>span{border-radius:50%;width:1.62em;height:1.62em;display:grid;place-items:center;transition:background .2s}
+.b-stop .b-lid{position:relative;width:100%;min-width:0;height:100%;padding:0;display:grid;grid-template-columns:repeat(3,1fr);overflow:visible}
+.b-stop .b-lid[disabled]{opacity:1}
+.b-stop .b-box{position:absolute;inset:0;transition:opacity .22s,transform .32s;display:grid;place-items:center}
+.b-stop .b-box svg{width:95%;height:100%;max-height:100%}
+.b-stop .b-box b{position:absolute;color:#754319;font-size:clamp(16px,3.9cqw,25px);transform:translateY(12%)}
+.b-stop .b-lid[aria-pressed=false] .b-box{opacity:0;transform:translateY(-25%)}
+.b-stop .b-track:before{content:'';position:absolute;left:13%;right:3%;height:1px;background:var(--line)}
+.b-stop[data-task=add] .b-track>div>span:last-child,.b-stop[data-task=reach] .b-track>div>span:first-child{color:var(--primary)}
+.b-stop[data-task=add] .b-track>div:has(+ [hidden])>span:last-child,.b-stop[data-task=reach] .b-track>div:has(+ [hidden])>span:first-child{background:var(--primary-soft)}
+.b-stop.b-landed[data-task=add] .b-track>div:has(+ [hidden])>span:first-child,.b-stop.b-landed[data-task=reach] .b-track>div:has(+ [hidden])>span:last-child{background:var(--primary);color:var(--paper)}
+.b-stop .b-track{position:relative}
+.b-stop .b-track:before{opacity:.75;z-index:0}
+.b-stop .b-track .b-cell[hidden]+div[hidden]{display:none}
+.b-stop .b-track .b-cell:not([hidden])~div[hidden]{display:none}
+.b-stop .b-cell svg{width:100%;z-index:1}
+.b-stop .b-options{max-width:100%}
+@container (max-width:400px){
+.b-stop .b-track{grid-template-columns:13% 27% repeat(6,1fr)}
+.b-stop .b-board{padding-inline:1cqw}
+.b-stop .b-key span{font-size:12px}
+.b-stop .b-track:before{left:14%}
+}
+</style>
+<figure class="ifig bFig b-stop" id="bonds-stop">
+<div class="b-panel"><div hidden class="b-line b-head" data-ctrl><div class="b-options"><button type="button" class="" data-btn="first" aria-pressed="true">Add 5 more</button><button type="button" class="" data-btn="second" aria-pressed="false">Stop at 8</button></div></div><div class="b-board"><div class="b-track"><div class="b-key"><span>Total</span><span>New</span></div><div class="b-first"><span>3</span><button type="button" class="b-lid" data-btn="cover" disabled aria-pressed="true" aria-label="Lift the box to see the first 3 blocks"><svg class="prop" aria-hidden="true" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="50" cy="93" rx="34" ry="5" fill="#78552930"/><rect x="9" y="12" width="82" height="82" rx="14" fill="#398ed0"/><rect x="9" y="12" width="82" height="72" rx="14" fill="#a7e7ff"/><path d="M77 26L88 17Q91 20 91 27V79Q91 91 77 94L70 89Z" fill="#398ed0"/><rect x="9" y="23" width="71" height="71" rx="13" fill="#63c5f1"/><path d="M20 47V39Q20 34 26 34H36" fill="none" stroke="#d1f4ff" stroke-width="6"/></svg><svg class="prop" aria-hidden="true" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="50" cy="93" rx="34" ry="5" fill="#78552930"/><rect x="9" y="12" width="82" height="82" rx="14" fill="#398ed0"/><rect x="9" y="12" width="82" height="72" rx="14" fill="#a7e7ff"/><path d="M77 26L88 17Q91 20 91 27V79Q91 91 77 94L70 89Z" fill="#398ed0"/><rect x="9" y="23" width="71" height="71" rx="13" fill="#63c5f1"/><path d="M20 47V39Q20 34 26 34H36" fill="none" stroke="#d1f4ff" stroke-width="6"/></svg><svg class="prop" aria-hidden="true" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="50" cy="93" rx="34" ry="5" fill="#78552930"/><rect x="9" y="12" width="82" height="82" rx="14" fill="#398ed0"/><rect x="9" y="12" width="82" height="72" rx="14" fill="#a7e7ff"/><path d="M77 26L88 17Q91 20 91 27V79Q91 91 77 94L70 89Z" fill="#398ed0"/><rect x="9" y="23" width="71" height="71" rx="13" fill="#63c5f1"/><path d="M20 47V39Q20 34 26 34H36" fill="none" stroke="#d1f4ff" stroke-width="6"/></svg><span class="b-box"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 100" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21 22 4H178L193 21Z" fill="#ffe2ad"/><rect x="5" y="17" width="190" height="76" rx="10" fill="#ca9155"/><path d="M12 26H188V84H12Z" fill="#d59c60"/><rect x="1" y="16" width="198" height="12" rx="5" fill="#f5c47e"/><path d="M18 36H46M162 75H175M19 65H28M167 50H181" stroke="#c58b50" stroke-width="4"/><rect x="74" y="33" width="52" height="47" rx="7" fill="#fff7df"/></svg><b>3</b></span></button><span>0</span></div><div class="b-cell" ><span>4</span><svg class="prop" aria-hidden="true" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="50" cy="93" rx="34" ry="5" fill="#78552930"/><rect x="9" y="12" width="82" height="82" rx="14" fill="#e87b26"/><rect x="9" y="12" width="82" height="72" rx="14" fill="#ffda65"/><path d="M77 26L88 17Q91 20 91 27V79Q91 91 77 94L70 89Z" fill="#e87b26"/><rect x="9" y="23" width="71" height="71" rx="13" fill="#ffb432"/><path d="M20 47V39Q20 34 26 34H36" fill="none" stroke="#ffebaa" stroke-width="6"/></svg><span>1</span></div><div class="b-cell" ><span>5</span><svg class="prop" aria-hidden="true" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="50" cy="93" rx="34" ry="5" fill="#78552930"/><rect x="9" y="12" width="82" height="82" rx="14" fill="#e87b26"/><rect x="9" y="12" width="82" height="72" rx="14" fill="#ffda65"/><path d="M77 26L88 17Q91 20 91 27V79Q91 91 77 94L70 89Z" fill="#e87b26"/><rect x="9" y="23" width="71" height="71" rx="13" fill="#ffb432"/><path d="M20 47V39Q20 34 26 34H36" fill="none" stroke="#ffebaa" stroke-width="6"/></svg><span>2</span></div><div class="b-cell" ><span>6</span><svg class="prop" aria-hidden="true" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="50" cy="93" rx="34" ry="5" fill="#78552930"/><rect x="9" y="12" width="82" height="82" rx="14" fill="#e87b26"/><rect x="9" y="12" width="82" height="72" rx="14" fill="#ffda65"/><path d="M77 26L88 17Q91 20 91 27V79Q91 91 77 94L70 89Z" fill="#e87b26"/><rect x="9" y="23" width="71" height="71" rx="13" fill="#ffb432"/><path d="M20 47V39Q20 34 26 34H36" fill="none" stroke="#ffebaa" stroke-width="6"/></svg><span>3</span></div><div class="b-cell" ><span>7</span><svg class="prop" aria-hidden="true" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="50" cy="93" rx="34" ry="5" fill="#78552930"/><rect x="9" y="12" width="82" height="82" rx="14" fill="#e87b26"/><rect x="9" y="12" width="82" height="72" rx="14" fill="#ffda65"/><path d="M77 26L88 17Q91 20 91 27V79Q91 91 77 94L70 89Z" fill="#e87b26"/><rect x="9" y="23" width="71" height="71" rx="13" fill="#ffb432"/><path d="M20 47V39Q20 34 26 34H36" fill="none" stroke="#ffebaa" stroke-width="6"/></svg><span>4</span></div><div class="b-cell" ><span>8</span><svg class="prop" aria-hidden="true" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="50" cy="93" rx="34" ry="5" fill="#78552930"/><rect x="9" y="12" width="82" height="82" rx="14" fill="#e87b26"/><rect x="9" y="12" width="82" height="72" rx="14" fill="#ffda65"/><path d="M77 26L88 17Q91 20 91 27V79Q91 91 77 94L70 89Z" fill="#e87b26"/><rect x="9" y="23" width="71" height="71" rx="13" fill="#ffb432"/><path d="M20 47V39Q20 34 26 34H36" fill="none" stroke="#ffebaa" stroke-width="6"/></svg><span>5</span></div><div class="b-cell" hidden><span>9</span><svg class="prop" aria-hidden="true" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="50" cy="93" rx="34" ry="5" fill="#78552930"/><rect x="9" y="12" width="82" height="82" rx="14" fill="#e87b26"/><rect x="9" y="12" width="82" height="72" rx="14" fill="#ffda65"/><path d="M77 26L88 17Q91 20 91 27V79Q91 91 77 94L70 89Z" fill="#e87b26"/><rect x="9" y="23" width="71" height="71" rx="13" fill="#ffb432"/><path d="M20 47V39Q20 34 26 34H36" fill="none" stroke="#ffebaa" stroke-width="6"/></svg><span>6</span></div></div></div><div aria-live="polite" class="b-readout">8 in all, 5 more than before.</div><div hidden class="b-line b-actions" data-ctrl><button type="button" class="b-action" data-btn="add" >Add one</button><button type="button" class="b-minor" data-btn="done" >Stop</button><button type="button" class="b-tiny" data-btn="again" >Reset</button></div></div>
+<figcaption>Tap the box to see the first three blocks. Changing the question leaves every block in place.</figcaption>
+</figure>
+<script>(()=>{const root=document.currentScript.previousElementSibling; const en=true; const L=(a,b)=>en?b:a;const $=x=>root.querySelector(x), all=x=>Array.from(root.querySelectorAll(x));const btn=n=>$('[data-btn="'+n+'"]');const on=(n,f)=>btn(n).addEventListener("click",f);const anim=(el,frames,d=320)=>{if(el.animate&&!matchMedia("(prefers-reduced-motion: reduce)").matches)el.animate(frames,{duration:d,easing:"ease-out"})};all("[data-ctrl]").forEach(x=>x.hidden=false);(function(){
+  let n=0,mode=0,done=false,closed=true
+  const cells=all('.b-cell'),lid=btn('cover'),say=$('.b-readout')
+  lid.disabled=false
+  function paint(){
+   root.dataset.task=mode?'reach':'add'
+   btn('first').setAttribute('aria-pressed',mode===0);btn('second').setAttribute('aria-pressed',mode===1)
+   cells.forEach((c,i)=>c.hidden=i>=n)
+   let t=mode?L('已经有 3 块。放够 8 块就停。','Start with 3. Stop at 8 in all.'):L('已经有 3 块。再放 5 块就停。','Start with 3. Stop after adding 5.')
+   if(n)t=L('现在有 '+(n+3)+' 块，新放了 '+n+' 块。',(3+n)+' in all, '+n+' added.')
+   if(done){
+    if(n===5)t=mode?L('一共 8 块，原有 3 块。新放了 5 块。','8 in all, 3 to start. You added 5.'):L('原有 3 块，新放 5 块。一共 8 块。','3 to start, 5 added. You have 8 in all.')
+    else if(n<5)t=mode?L('上面才数到 '+(3+n)+'，还没到 8。','The top row is at '+(3+n)+', short of 8.'):L('下面才数到 '+n+'，还没到 5。','The bottom row is at '+n+', short of 5.')
+    else t=mode?L('刚才上面数到 8，就可以停了。','You passed 8 on the top row.'):L('刚才下面数到 5，就可以停了。','You passed 5 on the bottom row.')
+   }
+   if(done&&n===5&&mode)t=closed?L('8 − 3 ＝ 5　露在外面的，就是新放的。','8 − 3 = 5. Only the new ones are showing.'):L('3 ＋ 5 ＝ 8　揭开盒子，就能看到全部。','3 + 5 = 8. Lift the box to see all of them.')
+   say.textContent=t;btn('add').disabled=n>=6||done&&n===5;btn('done').disabled=done||!n
+   root.classList.toggle('b-landed',done&&n===5)
+   btn('again').disabled=!n&&closed
+  }
+  on('cover',()=>{closed=!closed;lid.setAttribute('aria-pressed',closed);lid.setAttribute('aria-label',closed?L('揭开盒子','Lift the box'):L('盖住前 3 块','Cover 3 blocks'));paint()})
+  on("first",()=>{mode=0;paint()});on("second",()=>{mode=1;paint()})
+  on("add",()=>{n++;done=n>=6;paint();anim(cells[n-1].querySelector('svg'),[{transform:'translateY(-50%) scale(.85)',opacity:0},{transform:'translateY(4%)',offset:.73},{transform:'translateY(0)'}])})
+  on('done',()=>{done=true;paint()})
+  on('again',()=>{n=0;done=false;closed=true;lid.setAttribute('aria-pressed',true);lid.setAttribute('aria-label',L('揭开盒子','Lift the box'));paint()})
+  paint()
+ })()})();</script>
+
+<p>The top row keeps count of all the blocks on the table. The bottom row counts just the ones you’ve put down since you started. Stop when the bottom row gets to 5 and see where you’ve got to on the top row.</p>
+<p>Now let me rephrase the question.</p>
+<blockquote>
+<p>There are 3 blocks on the table. Keep putting down blocks until there are 8. How many did you just put down?</p>
+</blockquote>
+<p>If I took a video of my daughter doing each of these problems and turned off the sound, I doubt anyone could tell which was the addition problem and which was the subtraction problem. For that matter, even the numbers she says out loud could be exactly the same both times. Four, five, six, seven, eight.</p>
+<p>The first time, the 5 on the bottom tells her when to stop, and she reads off the 8 on top. The second time, the 8 on top tells her when to stop, and she reads off the 5 on the bottom.</p>
+<p>We often tell kids to add when they put things in and subtract when they take things out. She’s putting blocks on the table both times. How did the second one turn into a subtraction problem?</p>
+<p>If I were to write down what she actually did, in the order she did it, I’d be inclined to write 3 + □ = 8.</p>
+<p>Once she’s put down all 8, lift the box and we can see 8 blocks. Now put the box back exactly where it was. How many blocks can we still see?</p>
+<p>That’s a familiar subtraction problem. <strong>The 3 blocks I just covered up out of the 8 are precisely the 3 that were there to begin with, the ones she didn’t have to fetch.</strong> The ones still in sight are the ones she got from the basket.</p>
+<p>So if she counts on from 3 to 8 and has 5 fingers up by the time she’s done, I doubt I’m telling her anything particularly useful by reminding her that this is a subtraction problem. I might get a little further going the other way. I could point to those 5 fingers and show her that the 8 − 3 she’s been doing in her head all this time tells her exactly how many times she just put a block on the table.</p>
+<h2 id="how-many-more-birds-than-worms-are-there">How Many More Birds Than Worms Are There?</h2>
+<p>Reading up on this, I came across <a href="https://files.eric.ed.gov/fulltext/ED252410.pdf#page=22" rel="noopener">an experiment</a> that caught my interest.</p>
+<p>Show a child a picture of some birds and some worms. There are more birds than worms. How many more birds than worms are there?</p>
+<p>Or try asking it this way. Suppose the birds all race over to grab the worms. Each bird can get at most one. Once all the worms are gone, how many birds will have missed out?</p>
+<p>Hudson gave the children 8 problems of each kind and counted how many got at least 6 of the 8 right. Of the 28 first graders, 64% met that mark with the first wording. With the second, all 28 did. Among the 24 kindergartners, the figures were 25% and 96% respectively.<sup class="fn"><a href="#fn-1" id="fnref-1">1</a></sup></p>
+<p>Let’s use our old numbers, 8 and 3. Pick any 3 birds and give them a worm apiece.</p>
+<style>
+.b-birds .b-flock{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:.4cqw;margin:4.5cqw 0 .7em}
+.b-birds .b-choose{position:relative;padding:0 3%;min-width:0;width:100%;border-radius:18%;transition:background .24s,box-shadow .24s}
+.b-birds .b-choose:disabled{opacity:1}
+.b-birds .b-wingbody,.b-birds .b-wing{transform-box:fill-box;transform-origin:75% 45%}
+.b-birds .b-choose:nth-child(3n+1) .b-wingbody{transform:rotate(6deg)}
+.b-birds .b-choose:nth-child(4n) .b-wingbody{transform:rotate(-6deg)}
+.b-birds .b-choose:nth-child(even)>svg:first-child{transform:scaleX(-1)}
+.b-birds .b-choose:nth-child(even) .b-worm{left:-3%}
+.b-birds .b-choose:nth-child(even) .b-worm svg{transform:scaleX(-1) rotate(-13deg)}
+.b-birds .b-ground{display:flex;justify-content:center;align-items:center;gap:1em;min-height:39px;margin-bottom:1em;position:relative}
+.b-birds .b-ground:before{content:'';position:absolute;left:25%;right:25%;bottom:0;height:1px;background:var(--line)}
+.b-birds .b-ground>span{width:clamp(36px,8.25cqw,56px)}
+.b-birds .b-ground>span:nth-child(2){transform:scaleX(-1)}
+.b-birds .b-choose[aria-pressed=true]{background:var(--paper);box-shadow:inset 0 0 0 1px var(--line)}
+.b-birds.b-all-fed[data-view=more] .b-choose[aria-pressed=false]{background:var(--primary-soft)}
+.b-birds.b-all-fed .b-choose[aria-pressed=false]:after{content:'';position:absolute;height:3px;width:55%;bottom:-6%;left:22.5%;border-radius:4px;background:var(--primary)}
+@media(hover:hover){.b-birds .b-choose:hover:not(:disabled){box-shadow:0 0 0 1.5px var(--primary)}}
+@container(max-width:460px){.b-birds .b-flock{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 6px;margin:16px 4% 12px}
+.b-birds .b-head button{line-height:1.3;min-height:44px;padding-inline:.78em;font-size:13px}
+.b-birds .b-ground{margin-bottom:.55em}}
+@container(max-width:340px){.b-birds .b-flock{margin-inline:1%}.b-birds .b-head button{padding-inline:.55em}}
+</style>
+<figure class="ifig bFig b-birds" id="bonds-birds">
+<div class="b-panel"><div hidden class="b-line b-head" data-ctrl><div class="b-options"><button type="button" class="" data-btn="first" aria-pressed="true">How many more birds?</button><button type="button" class="" data-btn="second" aria-pressed="false">How many go hungry?</button></div></div><div class="b-flock"><button type="button" class="b-choose" data-btn="bird0" disabled aria-label="Bird 1" aria-pressed="false"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="48" cy="92" rx="34" ry="4.5" fill="#433531" opacity=".10"/>
+<path d="M39 75v15h7m10-15v15h7" fill="none" stroke="#c36b2a" stroke-width="5"/>
+<g class="b-wingbody">
+<path d="M30 43 6 35Q1 55 19 68" fill="#d68a19"/>
+<path d="M36 22Q23 -1 48 15Q64 -3 60 22" fill="#f3a026"/>
+<path d="M16 52C16 34 25 16 48 16S81 27 82 51Q84 84 50 84Q17 85 16 52" fill="#f6a42c"/>
+<path d="M17 46Q20 16 49 16C72 16 82 31 82 52Q80 79 49 78Q17 77 17 46" fill="#ffd14e"/>
+<path d="M41 71C42 52 69 47 79 59Q73 81 46 78Z" fill="#ffefb2"/>
+<path d="M78 42Q84 40 96 47Q94 51 78 55Z" fill="#f27336"/><path d="M78 42Q85 40 96 47H78Z" fill="#ff993a"/>
+<path class="b-wing" d="M48 51Q42 40 30 48L14 55Q22 73 39 65Q46 62 48 51" fill="#f09425"/>
+<path d="M31 58q5 2 9-3" fill="none" stroke="#ffb845" stroke-width="4"/>
+<ellipse cx="60" cy="39" rx="11" ry="13" fill="#fffef7"/>
+<g class="b-eye"><ellipse cx="63" cy="39" rx="6.4" ry="8" fill="#392d35"/><circle cx="65" cy="36" r="2.4" fill="white"/></g>
+<ellipse cx="50" cy="51" rx="6.5" ry="3.8" fill="#fc9270"/></g></svg><span hidden class="b-worm"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 62" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="48" cy="55" rx="39" ry="4" fill="#49906b" opacity=".16"/>
+<path d="M11 47C28 54 25 24 40 25S53 61 69 39L77 25" fill="none" stroke="#3c8e52" stroke-width="15"/>
+<path d="M11 43C28 50 25 20 40 21S53 57 69 35L77 21" fill="none" stroke="#92cc48" stroke-width="13"/>
+<circle cx="79" cy="18" r="15" fill="#92cc48"/><circle cx="84" cy="15" r="4.3" fill="#20393b"/><circle cx="85" cy="14" r="1.3" fill="white"/><circle cx="74" cy="22" r="3" fill="#ffad64"/>
+<path d="m38 18 4 1m11 15 5-2M20 39l2 2" stroke="#c4eb75" stroke-width="4"/></svg></span></button><button type="button" class="b-choose" data-btn="bird1" disabled aria-label="Bird 2" aria-pressed="false"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="48" cy="92" rx="34" ry="4.5" fill="#433531" opacity=".10"/>
+<path d="M39 75v15h7m10-15v15h7" fill="none" stroke="#c36b2a" stroke-width="5"/>
+<g class="b-wingbody">
+<path d="M30 43 6 35Q1 55 19 68" fill="#d68a19"/>
+<path d="M36 22Q23 -1 48 15Q64 -3 60 22" fill="#f3a026"/>
+<path d="M16 52C16 34 25 16 48 16S81 27 82 51Q84 84 50 84Q17 85 16 52" fill="#f6a42c"/>
+<path d="M17 46Q20 16 49 16C72 16 82 31 82 52Q80 79 49 78Q17 77 17 46" fill="#ffd14e"/>
+<path d="M41 71C42 52 69 47 79 59Q73 81 46 78Z" fill="#ffefb2"/>
+<path d="M78 42Q84 40 96 47Q94 51 78 55Z" fill="#f27336"/><path d="M78 42Q85 40 96 47H78Z" fill="#ff993a"/>
+<path class="b-wing" d="M48 51Q42 40 30 48L14 55Q22 73 39 65Q46 62 48 51" fill="#f09425"/>
+<path d="M31 58q5 2 9-3" fill="none" stroke="#ffb845" stroke-width="4"/>
+<ellipse cx="60" cy="39" rx="11" ry="13" fill="#fffef7"/>
+<g class="b-eye"><ellipse cx="63" cy="39" rx="6.4" ry="8" fill="#392d35"/><circle cx="65" cy="36" r="2.4" fill="white"/></g>
+<ellipse cx="50" cy="51" rx="6.5" ry="3.8" fill="#fc9270"/></g></svg><span hidden class="b-worm"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 62" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="48" cy="55" rx="39" ry="4" fill="#49906b" opacity=".16"/>
+<path d="M11 47C28 54 25 24 40 25S53 61 69 39L77 25" fill="none" stroke="#3c8e52" stroke-width="15"/>
+<path d="M11 43C28 50 25 20 40 21S53 57 69 35L77 21" fill="none" stroke="#92cc48" stroke-width="13"/>
+<circle cx="79" cy="18" r="15" fill="#92cc48"/><circle cx="84" cy="15" r="4.3" fill="#20393b"/><circle cx="85" cy="14" r="1.3" fill="white"/><circle cx="74" cy="22" r="3" fill="#ffad64"/>
+<path d="m38 18 4 1m11 15 5-2M20 39l2 2" stroke="#c4eb75" stroke-width="4"/></svg></span></button><button type="button" class="b-choose" data-btn="bird2" disabled aria-label="Bird 3" aria-pressed="false"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="48" cy="92" rx="34" ry="4.5" fill="#433531" opacity=".10"/>
+<path d="M39 75v15h7m10-15v15h7" fill="none" stroke="#c36b2a" stroke-width="5"/>
+<g class="b-wingbody">
+<path d="M30 43 6 35Q1 55 19 68" fill="#d68a19"/>
+<path d="M36 22Q23 -1 48 15Q64 -3 60 22" fill="#f3a026"/>
+<path d="M16 52C16 34 25 16 48 16S81 27 82 51Q84 84 50 84Q17 85 16 52" fill="#f6a42c"/>
+<path d="M17 46Q20 16 49 16C72 16 82 31 82 52Q80 79 49 78Q17 77 17 46" fill="#ffd14e"/>
+<path d="M41 71C42 52 69 47 79 59Q73 81 46 78Z" fill="#ffefb2"/>
+<path d="M78 42Q84 40 96 47Q94 51 78 55Z" fill="#f27336"/><path d="M78 42Q85 40 96 47H78Z" fill="#ff993a"/>
+<path class="b-wing" d="M48 51Q42 40 30 48L14 55Q22 73 39 65Q46 62 48 51" fill="#f09425"/>
+<path d="M31 58q5 2 9-3" fill="none" stroke="#ffb845" stroke-width="4"/>
+<ellipse cx="60" cy="39" rx="11" ry="13" fill="#fffef7"/>
+<g class="b-eye"><ellipse cx="63" cy="39" rx="6.4" ry="8" fill="#392d35"/><circle cx="65" cy="36" r="2.4" fill="white"/></g>
+<ellipse cx="50" cy="51" rx="6.5" ry="3.8" fill="#fc9270"/></g></svg><span hidden class="b-worm"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 62" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="48" cy="55" rx="39" ry="4" fill="#49906b" opacity=".16"/>
+<path d="M11 47C28 54 25 24 40 25S53 61 69 39L77 25" fill="none" stroke="#3c8e52" stroke-width="15"/>
+<path d="M11 43C28 50 25 20 40 21S53 57 69 35L77 21" fill="none" stroke="#92cc48" stroke-width="13"/>
+<circle cx="79" cy="18" r="15" fill="#92cc48"/><circle cx="84" cy="15" r="4.3" fill="#20393b"/><circle cx="85" cy="14" r="1.3" fill="white"/><circle cx="74" cy="22" r="3" fill="#ffad64"/>
+<path d="m38 18 4 1m11 15 5-2M20 39l2 2" stroke="#c4eb75" stroke-width="4"/></svg></span></button><button type="button" class="b-choose" data-btn="bird3" disabled aria-label="Bird 4" aria-pressed="false"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="48" cy="92" rx="34" ry="4.5" fill="#433531" opacity=".10"/>
+<path d="M39 75v15h7m10-15v15h7" fill="none" stroke="#c36b2a" stroke-width="5"/>
+<g class="b-wingbody">
+<path d="M30 43 6 35Q1 55 19 68" fill="#d68a19"/>
+<path d="M36 22Q23 -1 48 15Q64 -3 60 22" fill="#f3a026"/>
+<path d="M16 52C16 34 25 16 48 16S81 27 82 51Q84 84 50 84Q17 85 16 52" fill="#f6a42c"/>
+<path d="M17 46Q20 16 49 16C72 16 82 31 82 52Q80 79 49 78Q17 77 17 46" fill="#ffd14e"/>
+<path d="M41 71C42 52 69 47 79 59Q73 81 46 78Z" fill="#ffefb2"/>
+<path d="M78 42Q84 40 96 47Q94 51 78 55Z" fill="#f27336"/><path d="M78 42Q85 40 96 47H78Z" fill="#ff993a"/>
+<path class="b-wing" d="M48 51Q42 40 30 48L14 55Q22 73 39 65Q46 62 48 51" fill="#f09425"/>
+<path d="M31 58q5 2 9-3" fill="none" stroke="#ffb845" stroke-width="4"/>
+<ellipse cx="60" cy="39" rx="11" ry="13" fill="#fffef7"/>
+<g class="b-eye"><ellipse cx="63" cy="39" rx="6.4" ry="8" fill="#392d35"/><circle cx="65" cy="36" r="2.4" fill="white"/></g>
+<ellipse cx="50" cy="51" rx="6.5" ry="3.8" fill="#fc9270"/></g></svg><span hidden class="b-worm"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 62" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="48" cy="55" rx="39" ry="4" fill="#49906b" opacity=".16"/>
+<path d="M11 47C28 54 25 24 40 25S53 61 69 39L77 25" fill="none" stroke="#3c8e52" stroke-width="15"/>
+<path d="M11 43C28 50 25 20 40 21S53 57 69 35L77 21" fill="none" stroke="#92cc48" stroke-width="13"/>
+<circle cx="79" cy="18" r="15" fill="#92cc48"/><circle cx="84" cy="15" r="4.3" fill="#20393b"/><circle cx="85" cy="14" r="1.3" fill="white"/><circle cx="74" cy="22" r="3" fill="#ffad64"/>
+<path d="m38 18 4 1m11 15 5-2M20 39l2 2" stroke="#c4eb75" stroke-width="4"/></svg></span></button><button type="button" class="b-choose" data-btn="bird4" disabled aria-label="Bird 5" aria-pressed="false"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="48" cy="92" rx="34" ry="4.5" fill="#433531" opacity=".10"/>
+<path d="M39 75v15h7m10-15v15h7" fill="none" stroke="#c36b2a" stroke-width="5"/>
+<g class="b-wingbody">
+<path d="M30 43 6 35Q1 55 19 68" fill="#d68a19"/>
+<path d="M36 22Q23 -1 48 15Q64 -3 60 22" fill="#f3a026"/>
+<path d="M16 52C16 34 25 16 48 16S81 27 82 51Q84 84 50 84Q17 85 16 52" fill="#f6a42c"/>
+<path d="M17 46Q20 16 49 16C72 16 82 31 82 52Q80 79 49 78Q17 77 17 46" fill="#ffd14e"/>
+<path d="M41 71C42 52 69 47 79 59Q73 81 46 78Z" fill="#ffefb2"/>
+<path d="M78 42Q84 40 96 47Q94 51 78 55Z" fill="#f27336"/><path d="M78 42Q85 40 96 47H78Z" fill="#ff993a"/>
+<path class="b-wing" d="M48 51Q42 40 30 48L14 55Q22 73 39 65Q46 62 48 51" fill="#f09425"/>
+<path d="M31 58q5 2 9-3" fill="none" stroke="#ffb845" stroke-width="4"/>
+<ellipse cx="60" cy="39" rx="11" ry="13" fill="#fffef7"/>
+<g class="b-eye"><ellipse cx="63" cy="39" rx="6.4" ry="8" fill="#392d35"/><circle cx="65" cy="36" r="2.4" fill="white"/></g>
+<ellipse cx="50" cy="51" rx="6.5" ry="3.8" fill="#fc9270"/></g></svg><span hidden class="b-worm"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 62" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="48" cy="55" rx="39" ry="4" fill="#49906b" opacity=".16"/>
+<path d="M11 47C28 54 25 24 40 25S53 61 69 39L77 25" fill="none" stroke="#3c8e52" stroke-width="15"/>
+<path d="M11 43C28 50 25 20 40 21S53 57 69 35L77 21" fill="none" stroke="#92cc48" stroke-width="13"/>
+<circle cx="79" cy="18" r="15" fill="#92cc48"/><circle cx="84" cy="15" r="4.3" fill="#20393b"/><circle cx="85" cy="14" r="1.3" fill="white"/><circle cx="74" cy="22" r="3" fill="#ffad64"/>
+<path d="m38 18 4 1m11 15 5-2M20 39l2 2" stroke="#c4eb75" stroke-width="4"/></svg></span></button><button type="button" class="b-choose" data-btn="bird5" disabled aria-label="Bird 6" aria-pressed="false"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="48" cy="92" rx="34" ry="4.5" fill="#433531" opacity=".10"/>
+<path d="M39 75v15h7m10-15v15h7" fill="none" stroke="#c36b2a" stroke-width="5"/>
+<g class="b-wingbody">
+<path d="M30 43 6 35Q1 55 19 68" fill="#d68a19"/>
+<path d="M36 22Q23 -1 48 15Q64 -3 60 22" fill="#f3a026"/>
+<path d="M16 52C16 34 25 16 48 16S81 27 82 51Q84 84 50 84Q17 85 16 52" fill="#f6a42c"/>
+<path d="M17 46Q20 16 49 16C72 16 82 31 82 52Q80 79 49 78Q17 77 17 46" fill="#ffd14e"/>
+<path d="M41 71C42 52 69 47 79 59Q73 81 46 78Z" fill="#ffefb2"/>
+<path d="M78 42Q84 40 96 47Q94 51 78 55Z" fill="#f27336"/><path d="M78 42Q85 40 96 47H78Z" fill="#ff993a"/>
+<path class="b-wing" d="M48 51Q42 40 30 48L14 55Q22 73 39 65Q46 62 48 51" fill="#f09425"/>
+<path d="M31 58q5 2 9-3" fill="none" stroke="#ffb845" stroke-width="4"/>
+<ellipse cx="60" cy="39" rx="11" ry="13" fill="#fffef7"/>
+<g class="b-eye"><ellipse cx="63" cy="39" rx="6.4" ry="8" fill="#392d35"/><circle cx="65" cy="36" r="2.4" fill="white"/></g>
+<ellipse cx="50" cy="51" rx="6.5" ry="3.8" fill="#fc9270"/></g></svg><span hidden class="b-worm"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 62" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="48" cy="55" rx="39" ry="4" fill="#49906b" opacity=".16"/>
+<path d="M11 47C28 54 25 24 40 25S53 61 69 39L77 25" fill="none" stroke="#3c8e52" stroke-width="15"/>
+<path d="M11 43C28 50 25 20 40 21S53 57 69 35L77 21" fill="none" stroke="#92cc48" stroke-width="13"/>
+<circle cx="79" cy="18" r="15" fill="#92cc48"/><circle cx="84" cy="15" r="4.3" fill="#20393b"/><circle cx="85" cy="14" r="1.3" fill="white"/><circle cx="74" cy="22" r="3" fill="#ffad64"/>
+<path d="m38 18 4 1m11 15 5-2M20 39l2 2" stroke="#c4eb75" stroke-width="4"/></svg></span></button><button type="button" class="b-choose" data-btn="bird6" disabled aria-label="Bird 7" aria-pressed="false"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="48" cy="92" rx="34" ry="4.5" fill="#433531" opacity=".10"/>
+<path d="M39 75v15h7m10-15v15h7" fill="none" stroke="#c36b2a" stroke-width="5"/>
+<g class="b-wingbody">
+<path d="M30 43 6 35Q1 55 19 68" fill="#d68a19"/>
+<path d="M36 22Q23 -1 48 15Q64 -3 60 22" fill="#f3a026"/>
+<path d="M16 52C16 34 25 16 48 16S81 27 82 51Q84 84 50 84Q17 85 16 52" fill="#f6a42c"/>
+<path d="M17 46Q20 16 49 16C72 16 82 31 82 52Q80 79 49 78Q17 77 17 46" fill="#ffd14e"/>
+<path d="M41 71C42 52 69 47 79 59Q73 81 46 78Z" fill="#ffefb2"/>
+<path d="M78 42Q84 40 96 47Q94 51 78 55Z" fill="#f27336"/><path d="M78 42Q85 40 96 47H78Z" fill="#ff993a"/>
+<path class="b-wing" d="M48 51Q42 40 30 48L14 55Q22 73 39 65Q46 62 48 51" fill="#f09425"/>
+<path d="M31 58q5 2 9-3" fill="none" stroke="#ffb845" stroke-width="4"/>
+<ellipse cx="60" cy="39" rx="11" ry="13" fill="#fffef7"/>
+<g class="b-eye"><ellipse cx="63" cy="39" rx="6.4" ry="8" fill="#392d35"/><circle cx="65" cy="36" r="2.4" fill="white"/></g>
+<ellipse cx="50" cy="51" rx="6.5" ry="3.8" fill="#fc9270"/></g></svg><span hidden class="b-worm"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 62" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="48" cy="55" rx="39" ry="4" fill="#49906b" opacity=".16"/>
+<path d="M11 47C28 54 25 24 40 25S53 61 69 39L77 25" fill="none" stroke="#3c8e52" stroke-width="15"/>
+<path d="M11 43C28 50 25 20 40 21S53 57 69 35L77 21" fill="none" stroke="#92cc48" stroke-width="13"/>
+<circle cx="79" cy="18" r="15" fill="#92cc48"/><circle cx="84" cy="15" r="4.3" fill="#20393b"/><circle cx="85" cy="14" r="1.3" fill="white"/><circle cx="74" cy="22" r="3" fill="#ffad64"/>
+<path d="m38 18 4 1m11 15 5-2M20 39l2 2" stroke="#c4eb75" stroke-width="4"/></svg></span></button><button type="button" class="b-choose" data-btn="bird7" disabled aria-label="Bird 8" aria-pressed="false"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="48" cy="92" rx="34" ry="4.5" fill="#433531" opacity=".10"/>
+<path d="M39 75v15h7m10-15v15h7" fill="none" stroke="#c36b2a" stroke-width="5"/>
+<g class="b-wingbody">
+<path d="M30 43 6 35Q1 55 19 68" fill="#d68a19"/>
+<path d="M36 22Q23 -1 48 15Q64 -3 60 22" fill="#f3a026"/>
+<path d="M16 52C16 34 25 16 48 16S81 27 82 51Q84 84 50 84Q17 85 16 52" fill="#f6a42c"/>
+<path d="M17 46Q20 16 49 16C72 16 82 31 82 52Q80 79 49 78Q17 77 17 46" fill="#ffd14e"/>
+<path d="M41 71C42 52 69 47 79 59Q73 81 46 78Z" fill="#ffefb2"/>
+<path d="M78 42Q84 40 96 47Q94 51 78 55Z" fill="#f27336"/><path d="M78 42Q85 40 96 47H78Z" fill="#ff993a"/>
+<path class="b-wing" d="M48 51Q42 40 30 48L14 55Q22 73 39 65Q46 62 48 51" fill="#f09425"/>
+<path d="M31 58q5 2 9-3" fill="none" stroke="#ffb845" stroke-width="4"/>
+<ellipse cx="60" cy="39" rx="11" ry="13" fill="#fffef7"/>
+<g class="b-eye"><ellipse cx="63" cy="39" rx="6.4" ry="8" fill="#392d35"/><circle cx="65" cy="36" r="2.4" fill="white"/></g>
+<ellipse cx="50" cy="51" rx="6.5" ry="3.8" fill="#fc9270"/></g></svg><span hidden class="b-worm"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 62" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="48" cy="55" rx="39" ry="4" fill="#49906b" opacity=".16"/>
+<path d="M11 47C28 54 25 24 40 25S53 61 69 39L77 25" fill="none" stroke="#3c8e52" stroke-width="15"/>
+<path d="M11 43C28 50 25 20 40 21S53 57 69 35L77 21" fill="none" stroke="#92cc48" stroke-width="13"/>
+<circle cx="79" cy="18" r="15" fill="#92cc48"/><circle cx="84" cy="15" r="4.3" fill="#20393b"/><circle cx="85" cy="14" r="1.3" fill="white"/><circle cx="74" cy="22" r="3" fill="#ffad64"/>
+<path d="m38 18 4 1m11 15 5-2M20 39l2 2" stroke="#c4eb75" stroke-width="4"/></svg></span></button></div><div class="b-ground"><span><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 62" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="48" cy="55" rx="39" ry="4" fill="#49906b" opacity=".16"/>
+<path d="M11 47C28 54 25 24 40 25S53 61 69 39L77 25" fill="none" stroke="#3c8e52" stroke-width="15"/>
+<path d="M11 43C28 50 25 20 40 21S53 57 69 35L77 21" fill="none" stroke="#92cc48" stroke-width="13"/>
+<circle cx="79" cy="18" r="15" fill="#92cc48"/><circle cx="84" cy="15" r="4.3" fill="#20393b"/><circle cx="85" cy="14" r="1.3" fill="white"/><circle cx="74" cy="22" r="3" fill="#ffad64"/>
+<path d="m38 18 4 1m11 15 5-2M20 39l2 2" stroke="#c4eb75" stroke-width="4"/></svg></span><span><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 62" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="48" cy="55" rx="39" ry="4" fill="#49906b" opacity=".16"/>
+<path d="M11 47C28 54 25 24 40 25S53 61 69 39L77 25" fill="none" stroke="#3c8e52" stroke-width="15"/>
+<path d="M11 43C28 50 25 20 40 21S53 57 69 35L77 21" fill="none" stroke="#92cc48" stroke-width="13"/>
+<circle cx="79" cy="18" r="15" fill="#92cc48"/><circle cx="84" cy="15" r="4.3" fill="#20393b"/><circle cx="85" cy="14" r="1.3" fill="white"/><circle cx="74" cy="22" r="3" fill="#ffad64"/>
+<path d="m38 18 4 1m11 15 5-2M20 39l2 2" stroke="#c4eb75" stroke-width="4"/></svg></span><span><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 62" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="48" cy="55" rx="39" ry="4" fill="#49906b" opacity=".16"/>
+<path d="M11 47C28 54 25 24 40 25S53 61 69 39L77 25" fill="none" stroke="#3c8e52" stroke-width="15"/>
+<path d="M11 43C28 50 25 20 40 21S53 57 69 35L77 21" fill="none" stroke="#92cc48" stroke-width="13"/>
+<circle cx="79" cy="18" r="15" fill="#92cc48"/><circle cx="84" cy="15" r="4.3" fill="#20393b"/><circle cx="85" cy="14" r="1.3" fill="white"/><circle cx="74" cy="22" r="3" fill="#ffad64"/>
+<path d="m38 18 4 1m11 15 5-2M20 39l2 2" stroke="#c4eb75" stroke-width="4"/></svg></span></div><div class="b-readout" aria-live="polite">8 birds, 3 worms.</div><div hidden class="b-line b-actions" data-ctrl><button type="button" class="b-minor" data-btn="swap" >Pick three others</button><button type="button" class="b-tiny" data-btn="again" >Reset</button></div></div>
+<figcaption>Tap any three birds to give each a worm. Tap again to take it back.</figcaption>
+</figure>
+<script>(()=>{const root=document.currentScript.previousElementSibling; const en=true; const L=(a,b)=>en?b:a;const $=x=>root.querySelector(x), all=x=>Array.from(root.querySelectorAll(x));const btn=n=>$('[data-btn="'+n+'"]');const on=(n,f)=>btn(n).addEventListener("click",f);const anim=(el,frames,d=320)=>{if(el.animate&&!matchMedia("(prefers-reduced-motion: reduce)").matches)el.animate(frames,{duration:d,easing:"ease-out"})};all("[data-ctrl]").forEach(x=>x.hidden=false);(function(){
+  const flock=all(".b-choose"),ground=all(".b-ground span"),read=$('.b-readout')
+  let fed=[],q=0
+  function paint(){
+   const n=fed.length
+   root.dataset.view=q?'hungry':'more'
+   root.classList.toggle('b-all-fed',n===3)
+   btn("swap").disabled=n!==3
+   btn("again").disabled=n===0
+   btn("first").setAttribute("aria-pressed",q===0);btn("second").setAttribute("aria-pressed",q===1)
+   flock.forEach((p,k)=>{
+    p.disabled=false
+    const yes=fed.includes(k)
+    p.setAttribute("aria-pressed",yes)
+    p.querySelector(".b-worm").hidden=!yes
+   })
+   ground.forEach((x,i)=>x.style.visibility=i>=3-n?'hidden':'visible')
+   read.textContent=n===3?(q?L('3 只鸟吃到了，5 只鸟没吃到。','3 birds got a worm. 5 went hungry.'):L('有 5 只鸟配不上虫子。鸟比虫子多 5 只。','5 birds have no match. There are 5 more birds than worms.')):n===0?(q?L('每只鸟最多一条，3 条都分完。','Give out all 3 worms, one per bird.'):L('8 只鸟，3 条虫子。点小鸟分一分。','8 birds, 3 worms. Tap a bird to feed it.')):L('分了 '+n+' 条，还剩 '+(3-n)+' 条。',n+' given out, '+(3-n)+' left.')
+  }
+  function hop(k,rect){
+   const p=flock[k],w=p.querySelector('.b-worm')
+   if(rect&&!w.hidden){
+    const r=w.getBoundingClientRect()
+    anim(w,[{transform:'translate('+(rect.left-r.left)+'px,'+(rect.top-r.top)+'px) scale(1.22)'},{transform:'translate(0,0)'}],330)
+   }
+   anim(p.querySelector('.b-wingbody'),[{transform:'translateY(0)'},{transform:'translateY(-8px) rotate(-6deg)'},{transform:'translateY(0)'}])
+   anim(p.querySelector('.b-wing'),[{transform:'rotate(0)'},{transform:'rotate(45deg)'},{transform:'rotate(0)'}])
+  }
+  flock.forEach((p,k)=>p.addEventListener('click',()=>{
+   const ix=fed.indexOf(k)
+   const rect=ground[2-fed.length]?.getBoundingClientRect()
+   if(ix>=0)fed.splice(ix,1)
+   else if(fed.length<3)fed.push(k)
+   else fed=[fed[1],fed[2],k]
+   paint();hop(k,ix===-1&&rect)
+  }))
+  on('first',()=>{q=0;paint()})
+  on('second',()=>{q=1;paint()})
+  on('again',()=>{fed=[];paint()})
+  on('swap',()=>{
+   const prev=fed.map(k=>flock[k].querySelector('.b-worm').getBoundingClientRect())
+   let k=fed[2];const next=[]
+   for(let i=0;i<8&&next.length<3;i++){k=(k+3)%8;if(!fed.includes(k))next.push(k)}
+   fed=next;paint();fed.forEach((x,j)=>hop(x,prev[j]))
+  })
+  paint()
+ })()})();</script>
+
+<p>What I like about this example is that if a child asked me which birds were the extra ones, I’d be hard pressed to answer. The last 5 in line? Says who?</p>
+<p>Once the birds have scrambled for the 3 worms, it’s perfectly obvious which ones didn’t get one.</p>
+<p>Try handing out the worms again. A bird that missed out last time might get one this time. The number of birds that go without a worm, though, never changes.</p>
+<p><strong>To know which birds won’t get a worm, I have to wait until the scramble is over. To know how many won’t get one, I don’t even have to wait for it to start.</strong></p>
+<p>Well, there’s one answer to my original question about what subtraction is good for.</p>
+<p>Of course, a child could just draw a line from each worm to a bird and count the birds with no line. Even if she got all 8 problems right, I’d have no grounds for saying she’d done 8 subtractions.</p>
+<h2 id="what-exactly-am-i-subtracting-from-8">What Exactly Am I Subtracting from 8?</h2>
+<p>On second thought, there’s something else here that bothers me.</p>
+<p>Eight birds, 3 worms, 8 − 3 = 5. If my daughter added 8 birds and 3 worms and told me we had 11 birds, I’d want to know when she started counting worms as birds.</p>
+<p>And here I am subtracting 3 worms from 8 birds. How come I get to do that?</p>
+<p>It makes more sense if I put back the step I left out. There are 3 worms. Each bird gets at most one. Once all 3 worms are accounted for, exactly 3 birds have a worm. Those 3 birds are what I’m subtracting from the 8 birds.</p>
+<p>The old standby for teaching subtraction when I was little went something like this. You have 8 apples and eat 3. How many do you have left? Put that alongside the other two problems and tap the 3 in the equation. What are we subtracting each time?</p>
+<style>
+.b-relations{--from:0%;--w:37.5%}
+.b-relations .b-hint{font-size:14px;color:var(--muted)}
+.b-relations .b-eq{font-size:clamp(22px,4.4cqw,31px);margin:.4em 0 .66em;gap:.5em;line-height:1}
+.b-relations .b-num{font-size:inherit;background:var(--paper);border-radius:13px;color:var(--primary);width:2em;height:1.9em}
+.b-relations .b-num:disabled{opacity:1}
+.b-relations .b-num[aria-pressed=true]{background:var(--primary);color:var(--paper)}
+.b-relations .b-rows{display:grid;gap:10px}
+.b-relations .b-band{display:flex;align-items:center;background:var(--paper);border-radius:11px;padding:1.7cqw}
+.b-relations .b-title{display:flex;flex-direction:column;align-items:flex-start;gap:.3em;text-align:left;font-size:clamp(14px,2.55cqw,17px);font-weight:610;line-height:1.35;width:29%;padding:0 .5em;color:var(--primary)}
+.b-relations .b-title>span:first-child{font-size:.86em;color:var(--muted);font-weight:460}
+.b-relations .b-units{flex:1;position:relative;display:grid;grid-template-columns:repeat(8,1fr);isolation:isolate;padding:5px 0}
+.b-relations .b-units:before{content:'';position:absolute;inset:0 auto 0 var(--from);width:var(--w);background:var(--primary-soft);border-radius:8px;box-shadow:inset 0 0 0 1.25px var(--primary);z-index:-1;transition:left .33s ease,width .33s ease}
+.b-relations .b-pic{transition:opacity .2s;display:flex;align-items:center}
+.b-relations[data-n="8"]{--w:100%}
+.b-relations[data-n="5"]{--from:37.5%;--w:62.5%}
+.b-relations[data-n="5"] .b-pic:nth-child(-n+3),.b-relations[data-n="3"] .b-pic:nth-child(n+4){opacity:.53}
+.b-relations .b-reading{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.b-relations .b-band:last-child .b-pic>svg{width:91%}
+.b-relations .b-worm{width:43%;left:52%}
+@container(max-width:545px){
+.b-relations .b-band{display:block;padding:.65em}
+.b-relations .b-title{flex-direction:row;justify-content:space-between;align-items:center;width:auto;margin:0 .06em 7px;padding:0}
+.b-relations .b-title>span:first-child{font-size:13px}
+.b-relations .b-eq{margin:.44em 0 .68em}
+}
+</style>
+<figure class="ifig bFig b-relations" id="bonds-relations">
+<div class="b-panel"><div class="b-hint">Tap a number in the equation</div><div class="b-line b-eq"><button type="button" class="b-num" data-btn="num8" disabled aria-pressed="false">8</button><span>−</span><button type="button" class="b-num" data-btn="num3" disabled aria-pressed="true">3</button><span>=</span><button type="button" class="b-num" data-btn="num5" disabled aria-pressed="false">5</button></div><div class="b-rows"><div class="b-band"><div class="b-title"><span>Apples</span><span class="b-here">3 apples eaten</span></div><div class="b-units" aria-hidden="true"><span class="b-pic"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="50" cy="93" rx="23" ry="4" fill="#473433" opacity=".14"/><path d="M49 29Q48 12 61 7" stroke="#864936" stroke-width="6" fill="none"/>
+<path d="M51 21Q31 -1 22 12Q29 30 51 21" fill="#67b756"/><path d="M29 35Q49 56 28 79H74Q52 56 72 35" fill="#ffe6ae" stroke="#e7ae67" stroke-width="3"/>
+<path d="M23 37C19 25 32 19 46 24Q50 26 55 24C72 18 82 28 77 37Q72 41 63 36Q53 42 46 36Q37 42 32 36L23 37M23 76Q32 69 44 75Q50 67 60 75Q68 71 76 76Q76 93 56 91Q50 90 45 91Q25 93 23 76" fill="#ec5354"/>
+<ellipse cx="49" cy="55" rx="3" ry="5.5" fill="#8d4632"/></svg></span><span class="b-pic"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="50" cy="93" rx="23" ry="4" fill="#473433" opacity=".14"/><path d="M49 29Q48 12 61 7" stroke="#864936" stroke-width="6" fill="none"/>
+<path d="M51 21Q31 -1 22 12Q29 30 51 21" fill="#67b756"/><path d="M29 35Q49 56 28 79H74Q52 56 72 35" fill="#ffe6ae" stroke="#e7ae67" stroke-width="3"/>
+<path d="M23 37C19 25 32 19 46 24Q50 26 55 24C72 18 82 28 77 37Q72 41 63 36Q53 42 46 36Q37 42 32 36L23 37M23 76Q32 69 44 75Q50 67 60 75Q68 71 76 76Q76 93 56 91Q50 90 45 91Q25 93 23 76" fill="#ec5354"/>
+<ellipse cx="49" cy="55" rx="3" ry="5.5" fill="#8d4632"/></svg></span><span class="b-pic"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="50" cy="93" rx="23" ry="4" fill="#473433" opacity=".14"/><path d="M49 29Q48 12 61 7" stroke="#864936" stroke-width="6" fill="none"/>
+<path d="M51 21Q31 -1 22 12Q29 30 51 21" fill="#67b756"/><path d="M29 35Q49 56 28 79H74Q52 56 72 35" fill="#ffe6ae" stroke="#e7ae67" stroke-width="3"/>
+<path d="M23 37C19 25 32 19 46 24Q50 26 55 24C72 18 82 28 77 37Q72 41 63 36Q53 42 46 36Q37 42 32 36L23 37M23 76Q32 69 44 75Q50 67 60 75Q68 71 76 76Q76 93 56 91Q50 90 45 91Q25 93 23 76" fill="#ec5354"/>
+<ellipse cx="49" cy="55" rx="3" ry="5.5" fill="#8d4632"/></svg></span><span class="b-pic"><svg class="prop" aria-hidden="true" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="50" cy="93" rx="34" ry="5" fill="#78552930"/><path d="M51 27Q55 3 80 8Q77 30 51 27" fill="#54b737"/><path d="M51 27Q55 3 80 8Q68 11 51 27" fill="#90d943"/><path d="M50 40Q52 20 41 12" fill="none" stroke="#8e4c32" stroke-width="7"/><path d="M50 33C29 21 8 32 9 54C10 76 24 101 43 92Q50 89 57 92C77 102 91 74 91 52C91 31 69 22 50 33" fill="#d83a50"/><path d="M50 33C28 21 9 32 9 53C10 71 22 89 41 86Q49 84 58 86C76 89 85 64 83 45Q79 20 50 33" fill="#fa5356"/><path d="M23 52Q24 42 33 40" fill="none" stroke="#ffb6a1" stroke-width="7"/></svg></span><span class="b-pic"><svg class="prop" aria-hidden="true" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="50" cy="93" rx="34" ry="5" fill="#78552930"/><path d="M51 27Q55 3 80 8Q77 30 51 27" fill="#54b737"/><path d="M51 27Q55 3 80 8Q68 11 51 27" fill="#90d943"/><path d="M50 40Q52 20 41 12" fill="none" stroke="#8e4c32" stroke-width="7"/><path d="M50 33C29 21 8 32 9 54C10 76 24 101 43 92Q50 89 57 92C77 102 91 74 91 52C91 31 69 22 50 33" fill="#d83a50"/><path d="M50 33C28 21 9 32 9 53C10 71 22 89 41 86Q49 84 58 86C76 89 85 64 83 45Q79 20 50 33" fill="#fa5356"/><path d="M23 52Q24 42 33 40" fill="none" stroke="#ffb6a1" stroke-width="7"/></svg></span><span class="b-pic"><svg class="prop" aria-hidden="true" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="50" cy="93" rx="34" ry="5" fill="#78552930"/><path d="M51 27Q55 3 80 8Q77 30 51 27" fill="#54b737"/><path d="M51 27Q55 3 80 8Q68 11 51 27" fill="#90d943"/><path d="M50 40Q52 20 41 12" fill="none" stroke="#8e4c32" stroke-width="7"/><path d="M50 33C29 21 8 32 9 54C10 76 24 101 43 92Q50 89 57 92C77 102 91 74 91 52C91 31 69 22 50 33" fill="#d83a50"/><path d="M50 33C28 21 9 32 9 53C10 71 22 89 41 86Q49 84 58 86C76 89 85 64 83 45Q79 20 50 33" fill="#fa5356"/><path d="M23 52Q24 42 33 40" fill="none" stroke="#ffb6a1" stroke-width="7"/></svg></span><span class="b-pic"><svg class="prop" aria-hidden="true" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="50" cy="93" rx="34" ry="5" fill="#78552930"/><path d="M51 27Q55 3 80 8Q77 30 51 27" fill="#54b737"/><path d="M51 27Q55 3 80 8Q68 11 51 27" fill="#90d943"/><path d="M50 40Q52 20 41 12" fill="none" stroke="#8e4c32" stroke-width="7"/><path d="M50 33C29 21 8 32 9 54C10 76 24 101 43 92Q50 89 57 92C77 102 91 74 91 52C91 31 69 22 50 33" fill="#d83a50"/><path d="M50 33C28 21 9 32 9 53C10 71 22 89 41 86Q49 84 58 86C76 89 85 64 83 45Q79 20 50 33" fill="#fa5356"/><path d="M23 52Q24 42 33 40" fill="none" stroke="#ffb6a1" stroke-width="7"/></svg></span><span class="b-pic"><svg class="prop" aria-hidden="true" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="50" cy="93" rx="34" ry="5" fill="#78552930"/><path d="M51 27Q55 3 80 8Q77 30 51 27" fill="#54b737"/><path d="M51 27Q55 3 80 8Q68 11 51 27" fill="#90d943"/><path d="M50 40Q52 20 41 12" fill="none" stroke="#8e4c32" stroke-width="7"/><path d="M50 33C29 21 8 32 9 54C10 76 24 101 43 92Q50 89 57 92C77 102 91 74 91 52C91 31 69 22 50 33" fill="#d83a50"/><path d="M50 33C28 21 9 32 9 53C10 71 22 89 41 86Q49 84 58 86C76 89 85 64 83 45Q79 20 50 33" fill="#fa5356"/><path d="M23 52Q24 42 33 40" fill="none" stroke="#ffb6a1" stroke-width="7"/></svg></span></div></div><div class="b-band"><div class="b-title"><span>Blocks</span><span class="b-here">3 blocks to start</span></div><div class="b-units" aria-hidden="true"><span class="b-pic"><svg class="prop" aria-hidden="true" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="50" cy="93" rx="34" ry="5" fill="#78552930"/><rect x="9" y="12" width="82" height="82" rx="14" fill="#398ed0"/><rect x="9" y="12" width="82" height="72" rx="14" fill="#a7e7ff"/><path d="M77 26L88 17Q91 20 91 27V79Q91 91 77 94L70 89Z" fill="#398ed0"/><rect x="9" y="23" width="71" height="71" rx="13" fill="#63c5f1"/><path d="M20 47V39Q20 34 26 34H36" fill="none" stroke="#d1f4ff" stroke-width="6"/></svg></span><span class="b-pic"><svg class="prop" aria-hidden="true" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="50" cy="93" rx="34" ry="5" fill="#78552930"/><rect x="9" y="12" width="82" height="82" rx="14" fill="#398ed0"/><rect x="9" y="12" width="82" height="72" rx="14" fill="#a7e7ff"/><path d="M77 26L88 17Q91 20 91 27V79Q91 91 77 94L70 89Z" fill="#398ed0"/><rect x="9" y="23" width="71" height="71" rx="13" fill="#63c5f1"/><path d="M20 47V39Q20 34 26 34H36" fill="none" stroke="#d1f4ff" stroke-width="6"/></svg></span><span class="b-pic"><svg class="prop" aria-hidden="true" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="50" cy="93" rx="34" ry="5" fill="#78552930"/><rect x="9" y="12" width="82" height="82" rx="14" fill="#398ed0"/><rect x="9" y="12" width="82" height="72" rx="14" fill="#a7e7ff"/><path d="M77 26L88 17Q91 20 91 27V79Q91 91 77 94L70 89Z" fill="#398ed0"/><rect x="9" y="23" width="71" height="71" rx="13" fill="#63c5f1"/><path d="M20 47V39Q20 34 26 34H36" fill="none" stroke="#d1f4ff" stroke-width="6"/></svg></span><span class="b-pic"><svg class="prop" aria-hidden="true" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="50" cy="93" rx="34" ry="5" fill="#78552930"/><rect x="9" y="12" width="82" height="82" rx="14" fill="#e87b26"/><rect x="9" y="12" width="82" height="72" rx="14" fill="#ffda65"/><path d="M77 26L88 17Q91 20 91 27V79Q91 91 77 94L70 89Z" fill="#e87b26"/><rect x="9" y="23" width="71" height="71" rx="13" fill="#ffb432"/><path d="M20 47V39Q20 34 26 34H36" fill="none" stroke="#ffebaa" stroke-width="6"/></svg></span><span class="b-pic"><svg class="prop" aria-hidden="true" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="50" cy="93" rx="34" ry="5" fill="#78552930"/><rect x="9" y="12" width="82" height="82" rx="14" fill="#e87b26"/><rect x="9" y="12" width="82" height="72" rx="14" fill="#ffda65"/><path d="M77 26L88 17Q91 20 91 27V79Q91 91 77 94L70 89Z" fill="#e87b26"/><rect x="9" y="23" width="71" height="71" rx="13" fill="#ffb432"/><path d="M20 47V39Q20 34 26 34H36" fill="none" stroke="#ffebaa" stroke-width="6"/></svg></span><span class="b-pic"><svg class="prop" aria-hidden="true" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="50" cy="93" rx="34" ry="5" fill="#78552930"/><rect x="9" y="12" width="82" height="82" rx="14" fill="#e87b26"/><rect x="9" y="12" width="82" height="72" rx="14" fill="#ffda65"/><path d="M77 26L88 17Q91 20 91 27V79Q91 91 77 94L70 89Z" fill="#e87b26"/><rect x="9" y="23" width="71" height="71" rx="13" fill="#ffb432"/><path d="M20 47V39Q20 34 26 34H36" fill="none" stroke="#ffebaa" stroke-width="6"/></svg></span><span class="b-pic"><svg class="prop" aria-hidden="true" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="50" cy="93" rx="34" ry="5" fill="#78552930"/><rect x="9" y="12" width="82" height="82" rx="14" fill="#e87b26"/><rect x="9" y="12" width="82" height="72" rx="14" fill="#ffda65"/><path d="M77 26L88 17Q91 20 91 27V79Q91 91 77 94L70 89Z" fill="#e87b26"/><rect x="9" y="23" width="71" height="71" rx="13" fill="#ffb432"/><path d="M20 47V39Q20 34 26 34H36" fill="none" stroke="#ffebaa" stroke-width="6"/></svg></span><span class="b-pic"><svg class="prop" aria-hidden="true" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="50" cy="93" rx="34" ry="5" fill="#78552930"/><rect x="9" y="12" width="82" height="82" rx="14" fill="#e87b26"/><rect x="9" y="12" width="82" height="72" rx="14" fill="#ffda65"/><path d="M77 26L88 17Q91 20 91 27V79Q91 91 77 94L70 89Z" fill="#e87b26"/><rect x="9" y="23" width="71" height="71" rx="13" fill="#ffb432"/><path d="M20 47V39Q20 34 26 34H36" fill="none" stroke="#ffebaa" stroke-width="6"/></svg></span></div></div><div class="b-band"><div class="b-title"><span>Birds</span><span class="b-here">3 birds that got worms</span></div><div class="b-units" aria-hidden="true"><span class="b-pic"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="48" cy="92" rx="34" ry="4.5" fill="#433531" opacity=".10"/>
+<path d="M39 75v15h7m10-15v15h7" fill="none" stroke="#c36b2a" stroke-width="5"/>
+<g class="b-wingbody">
+<path d="M30 43 6 35Q1 55 19 68" fill="#d68a19"/>
+<path d="M36 22Q23 -1 48 15Q64 -3 60 22" fill="#f3a026"/>
+<path d="M16 52C16 34 25 16 48 16S81 27 82 51Q84 84 50 84Q17 85 16 52" fill="#f6a42c"/>
+<path d="M17 46Q20 16 49 16C72 16 82 31 82 52Q80 79 49 78Q17 77 17 46" fill="#ffd14e"/>
+<path d="M41 71C42 52 69 47 79 59Q73 81 46 78Z" fill="#ffefb2"/>
+<path d="M78 42Q84 40 96 47Q94 51 78 55Z" fill="#f27336"/><path d="M78 42Q85 40 96 47H78Z" fill="#ff993a"/>
+<path class="b-wing" d="M48 51Q42 40 30 48L14 55Q22 73 39 65Q46 62 48 51" fill="#f09425"/>
+<path d="M31 58q5 2 9-3" fill="none" stroke="#ffb845" stroke-width="4"/>
+<ellipse cx="60" cy="39" rx="11" ry="13" fill="#fffef7"/>
+<g class="b-eye"><ellipse cx="63" cy="39" rx="6.4" ry="8" fill="#392d35"/><circle cx="65" cy="36" r="2.4" fill="white"/></g>
+<ellipse cx="50" cy="51" rx="6.5" ry="3.8" fill="#fc9270"/></g></svg><span class="b-worm"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 62" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="48" cy="55" rx="39" ry="4" fill="#49906b" opacity=".16"/>
+<path d="M11 47C28 54 25 24 40 25S53 61 69 39L77 25" fill="none" stroke="#3c8e52" stroke-width="15"/>
+<path d="M11 43C28 50 25 20 40 21S53 57 69 35L77 21" fill="none" stroke="#92cc48" stroke-width="13"/>
+<circle cx="79" cy="18" r="15" fill="#92cc48"/><circle cx="84" cy="15" r="4.3" fill="#20393b"/><circle cx="85" cy="14" r="1.3" fill="white"/><circle cx="74" cy="22" r="3" fill="#ffad64"/>
+<path d="m38 18 4 1m11 15 5-2M20 39l2 2" stroke="#c4eb75" stroke-width="4"/></svg></span></span><span class="b-pic"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="48" cy="92" rx="34" ry="4.5" fill="#433531" opacity=".10"/>
+<path d="M39 75v15h7m10-15v15h7" fill="none" stroke="#c36b2a" stroke-width="5"/>
+<g class="b-wingbody">
+<path d="M30 43 6 35Q1 55 19 68" fill="#d68a19"/>
+<path d="M36 22Q23 -1 48 15Q64 -3 60 22" fill="#f3a026"/>
+<path d="M16 52C16 34 25 16 48 16S81 27 82 51Q84 84 50 84Q17 85 16 52" fill="#f6a42c"/>
+<path d="M17 46Q20 16 49 16C72 16 82 31 82 52Q80 79 49 78Q17 77 17 46" fill="#ffd14e"/>
+<path d="M41 71C42 52 69 47 79 59Q73 81 46 78Z" fill="#ffefb2"/>
+<path d="M78 42Q84 40 96 47Q94 51 78 55Z" fill="#f27336"/><path d="M78 42Q85 40 96 47H78Z" fill="#ff993a"/>
+<path class="b-wing" d="M48 51Q42 40 30 48L14 55Q22 73 39 65Q46 62 48 51" fill="#f09425"/>
+<path d="M31 58q5 2 9-3" fill="none" stroke="#ffb845" stroke-width="4"/>
+<ellipse cx="60" cy="39" rx="11" ry="13" fill="#fffef7"/>
+<g class="b-eye"><ellipse cx="63" cy="39" rx="6.4" ry="8" fill="#392d35"/><circle cx="65" cy="36" r="2.4" fill="white"/></g>
+<ellipse cx="50" cy="51" rx="6.5" ry="3.8" fill="#fc9270"/></g></svg><span class="b-worm"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 62" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="48" cy="55" rx="39" ry="4" fill="#49906b" opacity=".16"/>
+<path d="M11 47C28 54 25 24 40 25S53 61 69 39L77 25" fill="none" stroke="#3c8e52" stroke-width="15"/>
+<path d="M11 43C28 50 25 20 40 21S53 57 69 35L77 21" fill="none" stroke="#92cc48" stroke-width="13"/>
+<circle cx="79" cy="18" r="15" fill="#92cc48"/><circle cx="84" cy="15" r="4.3" fill="#20393b"/><circle cx="85" cy="14" r="1.3" fill="white"/><circle cx="74" cy="22" r="3" fill="#ffad64"/>
+<path d="m38 18 4 1m11 15 5-2M20 39l2 2" stroke="#c4eb75" stroke-width="4"/></svg></span></span><span class="b-pic"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="48" cy="92" rx="34" ry="4.5" fill="#433531" opacity=".10"/>
+<path d="M39 75v15h7m10-15v15h7" fill="none" stroke="#c36b2a" stroke-width="5"/>
+<g class="b-wingbody">
+<path d="M30 43 6 35Q1 55 19 68" fill="#d68a19"/>
+<path d="M36 22Q23 -1 48 15Q64 -3 60 22" fill="#f3a026"/>
+<path d="M16 52C16 34 25 16 48 16S81 27 82 51Q84 84 50 84Q17 85 16 52" fill="#f6a42c"/>
+<path d="M17 46Q20 16 49 16C72 16 82 31 82 52Q80 79 49 78Q17 77 17 46" fill="#ffd14e"/>
+<path d="M41 71C42 52 69 47 79 59Q73 81 46 78Z" fill="#ffefb2"/>
+<path d="M78 42Q84 40 96 47Q94 51 78 55Z" fill="#f27336"/><path d="M78 42Q85 40 96 47H78Z" fill="#ff993a"/>
+<path class="b-wing" d="M48 51Q42 40 30 48L14 55Q22 73 39 65Q46 62 48 51" fill="#f09425"/>
+<path d="M31 58q5 2 9-3" fill="none" stroke="#ffb845" stroke-width="4"/>
+<ellipse cx="60" cy="39" rx="11" ry="13" fill="#fffef7"/>
+<g class="b-eye"><ellipse cx="63" cy="39" rx="6.4" ry="8" fill="#392d35"/><circle cx="65" cy="36" r="2.4" fill="white"/></g>
+<ellipse cx="50" cy="51" rx="6.5" ry="3.8" fill="#fc9270"/></g></svg><span class="b-worm"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 62" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="48" cy="55" rx="39" ry="4" fill="#49906b" opacity=".16"/>
+<path d="M11 47C28 54 25 24 40 25S53 61 69 39L77 25" fill="none" stroke="#3c8e52" stroke-width="15"/>
+<path d="M11 43C28 50 25 20 40 21S53 57 69 35L77 21" fill="none" stroke="#92cc48" stroke-width="13"/>
+<circle cx="79" cy="18" r="15" fill="#92cc48"/><circle cx="84" cy="15" r="4.3" fill="#20393b"/><circle cx="85" cy="14" r="1.3" fill="white"/><circle cx="74" cy="22" r="3" fill="#ffad64"/>
+<path d="m38 18 4 1m11 15 5-2M20 39l2 2" stroke="#c4eb75" stroke-width="4"/></svg></span></span><span class="b-pic"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="48" cy="92" rx="34" ry="4.5" fill="#433531" opacity=".10"/>
+<path d="M39 75v15h7m10-15v15h7" fill="none" stroke="#c36b2a" stroke-width="5"/>
+<g class="b-wingbody">
+<path d="M30 43 6 35Q1 55 19 68" fill="#d68a19"/>
+<path d="M36 22Q23 -1 48 15Q64 -3 60 22" fill="#f3a026"/>
+<path d="M16 52C16 34 25 16 48 16S81 27 82 51Q84 84 50 84Q17 85 16 52" fill="#f6a42c"/>
+<path d="M17 46Q20 16 49 16C72 16 82 31 82 52Q80 79 49 78Q17 77 17 46" fill="#ffd14e"/>
+<path d="M41 71C42 52 69 47 79 59Q73 81 46 78Z" fill="#ffefb2"/>
+<path d="M78 42Q84 40 96 47Q94 51 78 55Z" fill="#f27336"/><path d="M78 42Q85 40 96 47H78Z" fill="#ff993a"/>
+<path class="b-wing" d="M48 51Q42 40 30 48L14 55Q22 73 39 65Q46 62 48 51" fill="#f09425"/>
+<path d="M31 58q5 2 9-3" fill="none" stroke="#ffb845" stroke-width="4"/>
+<ellipse cx="60" cy="39" rx="11" ry="13" fill="#fffef7"/>
+<g class="b-eye"><ellipse cx="63" cy="39" rx="6.4" ry="8" fill="#392d35"/><circle cx="65" cy="36" r="2.4" fill="white"/></g>
+<ellipse cx="50" cy="51" rx="6.5" ry="3.8" fill="#fc9270"/></g></svg></span><span class="b-pic"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="48" cy="92" rx="34" ry="4.5" fill="#433531" opacity=".10"/>
+<path d="M39 75v15h7m10-15v15h7" fill="none" stroke="#c36b2a" stroke-width="5"/>
+<g class="b-wingbody">
+<path d="M30 43 6 35Q1 55 19 68" fill="#d68a19"/>
+<path d="M36 22Q23 -1 48 15Q64 -3 60 22" fill="#f3a026"/>
+<path d="M16 52C16 34 25 16 48 16S81 27 82 51Q84 84 50 84Q17 85 16 52" fill="#f6a42c"/>
+<path d="M17 46Q20 16 49 16C72 16 82 31 82 52Q80 79 49 78Q17 77 17 46" fill="#ffd14e"/>
+<path d="M41 71C42 52 69 47 79 59Q73 81 46 78Z" fill="#ffefb2"/>
+<path d="M78 42Q84 40 96 47Q94 51 78 55Z" fill="#f27336"/><path d="M78 42Q85 40 96 47H78Z" fill="#ff993a"/>
+<path class="b-wing" d="M48 51Q42 40 30 48L14 55Q22 73 39 65Q46 62 48 51" fill="#f09425"/>
+<path d="M31 58q5 2 9-3" fill="none" stroke="#ffb845" stroke-width="4"/>
+<ellipse cx="60" cy="39" rx="11" ry="13" fill="#fffef7"/>
+<g class="b-eye"><ellipse cx="63" cy="39" rx="6.4" ry="8" fill="#392d35"/><circle cx="65" cy="36" r="2.4" fill="white"/></g>
+<ellipse cx="50" cy="51" rx="6.5" ry="3.8" fill="#fc9270"/></g></svg></span><span class="b-pic"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="48" cy="92" rx="34" ry="4.5" fill="#433531" opacity=".10"/>
+<path d="M39 75v15h7m10-15v15h7" fill="none" stroke="#c36b2a" stroke-width="5"/>
+<g class="b-wingbody">
+<path d="M30 43 6 35Q1 55 19 68" fill="#d68a19"/>
+<path d="M36 22Q23 -1 48 15Q64 -3 60 22" fill="#f3a026"/>
+<path d="M16 52C16 34 25 16 48 16S81 27 82 51Q84 84 50 84Q17 85 16 52" fill="#f6a42c"/>
+<path d="M17 46Q20 16 49 16C72 16 82 31 82 52Q80 79 49 78Q17 77 17 46" fill="#ffd14e"/>
+<path d="M41 71C42 52 69 47 79 59Q73 81 46 78Z" fill="#ffefb2"/>
+<path d="M78 42Q84 40 96 47Q94 51 78 55Z" fill="#f27336"/><path d="M78 42Q85 40 96 47H78Z" fill="#ff993a"/>
+<path class="b-wing" d="M48 51Q42 40 30 48L14 55Q22 73 39 65Q46 62 48 51" fill="#f09425"/>
+<path d="M31 58q5 2 9-3" fill="none" stroke="#ffb845" stroke-width="4"/>
+<ellipse cx="60" cy="39" rx="11" ry="13" fill="#fffef7"/>
+<g class="b-eye"><ellipse cx="63" cy="39" rx="6.4" ry="8" fill="#392d35"/><circle cx="65" cy="36" r="2.4" fill="white"/></g>
+<ellipse cx="50" cy="51" rx="6.5" ry="3.8" fill="#fc9270"/></g></svg></span><span class="b-pic"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="48" cy="92" rx="34" ry="4.5" fill="#433531" opacity=".10"/>
+<path d="M39 75v15h7m10-15v15h7" fill="none" stroke="#c36b2a" stroke-width="5"/>
+<g class="b-wingbody">
+<path d="M30 43 6 35Q1 55 19 68" fill="#d68a19"/>
+<path d="M36 22Q23 -1 48 15Q64 -3 60 22" fill="#f3a026"/>
+<path d="M16 52C16 34 25 16 48 16S81 27 82 51Q84 84 50 84Q17 85 16 52" fill="#f6a42c"/>
+<path d="M17 46Q20 16 49 16C72 16 82 31 82 52Q80 79 49 78Q17 77 17 46" fill="#ffd14e"/>
+<path d="M41 71C42 52 69 47 79 59Q73 81 46 78Z" fill="#ffefb2"/>
+<path d="M78 42Q84 40 96 47Q94 51 78 55Z" fill="#f27336"/><path d="M78 42Q85 40 96 47H78Z" fill="#ff993a"/>
+<path class="b-wing" d="M48 51Q42 40 30 48L14 55Q22 73 39 65Q46 62 48 51" fill="#f09425"/>
+<path d="M31 58q5 2 9-3" fill="none" stroke="#ffb845" stroke-width="4"/>
+<ellipse cx="60" cy="39" rx="11" ry="13" fill="#fffef7"/>
+<g class="b-eye"><ellipse cx="63" cy="39" rx="6.4" ry="8" fill="#392d35"/><circle cx="65" cy="36" r="2.4" fill="white"/></g>
+<ellipse cx="50" cy="51" rx="6.5" ry="3.8" fill="#fc9270"/></g></svg></span><span class="b-pic"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="48" cy="92" rx="34" ry="4.5" fill="#433531" opacity=".10"/>
+<path d="M39 75v15h7m10-15v15h7" fill="none" stroke="#c36b2a" stroke-width="5"/>
+<g class="b-wingbody">
+<path d="M30 43 6 35Q1 55 19 68" fill="#d68a19"/>
+<path d="M36 22Q23 -1 48 15Q64 -3 60 22" fill="#f3a026"/>
+<path d="M16 52C16 34 25 16 48 16S81 27 82 51Q84 84 50 84Q17 85 16 52" fill="#f6a42c"/>
+<path d="M17 46Q20 16 49 16C72 16 82 31 82 52Q80 79 49 78Q17 77 17 46" fill="#ffd14e"/>
+<path d="M41 71C42 52 69 47 79 59Q73 81 46 78Z" fill="#ffefb2"/>
+<path d="M78 42Q84 40 96 47Q94 51 78 55Z" fill="#f27336"/><path d="M78 42Q85 40 96 47H78Z" fill="#ff993a"/>
+<path class="b-wing" d="M48 51Q42 40 30 48L14 55Q22 73 39 65Q46 62 48 51" fill="#f09425"/>
+<path d="M31 58q5 2 9-3" fill="none" stroke="#ffb845" stroke-width="4"/>
+<ellipse cx="60" cy="39" rx="11" ry="13" fill="#fffef7"/>
+<g class="b-eye"><ellipse cx="63" cy="39" rx="6.4" ry="8" fill="#392d35"/><circle cx="65" cy="36" r="2.4" fill="white"/></g>
+<ellipse cx="50" cy="51" rx="6.5" ry="3.8" fill="#fc9270"/></g></svg></span></div></div></div><div class="b-reading" role="status"></div></div>
+<figcaption>The three can be apples eaten, blocks already there or birds that got a worm.</figcaption>
+</figure>
+<script>(()=>{const root=document.currentScript.previousElementSibling; const en=true; const L=(a,b)=>en?b:a;const $=x=>root.querySelector(x), all=x=>Array.from(root.querySelectorAll(x));const btn=n=>$('[data-btn="'+n+'"]');const on=(n,f)=>btn(n).addEventListener("click",f);const anim=(el,frames,d=320)=>{if(el.animate&&!matchMedia("(prefers-reduced-motion: reduce)").matches)el.animate(frames,{duration:d,easing:"ease-out"})};all("[data-ctrl]").forEach(x=>x.hidden=false);(function(){
+  const data=L([['原有 8 个苹果','吃掉了 3 个','剩下 5 个'],['最后要有 8 块','原来有 3 块','后来又放了 5 块'],['一共有 8 只鸟','分到虫子的 3 只鸟','没分到的 5 只鸟']],[['8 apples to start','3 apples eaten','5 apples left'],['8 blocks at the end','3 blocks to start','5 blocks added'],['8 birds in all','3 birds that got worms','5 birds that went hungry']])
+  const keys=[8,3,5]
+  function paint(n){
+   root.dataset.n=n
+   keys.forEach(k=>btn('num'+k).setAttribute('aria-pressed',k===n))
+   const col=keys.indexOf(n)
+   const meanings=data.map(row=>row[col])
+   all('.b-here').forEach((el,i)=>{el.textContent=meanings[i];anim(el,[{opacity:0,transform:"translateY(4px)"},{opacity:1,transform:"translateY(0)"}],225)})
+   $('.b-reading').textContent=meanings.join('。')
+  }
+  keys.forEach(n=>{btn('num'+n).disabled=false;on('num'+n,()=>paint(n))})
+  paint(3)
+ })()})();</script>
+
+<p>With the apples, it’s easy enough to see that the 3 I ate were part of the 8 I had to begin with.</p>
+<p>With the blocks, there are only 3 on the table at the moment. Eight is how many I want her to end up with. She has to see the 3 sitting in front of her now as part of the 8 that will be there later.</p>
+<p>With the birds and the worms, all 8 birds and all 3 worms are right there in front of us. I have to use the number of worms to work out the size of a group of birds.</p>
+<p>I think I’ve worked out how I came to the conclusion that my daughter knew how to add and subtract.</p>
+<p>I wrote 8 − 3 = □ on a sheet of paper and asked her to fill in the blank. It looked as though I’d given her two numbers. Along the way, I’d quietly filled in the minus sign for her as well.</p>
+<p><strong>I wanted to know when it would occur to her to subtract. And when I gave her a mental arithmetic problem to find out, I’d already put in the minus sign.</strong></p>
+<p>Once I write 8 − 3, all the differences between the three stories disappear. That’s also what I find so interesting about math. Having gone to all the trouble of figuring out what 8 − 3 comes to, I get to use the answer again the next time I run into something that has absolutely nothing to do with eating apples. There’s just one catch. I have to be able to tell it’s the same problem.</p>
+<h2 id="the-11-people-who-have-already-left">The 11 People Who Have Already Left</h2>
+<p>Back to the bank. Suppose tickets are issued and called in order from 1, one ticket per person. The first 11 customers have finished their business and gone home. The teller is serving number 12. I have number 18.</p>
+<style>
+.b-bank .b-board{padding:1em .5em;overflow:hidden;display:grid;align-content:center;min-height:clamp(210px,42cqw,290px)}
+.b-bank .b-bank-title{color:var(--on);font-size:clamp(16px,3cqw,20px);line-height:1.5;font-weight:620;margin-bottom:14px}
+.b-bank .b-tickets{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.55em .33em;margin-inline:auto;width:80%;max-width:468px;justify-items:center;isolation:isolate;position:relative}
+.b-bank .b-ticket{position:relative;color:var(--primary);border:1px solid var(--primary);background:var(--primary-soft);width:90%;max-width:66px;height:clamp(37px,7.9cqw,54px);border-radius:5px;font-size:clamp(16px,3.5cqw,23px);font-weight:620;line-height:1.2;display:grid;place-content:center;text-align:center}
+.b-bank .b-ticket:before,.b-bank .b-ticket:after{content:'';width:8px;height:8px;background:var(--paper);border:inherit;border-top-color:transparent;border-right-color:transparent;transform:rotate(225deg);position:absolute;top:calc(50% - 5px);left:-6px;border-radius:50%}
+.b-bank .b-ticket:after{transform:rotate(45deg);right:-6px;left:auto}
+.b-bank .b-me{background:var(--tone);color:var(--muted);border-color:var(--faint)}
+.b-bank .b-me span:after{content:attr(data-tag);font-size:.67em;margin-left:.13em}
+.b-bank .b-desk{color:var(--tok-n);background:var(--paper);border-color:var(--tok-n)}
+.b-bank .b-note{margin-top:14px;line-height:1.65;min-height:1.65em;font-weight:540;font-size:clamp(14px,2.45cqw,17px);text-wrap:balance}
+.b-bank[data-phase="0"] .b-tickets{width:96%;max-width:555px;grid-template-columns:repeat(7,minmax(0,1fr))}
+.b-bank[data-phase="0"] .b-me span:after{content:''}
+.b-bank[data-phase="0"] .b-desk span:after,.b-bank[data-phase="0"] .b-me span:after{content:attr(data-tag);position:absolute;color:inherit;font-size:14px;top:calc(100% + 9px);left:50%;transform:translateX(-50%);white-space:nowrap;margin:0;font-weight:540}
+.b-bank[data-phase="0"] .b-board{padding-bottom:48px}
+.b-bank[data-phase="2"] .b-called{background:var(--tone);color:var(--muted);border-color:var(--line)}
+.b-bank[data-phase="2"] .b-called span:before{content:'';position:absolute;left:12%;right:12%;top:50%;height:2px;background:var(--muted);transform:rotate(-28deg);animation:bStrike .27s ease both;transform-origin:left center}
+.b-bank[data-phase="2"] .b-called span:before{transform-origin:50% 50%}
+.b-bank[data-phase="2"] .b-wait{background:var(--primary);color:var(--paper)}
+.b-bank .b-ticket.b-wait{transition:background .23s}
+@keyframes bStrike{from{transform:rotate(-28deg) scaleX(0)}to{transform:rotate(-28deg) scaleX(1)}}
+@container (max-width:510px){
+.b-bank .b-tickets,.b-bank[data-phase="0"] .b-tickets{width:100%;gap:7px 2px}
+.b-bank .b-me span:after{content:''}
+.b-bank .b-ticket{width:92%}
+.b-bank .b-ticket:before,.b-bank .b-ticket:after{height:6px;width:6px;left:-5px;top:calc(50% - 4px)}
+.b-bank .b-ticket:after{left:auto;right:-5px}
+.b-bank[data-phase="0"] .b-desk span:after,.b-bank[data-phase="0"] .b-me span:after{font-size:12px}
+.b-bank .b-board{min-height:180px;padding-inline:.44em}
+}
+.post:has(#bonds-bank) .post-head h1{text-wrap:balance}
+.b-stop .b-lid[aria-pressed=true]>svg{visibility:hidden}
+.b-stop .b-lid>svg{transition:opacity .25s}
+.b-stop .b-lid[aria-pressed=false]>svg{visibility:visible}
+.b-stop .b-lid[aria-pressed=true]>svg{opacity:0}
+</style>
+<figure class="ifig bFig b-bank" id="bonds-bank">
+<div class="b-panel"><div class="b-bank-title">In ticket order</div><div class="b-board"><div class="b-tickets"><span class="b-ticket b-called"><span data-tag="">1</span></span><span class="b-ticket b-called"><span data-tag="">2</span></span><span class="b-ticket b-called"><span data-tag="">3</span></span><span class="b-ticket b-called"><span data-tag="">4</span></span><span class="b-ticket b-called"><span data-tag="">5</span></span><span class="b-ticket b-called"><span data-tag="">6</span></span><span class="b-ticket b-called"><span data-tag="">7</span></span><span class="b-ticket b-called"><span data-tag="">8</span></span><span class="b-ticket b-called"><span data-tag="">9</span></span><span class="b-ticket b-called"><span data-tag="">10</span></span><span class="b-ticket b-called"><span data-tag="">11</span></span><span class="b-ticket b-called b-desk"><span data-tag="Desk">12</span></span><span class="b-ticket b-wait"><span data-tag="">13</span></span><span class="b-ticket b-wait"><span data-tag="">14</span></span><span class="b-ticket b-wait"><span data-tag="">15</span></span><span class="b-ticket b-wait"><span data-tag="">16</span></span><span class="b-ticket b-wait"><span data-tag="">17</span></span><span class="b-ticket b-me"><span data-tag="Me">18</span></span></div></div><div class="b-note" role="status">17 ahead of me, 12 already called.</div><div hidden class="b-line b-actions" data-ctrl><button type="button" class="b-action" data-btn="next" >Bring back 1–11</button><button type="button" class="b-tiny" data-btn="prev" >Back</button></div></div>
+<figcaption>One ticket per person, called in order from 1. Number 12 is at the counter. I’m number 18.</figcaption>
+</figure>
+<script>(()=>{const root=document.currentScript.previousElementSibling; const en=true; const L=(a,b)=>en?b:a;const $=x=>root.querySelector(x), all=x=>Array.from(root.querySelectorAll(x));const btn=n=>$('[data-btn="'+n+'"]');const on=(n,f)=>btn(n).addEventListener("click",f);const anim=(el,frames,d=320)=>{if(el.animate&&!matchMedia("(prefers-reduced-motion: reduce)").matches)el.animate(frames,{duration:d,easing:"ease-out"})};all("[data-ctrl]").forEach(x=>x.hidden=false);(function(){
+  let i=0
+  const titles=L(['银行里现在有谁？','排在我前面的，一共 17 人','17 − 12 ＝ 5'],['Who’s still at the bank?','17 people were ahead of me','17 − 12 = 5'])
+  const notes=L(['1 到 11 号都已经走了。','已经离开的 11 人，也在这 17 人里面。','从 1 号划到 12 号，留下 13 到 17 号。'],['Numbers 1 to 11 have gone.','The 17 include the 11 who left.','Cross out 1 to 12. That leaves 13 through 17.'])
+  const steps=L(['请回 1 到 11 号','划掉已叫到的 12 人','回到刚才的大厅'],['Bring back 1–11','Cross out 1–12','Back to the lobby'])
+  const tickets=all('.b-ticket')
+  function paint(move){
+   const rects=tickets.map(t=>t.hidden?null:t.getBoundingClientRect())
+   root.dataset.phase=i
+   $('.b-note').textContent=notes[i]
+   $('.b-bank-title').textContent=titles[i]
+   btn('next').textContent=steps[i]
+   btn('prev').disabled=i===0
+   tickets.forEach((t,k)=>t.hidden=i===0&&k<11)
+   if(!move)return
+   const to=tickets.map(t=>t.getBoundingClientRect())
+   tickets.forEach((t,k)=>{
+    if(t.hidden)return
+    const r=rects[k]
+    if(!r)anim(t,[{opacity:0,transform:'translateY(-20%)'},{opacity:1,transform:'translateY(0)'}],390+k*15)
+    else if(Math.abs(r.left-to[k].left)>2||Math.abs(r.top-to[k].top)>2)anim(t,[{transform:'translate('+(r.left-to[k].left)+'px,'+(r.top-to[k].top)+'px)'},{transform:'translate(0,0)'}],420)
+   })
+  }
+  on('next',()=>{i=(i+1)%3;paint(true)})
+  on('prev',()=>{i=Math.max(0,i-1);paint(true)})
+  paint(false)
+ })()})();</script>
+
+<p>If I’m drawing the queue, the furthest back I’ll go is 12. Why on earth would I draw numbers 1 through 11? They’ve gone home.</p>
+<p>That 179 minus 12 I explained with such confidence in my last post becomes 17 minus 12 when I go back to the smaller numbers. Do those 11 people who’ve left figure in the 17?</p>
+<p>They do. And they’re in the 12 I subtract, too.</p>
+<p>So to do the subtraction my way, my daughter first has to invite those 11 people back into the bank.</p>
+<p>I spent a good part of my last post explaining why that worked. Even if I’d made it perfectly clear, my daughter would still have been within her rights to ask me, “How did you ever think of counting the people who’d gone home?”</p>
+<h2 id="joshua-trees">Joshua Trees</h2>
+<p>Ten years ago, in <a href="https://xinghua.space/en/2016/02/26/metaphor/">a post about metaphor</a>, I quoted the story Robin Williams tells at the beginning of <em>The Non-Designer’s Design Book</em>. She’d lived in a neighborhood for over a decade. Then she learned to identify a Joshua tree from a book, went for a walk and discovered the neighborhood was full of them.</p>
+<p>I wrote at the time that we form a concept from experience, and that once we have the concept, we start paying more attention to the things around us that fit it.</p>
+<p>In a field guide to trees, you can put a photograph of a Joshua tree next to the description. Take the book outside and you’ve got a fair chance of spotting one. If I were putting together a book on subtraction, what picture would I put next to it?</p>
+<p>I could put in a picture of someone eating apples. Then we’d walk out the front door and see a flock of birds scrambling for worms.</p>
+<p>I ended up making another little game, <a href="https://xinghua.space/en/education/math/bonds/play/">Piece by Piece</a>. It comes before <em>Line Up</em> in the series, so I’ve numbered it Math 00. Making <em>Line Up</em>, I spent quite a bit of time collecting different ways of asking the same kind of question. This time I went looking for problems that seem to have nothing whatsoever to do with one another, to see if my daughter would put them in the same pile.</p>
+<p>There are 3 birds in a tree and 5 more fly in. How many are in the tree now? Which of these two problems is more like that one?</p>
+<ul>
+<li>There are 2 carrots in one basket and 4 in another. How many in all?</li>
+<li>I have 9 shells and give 1 away. How many do I have left?</li>
+</ul>
+<p>Sort by the answer and of course the birds belong with the shells. Both give you 8. I had the birds and the carrots together when I designed the game because you have to count both groups in each case. If she picked the shells, I’d have to ask how she was sorting them.</p>
+<p>The game does have one fairly obvious flaw. The subtitle is “From Counting to Addition and Subtraction.” Before she’s even opened it, I’ve given away how I’m hoping she’ll solve the problems.</p>
+<p>Suppose there are 8 of us for dinner. There are already 3 pairs of chopsticks on the table and the chopstick holder is right there. If it were my job to set the table, I’d probably just go around putting a pair wherever one was missing. I might well finish without the faintest idea how many pairs I’d just put down. Why on earth would I expect a first grader to write out a subtraction problem first?</p>
+<p>Next time I might try it with the same 8 people and the same 3 pairs on the table. Only this time the chopstick holder stays in the kitchen with me. I’ll call out to my daughter in the dining room.</p>
+<p>“I’ll bring the chopsticks over while I’m here. How many more pairs do we need?”</p>
+<section class="footnotes"><ol><li id="fn-1">The figures come from Riley, Greeno and Heller’s account of Hudson’s study in <a href="https://files.eric.ed.gov/fulltext/ED252410.pdf#page=22" rel="noopener">Table 4.7 of <em>Development of Children’s Problem-Solving Ability in Arithmetic</em></a>. They give the proportion of children who met the criterion above. I’ve adapted the questions for the illustration here, changing both the numbers and the drawing. <a href="#fnref-1" class="fn-back" aria-label="返回正文">↩</a></li></ol></section>]]></content></entry>
 <entry><title>Why Do First-Grade Queue Problems Trip Children Up?</title><link href="https://xinghua.space/en/education/math/queue/"/><id>https://xinghua.space/en/education/math/queue/</id><published>2026-12-18T01:47:00.000Z</published><updated>2026-12-18T01:47:00.000Z</updated><category term="Learning &amp; Thinking"/><content type="html"><![CDATA[<p>My daughter is in first grade this year. Her earlier math lessons went smoothly, yet she stopped when she encountered queue problems.</p>
 <p>Consider a typical example:</p>
 <blockquote>
