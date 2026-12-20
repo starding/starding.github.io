@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#d4eaf3"><meta name="description" content="Count, group and compare objects across 27 levels. Discover how different stories share the same quantities and write your own addition and subtraction equations.">
-<title>Piece by Piece · Learning with My Daughter · Math 00</title>
+<title>Piece by Piece · A Father’s Experiment in Education · Math 00</title>
 <style>/* The play room and the book cover share one landscape. */
 :root{
  --dark:#233f3c;--forest:#116352;--green:#156654;
@@ -1774,7 +1774,7 @@ room.addEventListener('click',e=>{
 })
 function boot(){
  document.documentElement.lang=L('zh-CN','en')
- document.title=L('拼拼看 · 从数数到加减法｜女儿的教育 · 数学 00','Piece by Piece · Counting, Adding and Subtracting')
+ document.title=L('拼拼看 · 从数数到加减法｜一个父亲的教育实验 · 数学 00','Piece by Piece · A Father’s Experiment in Education · Math 00')
  const requested=Number(param.get('level'))
  const i=valid(requested-1,27)?requested-1:logbook.at
  start(i,requested?0:logbook.v,!requested)
@@ -2141,7 +2141,7 @@ function openDesk(name='main'){
  const lang=new URL(location.href);lang.searchParams.set('lang',EN?'zh':'en');lang.searchParams.delete('level')
  let html=''
  if(name==='main')html=deskHeader(L('拼拼看','Piece by Piece'),false)+
- '<p class="quiet">'+L('女儿的教育 · 数学 00　从数数到加减法','Math 00 · Counting, adding and subtracting')+'</p>'+
+ '<p class="quiet">'+L('一个父亲的教育实验 · 数学 00　从数数到加减法','A Father’s Experiment in Education · Math 00')+'</p>'+
  '<div class="deskButtons">'+btn('close','',L('继续第 '+(s.i+1)+' 关','Resume level '+(s.i+1)),'primary')+
  btn('desk','map',L('闯关路线','Level map'),'secondary')+btn('desk','index',L('春游日记','Journal'),'secondary')+btn('variant','',L('换一组数字','Change numbers'),'secondary')+
  btn('again','',L('重玩这一关','Replay level'),'secondary')+btn('desk','parent',L('给家长','For grown-ups'),'secondary')+

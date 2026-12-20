@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Line Up · Learning with My Daughter · Math 01</title><meta name="description" content="Interactive queue-problem practice for Grade 1 math. Structured into Grade 1 Core and Extension levels, moving from counting objects to drawing and writing equations.">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Line Up · A Father’s Experiment in Education · Math 01</title><meta name="description" content="Interactive queue-problem practice for Grade 1 math. Structured into Grade 1 Core and Extension levels, moving from counting objects to drawing and writing equations.">
 <style>
 :root{--green:#136959;--ink:#253f3c;--paper:#fffcf5;--line:#e3e4d9;--grey:#5d746e;--soft:#edf6f0;--gold:#ffce61;--rust:#9b481e}
 *{box-sizing:border-box}
@@ -1562,7 +1562,7 @@ body.travelling:has(#journey .gateTask.quietTask) .pageArt{opacity:1}
 <dialog id="settings" aria-labelledby="settingsTitle" class="menuCard"><div class="boxTop"><h2 id="settingsTitle"></h2><button class="shut" onclick="this.closest('dialog').close()">×</button></div></dialog>
 
 <header><div class="brand"><span id="logo"></span><div><span id="brandName">排排看</span><small id="brandSub">一年级数学练习</small></div></div><nav id="nav"></nav></header>
-<div class="familyBar"><a id="seriesLink" href="/works/education/">女儿的教育 · 数学 01</a><button id="togetherBtn" onclick="together()">亲子出题</button><button id="parentsBtn" onclick="parentNotes()">给家长</button><a id="langLink" class="langLink" href="/en/education/math/queue/play/">EN</a></div><div id="journey" tabindex="-1"></div>
+<div class="familyBar"><a id="seriesLink" href="/works/education/">一个父亲的教育实验 · 数学 01</a><button id="togetherBtn" onclick="together()">亲子出题</button><button id="parentsBtn" onclick="parentNotes()">给家长</button><a id="langLink" class="langLink" href="/en/education/math/queue/play/">EN</a></div><div id="journey" tabindex="-1"></div>
 <main>
 <aside id="side"></aside>
 <div class="content">
@@ -1882,7 +1882,7 @@ const unitHint = unit => {
 }
 
 document.documentElement.lang = EN ? 'en' : 'zh-CN'
-document.title = L('排排看 · 女儿的教育 · 数学 01', 'Line Up · Learning with My Daughter · Math 01')
+document.title = L('排排看 · 一个父亲的教育实验 · 数学 01', 'Line Up · A Father’s Experiment in Education · Math 01')
 const metaDesc = document.querySelector('meta[name="description"]')
 if (metaDesc) metaDesc.content = L(
   '小学一年级排队问题交互练习。区分一年级核心与进阶拓展，从点数实物过渡到画图与独立列式，并支持亲子互换角色出题。',
@@ -2634,7 +2634,7 @@ const I = name => '<svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill=
 $('logo').innerHTML = brand()
 $('brandName').textContent = L('排排看', 'Line Up')
 $('brandSub').textContent = L('一年级数学练习', 'Grade 1 Math Practice')
-$('seriesLink').textContent = L('女儿的教育 · 数学 01', 'Learning with My Daughter · Math 01')
+$('seriesLink').textContent = L('一个父亲的教育实验 · 数学 01', 'A Father’s Experiment in Education · Math 01')
 $('seriesLink').href = (location.protocol === 'file:' ? 'https://xinghua.space' : '') + (EN ? '/en/works/education/' : '/works/education/')
 $('togetherBtn').textContent = L('亲子出题', 'Play Together')
 $('parentsBtn').textContent = L('给家长', 'For Parents')
