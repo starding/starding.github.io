@@ -3426,7 +3426,7 @@ function forestCheck(){
   const few=guess<t.p.value
   if(k<3)return L('中间有 '+(x-1)+' 棵。两头一共又种了几棵？','There are '+(x-1)+' in the middle. How many more at the ends?')
   if(k===3)return few?L('还有一处空地没种上。','One spot still needs a tree.'):L('绕一圈又到第一棵了。这里需要种两棵吗？','Back at the first tree. Do you need a second one there?')
-  if(k===4)return few?L('还没跳到最后一棵，再向前跳一段。','One more hop to reach the last tree.'):L('跳过头了，第一棵树是起点。','Too far! The first tree is the start.')
+  if(k===4)return few?L('还没跳到最后一棵，再向前跳一段。','One more hop to reach the last tree.'):L('跳过头了，第一棵树是起点。','Too far. The first tree is the start.')
   if(k===5)return L('一开始就有一段。每锯一次，多几段？','Start with one piece. How many does each cut add?')
   return few?L('木头还不够分，再找一处锯开。','Too few pieces. Make another cut.'):L('分的段数多了。要少锯几次？','Too many pieces. How many fewer cuts would work?')
 }
@@ -3443,7 +3443,7 @@ function forestSolved(){
 // The ID on each animal stays with it. The number painted on the track does not.
 function raceTip() {
   return t.c.k === 9 ? L('选出我原来的名次，再倒放看看。','Pick my earlier rank, then rewind.')
-    : L('选一个名次，看看我会到哪儿。','Pick my new rank, then watch what happens.')
+    : L('选一个名次，看看我会到哪里。','Pick my new rank, then watch what happens.')
 }
 function raceChoices() {
   const { p, c } = t
@@ -3744,7 +3744,7 @@ function activitySolved(){
 function showInfo(more){
   const {p,task}=t
   if(task==='count')return countFeedback()
-  if(more)return t.steps[t.step+1]==='write'?L('你想对了！能把刚才的办法写成算式吗？','Now write how you worked it out.'):L('想一想，这里用加号还是减号？','Which sign fits your idea?')
+  if(more)return t.steps[t.step+1]==='write'?L('想对了。能把刚才的办法写成算式吗？','Now write how you worked it out.'):L('想一想，这里用加号还是减号？','Which sign fits your idea?')
   if(task==='draw'&&!p.direct)return p.formula+' = '+p.value
   if(['ticket','sides','hop','guess'].includes(task))return toyWhy()
   return p.why
@@ -3882,9 +3882,9 @@ function toyCheck(){
   if(!num)return L('把你的答案填进去吧。','Enter your answer.')
   if(+num===p.value)return ''
   if(p.raised&&c.k%2===1)return L('只举起了一只手。再看看题目里的“第”字。','Only one hand went up. Does the clue describe a group?')
-  if(task==='sides')return ends.every(Boolean)?L('两边都数了我，可我只有一个呀。','Both sides count me. How many of me are there?'):ends.some(Boolean)?L('已经有一个我了，不用再加了。','I am counted once already.'):L('左右两边都没算我，别忘了我。','Neither group counts me. Remember to include me.')
+  if(task==='sides')return ends.every(Boolean)?L('两边都数了我，可我只有一个人。','Both sides count me. How many of me are there?'):ends.some(Boolean)?L('已经有一个我了，不用再加了。','I am counted once already.'):L('左右两边都没算我，别忘了我。','Neither group counts me. Remember to include me.')
   if(ticket)return L('先看两头之间有几个，再数你盖了几个章。','Count what is in between, then add your stamps.')
-  if(task==='hop')return +num>p.value?L('走过头啦。站在起点还没迈步呢。','Too far. Standing at the start takes no steps.'):L('还没到呢。最后走到终点也算一步。','Not quite there. The last step counts too.')
+  if(task==='hop')return +num>p.value?L('走过头了。站在起点还没有迈步。','Too far. Standing at the start takes no steps.'):L('还没有到达终点。最后走到终点也算一步。','Not there yet. The last step counts too.')
   return p.tip
 }
 function toySolved(){
@@ -3922,12 +3922,12 @@ function storyScene(j){
     L('进了公园，我们重新排队。这回我排第四，前面有三个小伙伴。','We lined up again inside the park. This time I’m fourth, with three friends ahead.'),
     L('12 号刚上船，我是 18 号。前面等船的有五个人。要是有个小伙伴不坐了呢？','Ticket 12 just boarded. I have ticket 18. Five ahead. What if a friend leaves?'),
     L('从第一块石头跳到第五块，我只跳了四下。','From the first rock to the fifth, I only had to make four hops.'),
-    L('前面两个，后面两个。哎呀，刚才忘了数我自己！','Two ahead, two behind. Oops, I forgot to count myself!'),
-    L('从左数第三，从右数也第三。原来我站在正中间。','Third from the left, third from the right. I’m right in the middle!'),
+    L('前面两个，后面两个。刚才忘了数我自己。','Two ahead, two behind. I forgot to count myself.'),
+    L('从左数第三，从右数也第三。原来我站在正中间。','Third from the left, third from the right. I’m right in the middle.'),
     L('后面两个小伙伴停下来喝水。我还是走在最前头。','The two behind me stopped for water. I’m still in front.'),
     L('四棵树，三串小旗，刚好挂满。','Four trees. Three strings of flags fit just right.'),
     L('我坐 12 号，往右空两座。爸爸坐 15 号。','I’m in seat 12. Two empty seats to my right, then Dad in 15.'),
-    L('我超过了第二名！抬头一看，前面还有一个人。','I passed the runner in second! I looked up. One still ahead.'),
+    L('我超过了第二名。抬头一看，前面还有一个人。','I passed the runner in second. Looking up, one runner is still ahead.'),
     L('爸爸，换我出题。我排第 5，你排第 9。你能问一句，答案是 3，再问一句，答案是 4 吗？','Dad, I’m fifth and you’re ninth. Can you ask a question with the answer three? How about four?')
   ]
   const [sky,haze,lit,far,ridge,ground,shade,ink]=[
@@ -4141,7 +4141,7 @@ function storyScene(j){
   if(j===9)front+=tag('ysLights',many(17,()=>dot(116+rand()*714,152+rand()*169,.8+rand()*2,lit,.43+rand()*.55)))
   const painted=`<g filter="url(#${id}brush)">${landscape}${scene}</g>`
   const paper=`<rect width="960" height="338" filter="url(#${id}grain)" opacity=".20" style="mix-blend-mode:overlay"/>`
-  const caption=EN?entries[j]:entries[j].split(/(?<=[，。！、])/).filter(Boolean).map(s=>`<span>${s}</span>`).join('')
+  const caption=EN?entries[j]:entries[j].split(/(?<=[，。、])/).filter(Boolean).map(s=>`<span>${s}</span>`).join('')
   const art=(bg+painted+people+front+paper).replace(/\d+\.\d{4,}/g,n=>String(Math.round(+n*100)/100))
   return `<figure class="yaoDay"><svg aria-hidden="true" viewBox="0 0 960 338" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">${art}</svg><figcaption>${caption}</figcaption>${j===1?boatLab():j===9?askDad():""}</figure>`
 }
@@ -4519,7 +4519,7 @@ function enterGate(){
       })
       playPal(who,'counted',ahead*65)
       note.textContent=moved?
-        L('票号没变，我却从第 '+(position+1)+' 变成了第 '+position+'！','Same ticket! I moved from '+ordEn(position+1)+' to '+ordEn(position)+'.'):
+        L('票号没变，我却从第 '+(position+1)+' 变成了第 '+position+'。','Same ticket, yet I moved from '+ordEn(position+1)+' to '+ordEn(position)+'.'):
         L('前面有 '+ahead+' 位，再数上我，我排第 '+position+'。',ahead+' friends ahead, then me. I’m '+ordEn(position)+'.')
       $('gateRead').setAttribute('aria-label',L('听结果','Listen to result'))
       tray.innerHTML=(moved?'':`<button id="gateMore">${L('再进一位试试','Let one more in')}</button>`)+`<button id="gateNext">${skip}${I('next')}</button>`
@@ -4539,7 +4539,7 @@ const station = i => chapterStart.findLastIndex(first => first <= i)
 const lastAt = j => chapterStart[j] + chapters[j].pairs.length - 1
 const nameAt = i => { const c = trailConfig(i); return kindNames(c)[c.k] }
 const coach=[
-  L('我叫 Yao，穿着黄外套。和我一起数数吧！','I’m Yao in the yellow coat. Count with me!'),
+  L('我叫 Yao，穿着黄外套。和我一起数一数。','I’m Yao in the yellow coat. Count with me.'),
   L('换了问法，手里的票还算不算？','Same tickets, different questions. Which ends count?'),
   L('我从这边走到那边，走了几步？','How many steps take me to the other side?'),
   L('从左数一次，从右数一次。你数了几次我？','Count from each end. How many times did you count me?'),
@@ -5274,7 +5274,7 @@ function afterTrail() {
   const all = trail.done === 59, extra = t.extra, repeat = t.repeat, j = t.j
   routePage=j
   let label = extra ? (t.helped ? L('练习完成', 'Practice complete') : L('获得一颗星', 'Earned a star')) : repeat ? L('再次通过', 'Cleared again') : all ? L('59 关全部通过', 'All 59 levels cleared') : L('第 ' + (j + 1) + ' 章完成', 'Chapter ' + (j + 1) + ' complete')
-  const content = extra ? (t.helped ? L('本次使用了提示。下次尝试不看提示独立完成，即可获得星星。', 'Hints were used this time. Solve without hints next time to earn a star.') : L('你独立解决了这一题。', 'You solved this independently.')) : repeat ? L('可以再试一组新数字。', 'Want to try another set of numbers?') : all ? L('这回换你来出题，看爸爸妈妈能不能猜到！', 'Your turn! Can your family guess your puzzle?') : L('你完成了“' + chapters[j].title + '”。下一章：' + coach[j + 1], 'Finished "' + chapters[j].title + '". Next: ' + coach[j + 1])
+  const content = extra ? (t.helped ? L('本次使用了提示。下次尝试不看提示独立完成，即可获得星星。', 'Hints were used this time. Solve without hints next time to earn a star.') : L('你独立解决了这一题。', 'You solved this independently.')) : repeat ? L('可以再试一组新数字。', 'Want to try another set of numbers?') : all ? L('这回换你来出题，看看爸爸妈妈能不能猜到。', 'Your turn. Can your family guess your puzzle?') : L('你完成了“' + chapters[j].title + '”。下一章：' + coach[j + 1], 'Finished "' + chapters[j].title + '". Next: ' + coach[j + 1])
   journey.innerHTML = '<div class="travelTask pathPanel celebrate">' + storyScene(j) + '<h2>' + label + '</h2><p>' + content + '</p><p class="sol">' + L('已过 ' + trail.done + ' 关　★ ' + trail.stars.length, 'Cleared ' + trail.done + ' · ★ ' + trail.stars.length) + '</p><div class="talkCard"><b>' + L('离开屏幕试一试', 'Try Away from the Screen') + '</b><p>' + offscreenQuestions[j] + '</p></div><div class="row"><button onclick="trailHome(' + j + ')">' + L('路线图', 'Map') + '</button>' + (all&&!extra&&!repeat ? '<button class="gold" onclick="together()">'+L('我来出题','My turn')+'</button>' : all || extra || repeat ? '<button class="gold" onclick="' + (all ? 'reviewPick()' : 'trailHome()') + '">' + (all ? L('独立再练', 'Independent Retry') : L('回到当前关', 'Current Level')) + '</button>' : '<button class="gold" onclick="trailHome(' + (j + 1) + ')">' + L('下一章 ', 'Next Chapter ') + I('next') + '</button>') + '</div></div>'
   t = null; window.scrollTo(0, 0)
 }

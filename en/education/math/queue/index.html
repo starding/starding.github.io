@@ -120,7 +120,7 @@
 <path d="M-30 -36H30Q34 -36 34 -32V-6A6 6 0 0 0 34 6V32Q34 36 30 36H-30Q-34 36 -34 32V6A6 6 0 0 0 -34 -6V-32Q-34 -36 -30 -36Z" fill="var(--paper,#fff)" stroke="var(--faint,#9ba3b2)" stroke-width="2"/>
 <path d="M-24 -22H24M-24 21H24" fill="none" stroke="var(--faint,#9ba3b2)" stroke-dasharray="4 3" stroke-width="2"/>
 <text x="0" y="10" text-anchor="middle" style="font-size:31px;fill:var(--muted,#595f6b);font-weight:650" >12</text>
-</g><text x="62" y="154" text-anchor="middle" style="font-size:24px;fill:var(--muted,#595f6b);font-weight:500" >Desk</text><g data-pass="a1"><g transform="translate(148 51)">
+</g><text x="62" y="154" text-anchor="middle" style="font-size:24px;fill:var(--muted,#595f6b);font-weight:500" >Window</text><g data-pass="a1"><g transform="translate(148 51)">
 <path d="M-30 -36H30Q34 -36 34 -32V-6A6 6 0 0 0 34 6V32Q34 36 30 36H-30Q-34 36 -34 32V6A6 6 0 0 0 -34 -6V-32Q-34 -36 -30 -36Z" fill="var(--paper,#fff)" stroke="var(--primary,#163c9a)" stroke-width="2"/>
 <path d="M-24 -22H24M-24 21H24" fill="none" stroke="var(--faint,#9ba3b2)" stroke-dasharray="4 3" stroke-width="2"/>
 <text x="0" y="10" text-anchor="middle" style="font-size:31px;fill:var(--primary,#163c9a);font-weight:650" >13</text>
@@ -594,7 +594,7 @@ ready('crayon',(root,one,all)=>{
       start===0?local('从 0 量起，右端读数恰好等于蜡笔的长度。','At zero, the end reading happens to equal the length.'):
         local('右端对着 '+end+'。挪动蜡笔，这个数也会跟着变。','The tip points to '+end+'. This reading changes when the crayon moves.'),
       local(marks+'，共 4 条刻度线。两条相邻的线才围出一格。',marks+'. Four marks enclose three spaces.'),
-      local(end+' − '+start+' ＝ 3 英寸。每格长 1 英寸。',end+' − '+start+' = 3 inches. Each blue strip is one inch long.')
+      local(end+' − '+start+' = 3 英寸。每格长 1 英寸。',end+' − '+start+' = 3 inches. Each blue strip is one inch long.')
     ][mode]
     reset.textContent=start?local('移到 0 刻度','Start at 0'):local('移到 2 刻度','Start at 2')
   }

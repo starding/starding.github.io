@@ -237,7 +237,7 @@
  <path d="M1 202v8h68v-8" stroke="var(--primary,#163c9a)" stroke-width="2.5" fill="none"/><text x="35" y="238" text-anchor="middle" style="font-size:25px;fill:var(--primary,#163c9a);font-weight:650" >3</text></g></g></g>
 </svg>
 <div class="qCompare" role="group" aria-label="三种读法" hidden><button type="button" aria-pressed="false">读右端 <b>5</b></button><button type="button" aria-pressed="false">数刻度线 <b>4</b></button><button type="button" aria-pressed="true">数间隔 <b>3</b></button></div>
-<div class="qRead" aria-live="polite">5 − 2 ＝ 3 英寸。每格长 1 英寸。</div>
+<div class="qRead" aria-live="polite">5 − 2 = 3 英寸。每格长 1 英寸。</div>
 <figcaption>拖动蜡笔或按方向键，看看哪个数会变。</figcaption>
 </figure>
 
@@ -594,7 +594,7 @@ ready('crayon',(root,one,all)=>{
       start===0?local('从 0 量起，右端读数恰好等于蜡笔的长度。','At zero, the end reading happens to equal the length.'):
         local('右端对着 '+end+'。挪动蜡笔，这个数也会跟着变。','The tip points to '+end+'. This reading changes when the crayon moves.'),
       local(marks+'，共 4 条刻度线。两条相邻的线才围出一格。',marks+'. Four marks enclose three spaces.'),
-      local(end+' − '+start+' ＝ 3 英寸。每格长 1 英寸。',end+' − '+start+' = 3 inches. Each blue strip is one inch long.')
+      local(end+' − '+start+' = 3 英寸。每格长 1 英寸。',end+' − '+start+' = 3 inches. Each blue strip is one inch long.')
     ][mode]
     reset.textContent=start?local('移到 0 刻度','Start at 0'):local('移到 2 刻度','Start at 2')
   }

@@ -1304,7 +1304,7 @@ const units=[
  ['一样多吗','Match in pairs','两个数量都在眼前。合起来时要数两排，比较时只数没有配对的那一截。','Count both rows for the total. For the difference, match pairs and count what is left over.'],
  ['发生了什么','What changed?','分别找现在有多少、还剩多少、刚才来了多少。试着让孩子指出每个数说的是哪一批。','Find the new amount, the remainder or the change itself. Ask what each number counts.'],
  ['给故事找朋友','Story friends','先选和原题关系一样的故事，再指明图里要求的量。数字相同、答案相同都可能骗过眼睛。','Match stories by the role of the unknown. Equal numbers or equal answers can be misleading.'],
- ['把想法记下来','Write what you see','先让孩子用加法补齐，再用减法找出同一份。把一道减法带回三个故事，看她能不能说出得数各指什么。','Act before writing. Hide a part and connect a missing addend to subtraction.'],
+ ['把想法记下来','Write what you see','先让孩子用加法补全，再用减法找出同一份。把一道减法带回三个故事，看她能不能说出得数各指什么。','Act before writing. Hide a part and connect a missing addend to subtraction.'],
  ['轮到我来列式','Write my own','同一个“多”字，未知的可能是大数、小数或相差的部分。允许孩子用补加来表示减法。','The word “more” can occur with several unknowns. A missing-addend equation is welcome.'],
  ['让算式讲故事','Tell a story','从算式回到实物，搭出不同故事。让孩子当一次出题人，听听她如何解释每一个数。','Work backwards from symbols. Build a scene and let the child ask a question.'],
  ['换个地方试试','Take it with you','撤下预先摆好的图，先让孩子自己想办法。需要时再叫出摆一摆。最后把这个办法带进排队题。','Start with no diagram, then use counters if needed. Carry the idea to a queue.']
@@ -1346,7 +1346,7 @@ function makePlan(i,v) {
  const same={a:c,b:d-c,w:d,pal:2,item:'block'}
  switch(i){
  case 0:
-  add('count','scatter',L('我是 Yao。今天去春游，我来装苹果！','I’m Yao. Let’s pack apples for our trip!'),L('一共有几个苹果？','How many apples?'),tap,L('点过的会有小号码，每个苹果只数一次。','Each apple you tap gets a number. Count it once.'),X('最后数到 '+f+'，这一堆就有 '+f+' 个。','You ended on '+f+'. That tells you how many apples there are.'),{...pair,n:f,pal:10,role:'whole'})
+  add('count','scatter',L('我是 Yao。今天去春游，我来装苹果。','I’m Yao. Let’s pack apples for our trip.'),L('一共有几个苹果？','How many apples?'),tap,L('点过的会有小号码，每个苹果只数一次。','Each apple you tap gets a number. Count it once.'),X('最后数到 '+f+'，这一堆就有 '+f+' 个。','You ended on '+f+'. That tells you how many apples there are.'),{...pair,n:f,pal:10,role:'whole'})
   number('row',L('苹果排成了一排。','The apples are in a row now.'),L('现在有几个？','How many now?'),L('有谁拿走苹果了吗？也可以再点一次。','Did an apple go away? You can tap and count again.'),X('换了位置，还是 '+f+' 个。','Same apples, still '+f+'.'),f,{...pair,n:f,pal:10,role:'whole'})
   break
  case 1:
@@ -1405,7 +1405,7 @@ function makePlan(i,v) {
   add('symbol','hide',X('从全部 '+w+' 个里，去掉看得见的 '+a+' 个。','Start with all '+w+'. Leave out the '+a+' you see.'),L('找藏着的那部分，用哪个记号？','Which sign finds the hidden part?'),L('选一个记号','Choose a sign'),L('“−”读作减，从全部里去掉一部分。','Minus (−) leaves out a part of the whole.'),X('加和减都能讲这两盘苹果的故事。','Plus and minus tell the same apple story.'),{pal:1,both:true})
   break
  case 17:
-  for(let k=0;k<2;k++)number('compare',X('小兔有 '+w+' 颗星，小猫有 '+a+' 颗。','Bunny has '+w+' stars. Kitten has '+a+'.'),k?L('小兔的星星里，没配上的有几颗？','How many of Bunny’s stars have no match?'):L('小猫再添几颗，就一样多？','How many more for Kitten to tie?'),see,k?L('小猫要补的，正好是小兔多的。','Counting up and taking away find the same gap.'):L('这几颗正好能补齐。','These stars fill the gap.'),b,{item:'star',formula:k?'minus':'missing',both:!!k,pal:2})
+  for(let k=0;k<2;k++)number('compare',X('小兔有 '+w+' 颗星，小猫有 '+a+' 颗。','Bunny has '+w+' stars. Kitten has '+a+'.'),k?L('小兔的星星里，没配上的有几颗？','How many of Bunny’s stars have no match?'):L('小猫再添几颗，就一样多？','How many more for Kitten to tie?'),see,k?L('小猫要补的，正好是小兔多的。','Counting up and taking away find the same gap.'):L('这几颗正好能补全。','These stars fill the gap.'),b,{item:'star',formula:k?'minus':'missing',both:!!k,pal:2})
 
   {
    const stories=[
@@ -1448,7 +1448,7 @@ function makePlan(i,v) {
   eq(X('车上下来 '+c+' 人，还坐着 '+h+' 人。没有人上车。',c+' riders got off. '+h+' are still on board. Nobody got on.'),L('到站前有几人？','How many before the stop?'),L('下车的人一开始也在车上。','The people who got off were on the bus too.'),L('把下车的和留下的放回同一辆车。','Put both groups back on the bus.'),{a:c,b:h,w:h+c,pal:5,free:true,item:'block'},'whole')
   break
  case 26:{
-  number('queue',X('到公园啦！从 1 号排起，我是 '+(w+1)+' 号。','At the park! Tickets start at 1. I’m number '+(w+1)+'.'),
+  number('queue',X('到公园了。从 1 号排起，我是 '+(w+1)+' 号。','At the park. Tickets start at 1. I’m number '+(w+1)+'.'),
     L('我前面一共有几位？','How many are ahead of me?'),
     L('数到我前面那一位就停。','Stop at the friend just before me.'),
     X('第 '+(w+1)+' 个是我，排在我前面的有 '+w+' 位。','I am number '+(w+1)+', with '+w+' ahead of me.'),w,{beforeGate:true,role:'whole',pal:10})
@@ -1478,7 +1478,7 @@ function makeMatch(i,v,add) {
    L([['蓝积木','一样多','多的'],['我的花','一样多','多的']],[['Blue','Matched','Extra'],['My flowers','Matched','Extra']])
  const mirror=(v+i)%2===1
  const base={mirror,words,firstIcon:first?'block':second?'wing':'block',item:good[0],pal:i-11,a:x,b:y,w:z,role:second?'whole':'part',source:[m,n,t],pair:true}
- add('match','match',prompt,lead,L('选一个故事，再确认','Pick a story, then check'),hint,L('找到朋友了。轮到你给它配图。','A match! Now show where the question belongs.'),{...base,cards:pos?[foil,good]:[good,foil],answer:pos})
+ add('match','match',prompt,lead,L('选一个故事，再确认','Pick a story, then check'),hint,L('找到同类的故事了。轮到你给它配图。','A match. Now show where the question belongs.'),{...base,cards:pos?[foil,good]:[good,foil],answer:pos})
  add('point','strip',good[1],first?L('哪一段是藏着的橡果？','Which bar shows the hidden acorns?'):second?L('哪段是两筐合起来的？','Which bar is both baskets together?'):L('哪段是我多出来的花？','Which bar shows my extra flowers?'),L('看上面一整条和下面两段，点你要找的','Tap the whole bar or one of its parts'),hint,why,{...base,answer:second?'whole':mirror?'left':'right'})
 }
 
@@ -1582,7 +1582,7 @@ function gradeEq(){
  if(q.queue && !s.expr.includes('?') && sign==='−'&&a===q.w+1&&b===q.a)return L('把自己也数进去了。先看我前面一共有几人。','That counts me too. How many are ahead of me altogether?')
  const alsoSelf=q.queue&&((sign==='−'&&a===q.w+1&&b===q.a+1&&c===q.b)||(sign==='+'&&samePair(a,b,q.a+1,q.b)&&c===q.w+1))
  const family=alsoSelf||(sign==='+'&&samePair(a,b,q.a,q.b)&&c===q.w)||(sign==='−'&&a===q.w&&samePair(b,c,q.a,q.b))
- if(!family)return L('这道算式能算通。故事里的数各在哪里？','That equation works. Where are the numbers from this story?')
+ if(!family)return L('这道算式本身成立，但故事里的数各在哪里？','That equation works. Where are the numbers from this story?')
  if(!s.expr.includes('?')&&c!==answer){
   if(!s.findEntry)return 'point-to-answer'
   if(s.expr[s.pointed]!==answer)return L('这个数题目已经告诉你了。再看看，求出的是哪一个？','This amount was given. Which one did you find?')
@@ -1774,7 +1774,8 @@ room.addEventListener('click',e=>{
 })
 function boot(){
  document.documentElement.lang=L('zh-CN','en')
- document.title=L('拼拼看 · 从数数到加减法｜一个父亲的教育实验 · 数学 00','Piece by Piece · A Father’s Experiment in Education · Math 00')
+ document.title=L('拼拼看 · 从数数到加减法｜一个父亲的教育实验 · 数学 00','Piece by Piece · From Counting to Addition and Subtraction | A Father’s Experiment in Education · Math 00')
+ document.querySelector('meta[name=description]')?.setAttribute('content',L('和小动物一起分一分、补一补，找出不同故事里相同的数量关系，自己用加减法解决问题。','Count, compare, match related stories, and move from hands-on counting to addition and subtraction equations.'))
  const requested=Number(param.get('level'))
  const i=valid(requested-1,27)?requested-1:logbook.at
  start(i,requested?0:logbook.v,!requested)
@@ -2102,7 +2103,7 @@ function observation(){
  const logs=logbook.runs
  const ideas=L([
  '换了摆法，能不能说说为什么总数没变？重新数也可以。',
- '积木补齐了，问她“新放的有几块”。如果她报的是总数，请她只摸一摸新放的。',
+ '积木补全了，问她“新放的有几块”。如果她报的是总数，请她只摸一摸新放的。',
  '让她先找多出来的一段，再把两堆合起来。她的手指指向了哪里？',
  '遮住最后的画面，让她演一下刚才发生了什么。',
  '追问“这两个故事哪里一样”。听她说的是数字、结果，还是在找哪一份。',
@@ -2116,7 +2117,7 @@ function observation(){
  'Point out the gap, then combine both rows. Where does the finger go?',
  'Cover the last scene and ask the child to act out what happened.',
  'Do the stories match in numbers, answers, or the role of the unknown?',
- 'Build each side of the equation. Do they balance?',
+ 'In 8 − 3, why does 3 mean the hidden part in one story and the matched part in another? Ask your child to point it out.',
  'Ask what each number means. Listen for more than a keyword.',
  'Invite a subtraction story in which nothing is taken away.',
  'Listen first. Ask which objects the answer counts, whichever strategy was used.'
@@ -2141,7 +2142,7 @@ function openDesk(name='main'){
  const lang=new URL(location.href);lang.searchParams.set('lang',EN?'zh':'en');lang.searchParams.delete('level')
  let html=''
  if(name==='main')html=deskHeader(L('拼拼看','Piece by Piece'),false)+
- '<p class="quiet">'+L('一个父亲的教育实验 · 数学 00　从数数到加减法','A Father’s Experiment in Education · Math 00')+'</p>'+
+ '<p class="quiet">'+L('一个父亲的教育实验 · 数学 00　从数数到加减法','A Father’s Experiment in Education · Math 00 · From Counting to Addition and Subtraction')+'</p>'+
  '<div class="deskButtons">'+btn('close','',L('继续第 '+(s.i+1)+' 关','Resume level '+(s.i+1)),'primary')+
  btn('desk','map',L('闯关路线','Level map'),'secondary')+btn('desk','index',L('春游日记','Journal'),'secondary')+btn('variant','',L('换一组数字','Change numbers'),'secondary')+
  btn('again','',L('重玩这一关','Replay level'),'secondary')+btn('desk','parent',L('给家长','For grown-ups'),'secondary')+
@@ -2171,15 +2172,15 @@ desk.addEventListener('click',e=>{
 // Yao's field notebook. Each entry is a particular little story, separate from the replayed numbers.
 function morningLine(j) {
   return [
-    L('春游带六个梨。这盘挪一个到那盘，还是六个！','Six pears for our trip. I can move them from plate to plate and there are still six!'),
-    L('小猪藏起了几颗橡果。嘿嘿，幸好我刚才数过一共有几颗。','Piglet hid some acorns under a bowl. Good thing I counted them all first!'),
+    L('春游带六个梨。这盘挪一个到那盘，还是六个。','Six pears for our trip. Move one from this plate to the other, and there are still six.'),
+    L('小猪藏起了几颗橡果。幸好我刚才先数过一共有几颗。','Piglet hid some acorns under a bowl. Good thing I counted them all first.'),
     L('我和小猫一朵对一朵地摆。我多两朵。要是送它一朵呢？','Kitten and I paired up our flowers. I have two more. What if I give her one?'),
     L('两个苹果变成了五个。我差点就说小兔放了三个。等一下，小兔，你拿走过吗？','Two apples became five. I almost said Bunny put in three. Wait, Bunny, did you take any out?'),
     L('左边一群鸟，右边一群鸟。我想起了早上那两盘梨。','Birds on the left, birds on the right. They remind me of my two plates of pears.'),
     L('八颗星，挂好了三颗。还差几颗？我接着数，小猫用八减三。','Eight stars to hang. Three up. How many left? I counted on. Kitten took three from eight.'),
-    L('小猪说：“送人了，要减！”我说：“可你问的是原来有几颗呀！”','Piglet said, “I gave some away. Subtract!” I said, “But you asked how many you started with!”'),
-    L('我盖住一盘水果让爸爸猜。爸爸说：“你还没说一共有几个呀！”','I covered one plate of fruit and asked Dad how many I’d hidden. “Wait! How many are there altogether?”'),
-    L('到公园啦！前面的小伙伴进去了。我的票号没变，我还排在原来的位置吗？','At the park! Some friends went in. Same ticket. Am I still in the same place?')
+    L('小猪说：“送人了，要减。”我说：“可你问的是原来有几颗。”','Piglet said, “I gave some away, so subtract.” I said, “But you asked how many you started with.”'),
+    L('我盖住一盘水果让爸爸猜。爸爸说：“你还没说一共有几个。”','I covered one plate of fruit and asked Dad how many I’d hidden. “Wait—how many are there altogether?”'),
+    L('到公园了。前面的小伙伴进去了。我的票号没变，我还排在原来的位置吗？','At the park. Some friends went in. Same ticket—am I still in the same place?')
   ][j]
 }
 function morningScene(j) {
@@ -2452,7 +2453,7 @@ function morningScene(j) {
   if(![1,4,5].includes(j))near+=many(26,i=>sprig(i*41-23,354,rand()*1.24+.43,ink))
   const effect=`<g filter="url(#${id}brush)">${land}${set}</g>`
   const texture=`<rect width="960" height="338" filter="url(#${id}paper)" opacity=".23" style="mix-blend-mode:overlay"/>`
-  const caption=EN?morningLine(j):morningLine(j).split(/(?<=[，。！？])(?!”)|(?<=”)/).filter(Boolean).map(s=>`<span>${s}</span>`).join('')
+  const caption=EN?morningLine(j):morningLine(j).split(/(?<=[，。？])(?!”)|(?<=”)/).filter(Boolean).map(s=>`<span>${s}</span>`).join('')
   const art=(def+bg+effect+focus+near+texture).replace(/\d+\.\d{4,}/g,n=>String(Math.round(+n*100)/100))
   return `<figure class="yaoMorning"><svg aria-hidden="true" viewBox="0 0 960 338" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">${art}</svg><figcaption>${caption}</figcaption></figure>`
 }
@@ -2512,7 +2513,7 @@ function petals(give){
  const bouquet=(n,who)=>'<div><span>'+who+'</span>'+seq(n).map(()=>prop('flower')).join('')+'<b>'+n+'</b></div>'
  $('petalLab').innerHTML=`<div class="petals">${bouquet(a,'Yao')}${bouquet(b,castNames[2])}</div>`+
  btn('petal',1-give,give?L('还回来','Give it back'):L('送一朵','Share one'),'secondary')+
- '<div role="status">'+(give?L('我少一朵，它多一朵。现在一样多了！','One fewer for me and one more for Kitten. We’re even!'):L('我多两朵。送它一朵，谁会多？还是一样多？','I have two more. If I give one away, who has more? Or is it a tie?'))+'</div>'
+ '<div role="status">'+(give?L('我少一朵，它多一朵。现在一样多了。','One fewer for me and one more for Kitten. Now we have the same number.'):L('我多两朵。送它一朵，谁会多？还是一样多？','I have two more. If I give one away, who has more? Or is it a tie?'))+'</div>'
 }
 desk.addEventListener('click',e=>{
  const el=e.target.closest('button')

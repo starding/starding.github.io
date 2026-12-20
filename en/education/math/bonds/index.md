@@ -1,152 +1,152 @@
 # Why Don’t Kids Think to Add or Subtract When They Already Know How?
 
-After I finished [my last post on queue problems](/en/education/math/queue/), I realized there was a bit I hadn’t quite figured out myself.
+After finishing [my previous post on queue problems](/en/education/math/queue/), I realized there was one step I had not fully thought through myself.
 
-In the problem, the bank is serving ticket 12 and I’m holding ticket 18. Toward the end of the post I asked a question. If my daughter can write out the numbers 13 through 17, go back to the beginning and count how many people are waiting ahead of me, why bother learning to write an equation?
+In that example, the bank is serving ticket 12 and I hold ticket 18. Toward the end of the post, I asked a question: if my daughter can write out the numbers 13 through 17 and count them from the beginning to see how many people are waiting ahead of me, why learn to write an equation at all?
 
-My solution was to change ticket 18 to ticket 180.
+My answer then was to change ticket 18 to ticket 180.
 
-Come to think of it, changing 18 to 180 would be a pretty good way to convince my daughter there was something wrong with her father. What on earth was he making her draw a hundred and sixty-odd circles for? But once she’d decided that drawing all those circles was a pain, how exactly was it supposed to occur to her to subtract?
+In hindsight, changing 18 to 180 would mainly leave my daughter wondering why her father wanted her to draw more than a hundred circles. Even after deciding that drawing so many circles is tedious, how would she arrive at subtraction from that?
 
-I skipped right over that question and went on at some length about why we subtract 12 from 179.
+I skipped over that step and went on at length to explain why 179 − 12 works.
 
-Something’s been puzzling me lately as I’ve been doing math with my daughter, who’s in first grade. If I write down the numbers and put a plus or minus sign between them, she can work out the answer just fine. Give her an actual problem to solve, even one involving a couple of very small numbers, and she may never make the connection with the addition and subtraction she’s learned.
+Lately, while working on math with my first-grade daughter, one question has stayed with me. If I write down two numbers with a plus or minus sign between them, she calculates the answer without difficulty. Give her a real situation—even with very small numbers—and she may not connect it to the addition and subtraction she already knows.
 
-At first I thought she had a pretty good grasp of addition and a much shakier grasp of subtraction. In particular, I had the impression she didn’t know what subtraction was good for. Then I started to wonder how I’d decided she had such a good grasp of addition in the first place.
+At first I assumed she understood addition fairly well and subtraction less well, especially what subtraction is used for. Then I began to question what evidence I had that she genuinely understood addition in the first place.
 
 ## “Put Down 5 More” and “Keep Going Until You Have 8”
 
-Suppose there are 3 blocks on the table and a whole basket of them nearby. I ask my daughter to take 5 more from the basket and tell me how many there are altogether.
+Suppose there are 3 blocks on the table and a full basket of blocks nearby. I ask my daughter to take 5 more from the basket, place them on the table, and tell me how many there are altogether.
 
-If she puts down the 5 blocks, counts the lot from the beginning and tells me there are 8, she’s got the answer right. What if, once we’ve counted the first 3, I turn a box upside down over them and then ask her to put down 5 more?
+If she places 5 blocks on the table, counts all of them from the beginning, and answers 8, she has solved the problem. What if, after counting the initial 3 blocks, I cover them with an overturned box and then ask her to add 5 more?
 
-To keep counting, she has to do something with that 3 we just got. When she puts down the first new block, she says “4.” When she puts down the second, she says “5.” And so on.
+Now that earlier count of 3 matters. The first 3 blocks are out of sight, so she says “4” for the first new block, “5” for the second, and continues counting from 3.
 
-If all I asked her was how many blocks there were on the table, she could count them, tell me “3” and be done with it. Here she gets to keep the answer from one count and pick up from there the next time she counts.
+If I had only asked how many blocks were on the table, she would count them, answer 3, and finish. Here the situation changes: the result of the previous count is retained as the starting point for the next count.
 
-With a whole basket of blocks to choose from, **what number should she stop at?**
+Yet with a full basket of blocks sitting beside her, **at what number should she stop?**
 
-Eight, obviously. But the whole point of asking her the question was for her to find out how many blocks there were altogether. How can I expect her to know ahead of time that she should stop at 8?
+I know the total is 8, of course. The entire purpose of the question, however, is for her to find that total; I cannot expect her to know in advance that she should stop at 8.
 
-Give it a try. Each time you put down a block, count aloud from where you left off at 3. On your fingers, start over at 1. Keep track of both counts.
+Try it directly. Each time you place a block, count aloud from 3 while raising your fingers starting from 1, recording both counts side by side.
 
 {{fig:stop}}
 
-The top row keeps count of all the blocks on the table. The bottom row counts just the ones you’ve put down since you started. Stop when the bottom row gets to 5 and see where you’ve got to on the top row.
+The top row tracks the total number of blocks on the table; the bottom row counts only the newly added blocks. Stop when the bottom row reaches 5, and read the number on the top row.
 
-Now let me rephrase the question.
+Now rephrase the problem.
 
-> There are 3 blocks on the table. Keep putting down blocks until there are 8. How many did you just put down?
+> There are 3 blocks on the table. Keep adding blocks until there are 8. How many blocks did you add?
 
-If I took a video of my daughter doing each of these problems and turned off the sound, I doubt anyone could tell which was the addition problem and which was the subtraction problem. For that matter, even the numbers she says out loud could be exactly the same both times. Four, five, six, seven, eight.
+If I recorded both tasks on video and muted the sound, it would be nearly impossible to tell which one was the addition problem and which was the subtraction problem. Even the numbers she says aloud—4, 5, 6, 7, 8—can be identical in both cases.
 
-The first time, the 5 on the bottom tells her when to stop, and she reads off the 8 on top. The second time, the 8 on top tells her when to stop, and she reads off the 5 on the bottom.
+The only difference lies in what signals the stop: in the first problem, the 5 on the bottom row tells her when to stop, and she reads the 8 on top; in the second, the 8 on top tells her when to stop, and she reads the 5 on the bottom.
 
-We often tell kids to add when they put things in and subtract when they take things out. She’s putting blocks on the table both times. How did the second one turn into a subtraction problem?
+When teaching operations, we often say that putting things in means addition and taking things away means subtraction. Here she puts blocks onto the table both times. Why does the second problem turn into subtraction?
 
-If I were to write down what she actually did, in the order she did it, I’d be inclined to write 3 + □ = 8.
+Written in the order of her actual actions, `3 + □ = 8` is far more natural.
 
-Once she’s put down all 8, lift the box and we can see 8 blocks. Now put the box back exactly where it was. How many blocks can we still see?
+Once all 8 blocks are on the table, tap the box in the figure to reveal all of them, then cover those 3 blocks again. How many remain in view?
 
-That’s a familiar subtraction problem. **The 3 blocks I just covered up out of the 8 are precisely the 3 that were there to begin with, the ones she didn’t have to fetch.** The ones still in sight are the ones she got from the basket.
+Now it becomes a familiar subtraction problem. The key point is that **the 3 blocks covered up out of the 8 are precisely the 3 that were already on the table at the start—the ones she did not have to fetch.** The visible blocks are naturally the ones she took from the basket.
 
-So if she counts on from 3 to 8 and has 5 fingers up by the time she’s done, I doubt I’m telling her anything particularly useful by reminding her that this is a subtraction problem. I might get a little further going the other way. I could point to those 5 fingers and show her that the 8 − 3 she’s been doing in her head all this time tells her exactly how many times she just put a block on the table.
+Seen this way, if she counts on from 3 to 8 and raises 5 fingers, reminding her afterward that “this is a subtraction problem” adds very little useful information. Going in the opposite direction may help more: pointing to those 5 fingers and showing her that the `8 − 3` she already computes mentally yields the exact number of blocks she just added.
 
-## How Many More Birds Than Worms Are There?
+## How Many More Birds Than Worms?
 
-Reading up on this, I came across [an experiment](https://files.eric.ed.gov/fulltext/ED252410.pdf#page=22) that caught my interest.
+While reading on this topic, I came across [an experiment](https://files.eric.ed.gov/fulltext/ED252410.pdf#page=22) conducted by Hudson.
 
-Show a child a picture of some birds and some worms. There are more birds than worms. How many more birds than worms are there?
+Children are shown a drawing with several birds and several worms and asked: “How many more birds than worms are there?”
 
-Or try asking it this way. Suppose the birds all race over to grab the worms. Each bird can get at most one. Once all the worms are gone, how many birds will have missed out?
+Then the question is rephrased: “Suppose the birds all race over to get the worms, and each bird can get at most one worm. Once all the worms are taken, how many birds do not get a worm?”
 
-Hudson gave the children 8 problems of each kind and counted how many got at least 6 of the 8 right. Of the 28 first graders, 64% met that mark with the first wording. With the second, all 28 did. Among the 24 kindergartners, the figures were 25% and 96% respectively.[^1]
+Hudson gave children 8 problems of each type, setting at least 6 correct as the mastery threshold. Among 28 first graders, 64% reached that threshold with the first wording, whereas all 28 did with the second. Among 24 younger children in kindergarten, the rates were 25% and 96% respectively.[^1]
 
-Let’s use our old numbers, 8 and 3. Pick any 3 birds and give them a worm apiece.
+Using the same numbers as before—8 and 3—choose any 3 birds and give each one a worm.
 
 {{fig:birds}}
 
-What I like about this example is that if a child asked me which birds were the extra ones, I’d be hard pressed to answer. The last 5 in line? Says who?
+If a child asks which specific birds are the “extra” ones, the question is difficult to answer. Claiming it is the last 5 birds in line has no clear justification.
 
-Once the birds have scrambled for the 3 worms, it’s perfectly obvious which ones didn’t get one.
+Framing the scene as dividing up worms changes this: once the 3 worms are distributed, it is immediately clear which birds did not get one.
 
-Try handing out the worms again. A bird that missed out last time might get one this time. The number of birds that go without a worm, though, never changes.
+Distribute the worms again. A bird that missed out the first time may get one this time, yet the number of birds left without a worm never changes.
 
-**To know which birds won’t get a worm, I have to wait until the scramble is over. To know how many won’t get one, I don’t even have to wait for it to start.**
+**To know which birds go without a worm, we have to wait until the worms are distributed. To know how many go without one, we can calculate the answer before distribution even starts.**
 
-Well, there’s one answer to my original question about what subtraction is good for.
+That directly answers my earlier question about what subtraction is for.
 
-Of course, a child could just draw a line from each worm to a bird and count the birds with no line. Even if she got all 8 problems right, I’d have no grounds for saying she’d done 8 subtractions.
+Of course, a child can draw a line connecting each worm to a bird and count the unpaired birds. Even if she answers all 8 questions correctly, that alone does not establish that she performed 8 subtractions.
 
-## What Exactly Am I Subtracting from 8?
+## What Is the 3 Being Subtracted from 8?
 
-On second thought, there’s something else here that bothers me.
+Looking closer reveals another subtle point.
 
-Eight birds, 3 worms, 8 − 3 = 5. If my daughter added 8 birds and 3 worms and told me we had 11 birds, I’d want to know when she started counting worms as birds.
+Eight birds and 3 worms: `8 − 3 = 5`. If my daughter added 8 birds and 3 worms and told me there were 11 birds, I would ask why she was counting worms as birds.
 
-And here I am subtracting 3 worms from 8 birds. How come I get to do that?
+Yet now I am subtracting 3 worms from 8 birds. Why is subtraction valid here?
 
-It makes more sense if I put back the step I left out. There are 3 worms. Each bird gets at most one. Once all 3 worms are accounted for, exactly 3 birds have a worm. Those 3 birds are what I’m subtracting from the 8 birds.
+Restoring the omitted intermediate step makes the logic clear. There are 3 worms, distributed one per bird until none remain, so exactly 3 birds receive a worm. What we subtract from the 8 birds is those 3 birds.
 
-The old standby for teaching subtraction when I was little went something like this. You have 8 apples and eat 3. How many do you have left? Put that alongside the other two problems and tap the 3 in the equation. What are we subtracting each time?
+When teaching subtraction, the most common example is: “There are 8 apples; 3 are eaten; how many are left?” Place that alongside the previous two examples and tap the 3 in the equation to see what is subtracted in each case.
 
 {{fig:relations}}
 
-With the apples, it’s easy enough to see that the 3 I ate were part of the 8 I had to begin with.
+With the apples, the 3 eaten apples were part of the original 8 from the beginning, which is immediately obvious.
 
-With the blocks, there are only 3 on the table at the moment. Eight is how many I want her to end up with. She has to see the 3 sitting in front of her now as part of the 8 that will be there later.
+With the blocks, only 3 are currently on the table, while 8 is the target total after she finishes adding. She has to treat the 3 blocks in front of her as part of a future total of 8.
 
-With the birds and the worms, all 8 birds and all 3 worms are right there in front of us. I have to use the number of worms to work out the size of a group of birds.
+With the birds and worms, all 8 birds and all 3 worms are visible at once. We have to infer the size of a subset of birds from the count of worms.
 
-I think I’ve worked out how I came to the conclusion that my daughter knew how to add and subtract.
+Writing this out clarified how I originally concluded that my daughter already knew addition and subtraction.
 
-I wrote 8 − 3 = □ on a sheet of paper and asked her to fill in the blank. It looked as though I’d given her two numbers. Along the way, I’d quietly filled in the minus sign for her as well.
+I wrote `8 − 3 = □` on paper and asked her to fill in the blank. On the surface, I gave her two known numbers; in reality, I had already filled in the minus sign for her.
 
-**I wanted to know when it would occur to her to subtract. And when I gave her a mental arithmetic problem to find out, I’d already put in the minus sign.**
+**I wanted to see when my daughter would recognize a situation as subtraction, yet when I tested her with arithmetic exercises, I had already written the minus sign in advance.**
 
-Once I write 8 − 3, all the differences between the three stories disappear. That’s also what I find so interesting about math. Having gone to all the trouble of figuring out what 8 − 3 comes to, I get to use the answer again the next time I run into something that has absolutely nothing to do with eating apples. There’s just one catch. I have to be able to tell it’s the same problem.
+Once written as `8 − 3`, every distinction among the three situations disappears. That is the value of mathematical abstraction: after mastering `8 − 3` once, you can reuse the exact same relationship in a setting that looks unrelated to eating apples—provided you can recognize that the underlying numerical structure is the same.
 
-## The 11 People Who Have Already Left
+## The 11 People Who Already Left
 
-Back to the bank. Suppose tickets are issued and called in order from 1, one ticket per person. The first 11 customers have finished their business and gone home. The teller is serving number 12. I have number 18.
+Return to the bank queue. Suppose tickets are issued and called sequentially from 1, one per person. The first 11 customers have finished and left, number 12 is at the counter, and I hold number 18.
 
 {{fig:bank}}
 
-If I’m drawing the queue, the furthest back I’ll go is 12. Why on earth would I draw numbers 1 through 11? They’ve gone home.
+If I draw the queue, I start at number 12 at the earliest. Customers 1 through 11 have already left; there is no reason to draw them.
 
-That 179 minus 12 I explained with such confidence in my last post becomes 17 minus 12 when I go back to the smaller numbers. Do those 11 people who’ve left figure in the 17?
+Yet the `179 − 12` I explained in my previous post becomes `17 − 12` with smaller numbers. Does that 17 include the 11 people who have already left?
 
-They do. And they’re in the 12 I subtract, too.
+It does—and so does the 12 being subtracted.
 
-So to do the subtraction my way, my daughter first has to invite those 11 people back into the bank.
+In other words, to apply subtraction using the method I taught my daughter, we first have to bring those 11 departed customers back into the line.
 
-I spent a good part of my last post explaining why that worked. Even if I’d made it perfectly clear, my daughter would still have been within her rights to ask me, “How did you ever think of counting the people who’d gone home?”
+In the previous essay, I spent considerable space verifying why that calculation is valid. Looking back, even if my explanation were completely rigorous, my daughter could reasonably ask: “They have already left—why would you think to count them?”
 
 ## Joshua Trees
 
-Ten years ago, in [a post about metaphor](/en/2016/02/26/metaphor/), I quoted the story Robin Williams tells at the beginning of *The Non-Designer’s Design Book*. She’d lived in a neighborhood for over a decade. Then she learned to identify a Joshua tree from a book, went for a walk and discovered the neighborhood was full of them.
+Ten years ago, in [a post on metaphor](/en/2016/02/26/metaphor/), I quoted the opening story from Robin Williams’s *The Non-Designer’s Design Book*: after living in the same neighborhood for over a decade, she learned to recognize a Joshua tree from a book, went outside for a walk, and realized the neighborhood was full of them.
 
-I wrote at the time that we form a concept from experience, and that once we have the concept, we start paying more attention to the things around us that fit it.
+I wrote at the time that we build a concept out of experience, and once we possess that concept, we notice matching instances around us far more readily.
 
-In a field guide to trees, you can put a photograph of a Joshua tree next to the description. Take the book outside and you’ve got a fair chance of spotting one. If I were putting together a book on subtraction, what picture would I put next to it?
+With a Joshua tree, however, you can at least take a photograph and compare it against trees outside. If I needed a single illustration for subtraction, what picture would belong beside it?
 
-I could put in a picture of someone eating apples. Then we’d walk out the front door and see a flock of birds scrambling for worms.
+Choose a picture of eating apples, and outside we encounter birds dividing up worms.
 
-I ended up making another little game, [Piece by Piece](/en/education/math/bonds/play/). It comes before *Line Up* in the series, so I’ve numbered it Math 00. Making *Line Up*, I spent quite a bit of time collecting different ways of asking the same kind of question. This time I went looking for problems that seem to have nothing whatsoever to do with one another, to see if my daughter would put them in the same pile.
+I later built another practice app, [Piece by Piece](/en/education/math/bonds/play/), placed ahead of *Line Up* as Math 00. While creating *Line Up*, I spent much effort collecting different ways of phrasing the same class of problem. This time I did the opposite: I gathered problems that look unrelated on the surface to see whether my daughter would group them together.
 
-There are 3 birds in a tree and 5 more fly in. How many are in the tree now? Which of these two problems is more like that one?
+For instance: there are 3 birds in a tree, and 5 more fly in; how many birds are in the tree now? Which of the following problems is closer to it?
 
-* There are 2 carrots in one basket and 4 in another. How many in all?
-* I have 9 shells and give 1 away. How many do I have left?
+* There are 2 carrots in one basket and 4 in another; how many carrots are there in all?
+* There are 9 shells, and 1 is given away; how many shells are left?
 
-Sort by the answer and of course the birds belong with the shells. Both give you 8. I had the birds and the carrots together when I designed the game because you have to count both groups in each case. If she picked the shells, I’d have to ask how she was sorting them.
+Sorting by the answer puts birds and shells together, since both equal 8. By the structure I had in mind, birds and carrots belong together because both combine two parts to find a whole. If she chooses the shells, I should ask first what criterion she used to group them.
 
-The game does have one fairly obvious flaw. The subtitle is “From Counting to Addition and Subtraction.” Before she’s even opened it, I’ve given away how I’m hoping she’ll solve the problems.
+Using this app to test whether my daughter turns to addition and subtraction spontaneously has a built-in limitation, however. Its subtitle is “From Counting to Addition and Subtraction”—before she opens a single level, the goal is already announced.
 
-Suppose there are 8 of us for dinner. There are already 3 pairs of chopsticks on the table and the chopstick holder is right there. If it were my job to set the table, I’d probably just go around putting a pair wherever one was missing. I might well finish without the faintest idea how many pairs I’d just put down. Why on earth would I expect a first grader to write out a subtraction problem first?
+Suppose 8 people are having dinner at home, 3 pairs of chopsticks are already on the table, and the chopstick holder sits right beside us. If I set the table myself, I would likely place one pair at each empty seat and finish without noticing how many pairs I had taken. What basis is there for expecting a first grader to write a subtraction equation first?
 
-Next time I might try it with the same 8 people and the same 3 pairs on the table. Only this time the chopstick holder stays in the kitchen with me. I’ll call out to my daughter in the dining room.
+Next time I can change one condition: the same 8 people, the same 3 pairs on the table, except the chopstick holder stays in the kitchen.
 
-“I’ll bring the chopsticks over while I’m here. How many more pairs do we need?”
+From the kitchen, I can ask my daughter in the dining room: “I’m coming over now and can bring the chopsticks along—how many more pairs do we need?”
 
-[^1]: The figures come from Riley, Greeno and Heller’s account of Hudson’s study in [Table 4.7 of *Development of Children’s Problem-Solving Ability in Arithmetic*](https://files.eric.ed.gov/fulltext/ED252410.pdf#page=22). They give the proportion of children who met the criterion above. I’ve adapted the questions for the illustration here, changing both the numbers and the drawing.
+[^1]: Data from Riley, Greeno, and Heller’s summary of Hudson’s study in [Table 4.7 of *Development of Children’s Problem-Solving Ability in Arithmetic*](https://files.eric.ed.gov/fulltext/ED252410.pdf#page=22), reporting the proportion of children meeting the criterion above. The interactive figure here preserves the framing while adapting the numbers and visual presentation.
