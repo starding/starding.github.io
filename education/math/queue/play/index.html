@@ -977,6 +977,44 @@ body.travelling:has(.quietTask.race) .pageArt{opacity:.88}
  #journey .quietTask.race #biggerNext{grid-column:1/-1;justify-self:center}
 }
 
+/* A pair of friends represents the run of ranks on the track below it. */
+#journey .quietTask.race .raceCompact .raceView{
+ --raceWindow:var(--raceCount);
+ --raceCell:min(99cqw / var(--raceCount),14dvh,320px);
+ --raceFont:clamp(13px,min(3.2dvh,var(--raceCell) * .23),60px);
+ overflow:hidden
+}
+.raceCompact .raceSpot:before{width:2.22em}
+.raceCompact .raceBlock .raceSpot:before{width:min(96%,4.15em);background:#ffe9cc}
+.raceCompact .racePair{display:flex;width:100%;align-items:flex-end;justify-content:center}
+#journey .raceCompact .racePair .pal{width:57%;flex:none}
+#journey .raceCompact .racePair .pal+.pal{margin-left:-19%}
+#journey .raceCompact .raceActor .raceCount{
+ font-size:min(var(--font),calc(var(--raceCell)*.21));
+ background:#fff6da;color:#744222;bottom:calc(100% + .48em)
+}
+#journey .raceCompact:lang(en) .raceActor .raceCount{font-size:min(var(--font),calc(var(--raceCell)*.16))}
+#journey .raceCompact .raceActor .raceCount:after{border-top-color:#fff6da}
+.raceCompact .racePick{width:min(23cqw,5.35em);gap:.11em}
+.raceCompact .racePicks{gap:min(1.6cqw,1em)}
+@media(max-width:440px){
+ #journey .quietTask.race .raceCompact .raceView{--raceCell:min(99cqw / var(--raceCount),14dvh,29vw)}
+ .raceCompact .racePick{font-size:clamp(13px,4.15vw,17px)}
+ .raceCompact .racePick b{font-size:1.22em}
+ .raceCompact .raceResult{font-size:16px}
+}
+@media(max-height:560px){
+ #journey .quietTask.race .raceCompact .raceView{--raceCell:min(99vw / var(--raceCount),21dvh,86px);--raceFont:13px}
+ #journey .raceCompact .raceActor>.pal{width:min(15dvh,69%)}
+ #journey .raceCompact .raceActor .mark:not(.raceCount){font-size:13px;bottom:calc(100% + 4px)}
+ .raceCompact .raceBlock .raceSpot{font-size:min(13px,calc(var(--raceCell)*.2))}
+ .raceCompact .racePick{width:min(15vw,5em);font-size:clamp(14px,2.5vw,16px)}
+ .raceCompact .raceResult{font-size:16px}
+}
+@media(max-width:350px) and (max-height:620px){
+ #journey .quietTask.race.solvedTask:has(.raceCompact) .tControl .say{font-size:14px;line-height:1.26}
+}
+
 body.travelling:has(.quietTask:is(.guess,.sides,.hop,.ticket,.race,.forest)) .pageArt{opacity:.86}
 #trailRange:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:.42em;font-size:.89em;margin:.5em auto .8em}
 #trailRange span{margin-right:auto;font-weight:650}
@@ -1295,6 +1333,210 @@ body.travelling:has(.quietTask:is(.guess,.sides,.hop,.ticket,.race,.forest)) .pa
 }
 @media(max-width:490px) and (orientation:landscape){
  #journey .quietTask:is(.write,.fill):has(#tripHint[hidden]) .scratch:not([open]){position:relative;left:auto;transform:none;width:90%}
+}
+
+/* A break in the path hides the middle only. Tree controls remain large. */
+.fwGame{display:grid;justify-items:center;align-items:center;gap:clamp(15px,3.2dvh,72px);font-size:var(--font);padding-block:1dvh}
+.fwGame .foPick{gap:clamp(6px,1.4vw,35px)}
+.fwGame .foPick button{font-size:clamp(16px,min(5.2vw,3.2dvh),60px);padding:0 .54em;min-width:min(5.5em,28vw)}
+.fwGame .foPick button:lang(en){font-size:clamp(13px,min(3.5vw,2.7dvh),52px);padding-inline:.42em;min-width:0}
+.fwLong,.fwLog,.fwRing{display:flex;position:relative;justify-content:center;align-items:flex-end;height:clamp(145px,29dvh,560px);width:min(80vw,127dvh);padding-bottom:clamp(54px,8.6dvh,150px)}
+.fwGround{position:relative;isolation:isolate;width:100%;height:clamp(12px,2.3dvh,50px);border-radius:9em;background:linear-gradient(to right,#e9bb80 25%,#e9bb8000 40% 60%,#e9bb80 75%)}
+.fwGround:before,.fwTable:before{content:'';position:absolute;inset:-68% -10% -84%;z-index:-1;background:#b4d16a;border-radius:50%;box-shadow:0 .34em #9dbc59}
+.fwGround:before{background:linear-gradient(90deg,#b6d56f 32%,#c8df93 46% 54%,#b6d56f 68%)}
+.fwGround:after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#f5cd91 24%,#f5cd9100 39% 61%,#f5cd91 76%);border-radius:9em}
+.fwSkip{position:absolute;bottom:155%;left:32%;width:36%;font-size:clamp(12px,min(3.4vw,2.1dvh),41px);color:#3d604c;font-weight:660;text-align:center;line-height:1.25}
+.fwSkip:after{content:'•••';display:block;position:absolute;top:145%;width:100%;letter-spacing:.26em;padding-left:.26em}
+.fwTree{display:flex;align-items:end;justify-content:center;position:absolute;bottom:12%;transform:translateX(-50%);width:min(13.6%,15dvh)}
+.fwTree svg{width:100%;height:auto;transform-origin:50% 95%}
+.fwTree .foTall{display:none}
+.fwTree.foEdge{padding:0;border:0;background:none;box-shadow:none;min-width:44px;min-height:44px}
+.fwTree.foEdge span{position:absolute;left:50%;translate:-50%;top:calc(100% + .38em);height:clamp(44px,6dvh,112px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:#fffaf0;color:#176d58;box-shadow:0 .16em #85a755}
+.fwTree.foEdge span:before,.fwTree.foEdge span:after{content:'';background:currentColor;height:8%;width:40%;border-radius:1em;position:absolute}
+.fwTree.foEdge span:after{transform:rotate(90deg)}
+.fwTree.foEdge[aria-pressed=true] span:after{display:none}
+.fwTree.foEdge[aria-pressed=true] span{color:#ab542c}
+.fwHops{width:min(69vw,114dvh);left:max(-4.4vw,-7dvh);padding-bottom:clamp(52px,8dvh,140px)}
+.fwHops .fwGround:before{inset:-64% -23% -270% -12%}
+.fwRabbit,.fwWalker{position:absolute;left:0;top:105%;width:min(16%,10.8dvh);transform-origin:50% 95%;translate:-50% -32%;pointer-events:none}
+.fwRabbit .pic,.fwWalker .pic{width:100%;height:auto}
+.fwRing{padding:clamp(41px,7dvh,130px) 0 2.2em;width:min(72vw,62dvh);height:clamp(153px,31dvh,630px)}
+.fwTrack{width:100%;height:100%;position:relative;isolation:isolate;border-radius:50%;box-shadow:0 0 0 .46em #e9c383,0 .14em 0 .55em #c69966,0 0 0 1.04em #a8c876,0 .3em 0 1em #86ad59;background:#b7d887}
+.fwTrack .fwTree{width:min(18%,8dvh);margin-bottom:-.32em}
+.fwFade{position:absolute;top:0;left:50%;transform:translate(-50%,-46%);color:#537e51;background:#c9dc9c;letter-spacing:.28em;padding:0 .52em 0 .8em;line-height:1.3;border-radius:50%}
+.fwWalker{left:50%;top:auto;bottom:0;translate:0 20%;transform:translateX(-50%);width:min(18%,8dvh);z-index:3}
+.fwTrack .fwTree:first-child{translate:-52%}
+.fwFlag{position:absolute;bottom:0;left:57%;padding:0;width:clamp(44px,min(12vw,7.7dvh),175px);background:none;box-shadow:none;border:0;z-index:4}
+.fwFlag svg{width:100%;height:auto;overflow:visible;transform-origin:10% 100%}
+.fwVisited .fwFlag:before{content:'';position:absolute;width:51%;height:12%;bottom:-3%;left:-14%;background:#eb8932;border-radius:50%}
+.fwTable{width:100%;position:relative;isolation:isolate;height:clamp(45px,9dvh,169px)}
+.fwTable:before{inset:50% -8% -24%}
+.fwTable .foSaw{width:clamp(82px,min(21vw,17dvh),320px);bottom:85%}
+.fwTable .foSaw:after{min-width:26px;min-height:26px;right:-.64em}
+.fwTable .foSaw[hidden]{display:none}
+.fwLog{height:clamp(147px,27dvh,504px);width:min(74vw,101dvh);padding-bottom:clamp(35px,6dvh,106px)}
+.fwReport{position:absolute;top:calc(100% + .5em);text-align:center;left:50%;translate:-50%;background:#fffbeddb;border-radius:1em;padding:.18em .9em;width:max-content;font-size:var(--font);font-weight:640;line-height:1.22;color:#345d4e}
+.fwBundle{flex:1.4;display:grid;place-items:center;background:#e8c992;letter-spacing:.28em;padding-left:.28em;color:#73452f;border-block:.32em solid #ce8c50}
+@media(prefers-reduced-motion:no-preference){
+ .fwTree.foNew[aria-pressed=true] svg{animation:foGrow .34s ease-out}
+ .fwFlag:active svg{transform:rotate(-10deg)}
+}
+@media(max-width:440px) and (min-height:660px){
+ .fwTree .foTall{display:block}
+ .fwTree .foTall+svg{display:none}
+ .fwLong{height:clamp(140px,22dvh,210px)}
+ .fwGame .foPick button:lang(en){font-size:clamp(13px,3.7vw,16px)}
+ .fwGame .foPick{gap:6px}
+}
+@media(max-height:650px){
+ .fwGame{gap:12px;padding:0}
+ .fwLong,.fwRing,.fwLog{height:132px}
+ .fwTree{width:min(14%,9dvh)}
+ .fwRing{padding:34px 0 1.3em}
+ .fwTree.foEdge span{top:calc(100% + .22em)}
+ .fwGame .foPick{min-height:46px}
+ .fwGame .foPick button{height:44px}
+}
+@media(max-height:490px) and (orientation:landscape){
+ .fwGame{display:flex;justify-content:center;gap:7vw}
+ .fwLong,.fwRing,.fwLog{width:40vw;height:112px}
+ .fwLong{padding-bottom:47px}
+ .fwLog{padding-bottom:30px}
+ .fwTable{height:36px}
+ .fwTable .foSaw{width:69px}
+ .fwHops{width:34vw;left:-2vw;padding-bottom:33px}
+ .fwHops .fwRabbit{width:36px}
+ .fwTrack .fwTree{width:10dvh}
+ .fwWalker{width:10dvh}
+ .fwTree.foEdge{width:40px;min-width:40px}
+ .fwTree.foEdge svg{max-width:34px}
+ .fwTree.foEdge span{top:100%}
+ .fwSkip{font-size:12px}
+ .fwGame .foPick button{min-width:0;font-size:16px}
+ .fwGame .foPick button:lang(en){font-size:13px;padding-inline:.32em}
+ .fwGame .foPick strong{line-height:1.1;min-width:0}
+ #journey .quietTask:has(.fwGame) .tControl .say{line-height:1.2;min-height:0}
+}
+@media(max-height:350px) and (orientation:landscape){
+ .fwLong,.fwRing,.fwLog{height:101px}
+ .fwGame:lang(en){gap:5vw}
+ .fwGame:lang(en) .fwLong:not(.fwHops){width:37.5vw}
+ .fwTable .fwReport{top:calc(100% + .38em)}
+ .fwGame:lang(en) .foPick{width:48vw}
+ .fwReport{font-size:14px}
+ .fwTable .foSaw{width:61px}
+ .fwRing{padding:29px 0 1.4em}
+ #journey .quietTask:has(.fwGame) .question:lang(en) h1{font-size:17px}
+}
+
+#desk .previousStory{display:block;margin:1em auto .35em;text-align:center;font-weight:650;text-underline-offset:.2em;color:#236852}
+#desk #trailRange:not([hidden]){display:grid;grid-template-columns:repeat(3,1fr);gap:.38em}
+#desk #trailRange span{grid-column:1/-1}
+#desk #trailRange button{padding-inline:.18em;white-space:nowrap}
+#journey .longWalk .stone{width:min(1.6vw,.8em)}
+#journey .longWalk .tens{background:#658d82}
+#journey .longWalk .tens b{color:#42695c;font-weight:550;font-size:.92em;top:1.4em}
+#journey .longWalk .lift b{top:2.48em}
+#journey .tryHands{display:grid;justify-items:center;gap:.52em;margin-top:.65em}
+#journey .tryHands .buddy{display:grid;justify-items:center;align-content:end}
+#journey .tryHands .buddy b{font-variant-numeric:tabular-nums}
+#journey .tryHands small{font-size:.86em;font-weight:680}
+#journey .spanHint{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.28em;margin-bottom:.3em}
+#journey .spanHint b{display:block;border-radius:.52em;padding:.28em .6em;background:#e2efdf;color:#235046}
+#journey .spanHint b:nth-child(2){background:#ffe6aa}
+@media(max-width:480px){
+ #desk #trailRange button{font-size:.94em}
+ #journey .hundredPath .partial{gap:.14em}
+ #journey .hundredPath #mathDisplay{font-size:min(6.6vw,1.4em)}
+ #journey .hundredPath .guessRow output{min-width:2.8em}
+}
+@media(orientation:landscape) and (max-height:570px){
+ #journey .tryHands{grid-area:1/1/3/2}
+ #journey .tryHands .assembly{width:100%}
+ #journey .tryHands .assembly .buddy{width:min(6vw,13dvh)}
+ #journey .longWalk{font-size:min(2.7vw,4dvh)}
+}
+.yaoDay .boatNote{font-size:.92em;margin:0 auto;color:#35544e;text-align:center;max-width:34em}
+.yaoDay .boatNote summary{color:#186452;cursor:pointer;font-weight:650;padding:.75em 0;min-height:44px}
+.yaoDay .boatNumbers{display:flex;gap:.24em;flex-wrap:wrap;justify-content:center;margin:.25em auto .5em}
+.yaoDay .boatNumbers :is(button,b),.yaoDay .dadSwap{box-shadow:none;background:#f3dfb7;color:#554020;border:none;border-radius:.62em;padding:.36em;font-weight:680;font-size:1em}
+.yaoDay .boatNumbers :is(button,b){min-width:2.32em;min-height:44px;display:grid;place-content:center}
+.yaoDay .boatNumbers button[aria-pressed=true]{background:#e8e9e3;color:#525c55;text-decoration:line-through}
+.yaoDay .boatNumbers button:disabled{opacity:1;background:#dce4df;color:#476257}
+.yaoDay .boatNumbers [data-ticket="18"]:disabled,.yaoDay .dadLine b:not(:first-child,:last-child),.yaoDay .dadLine.include b:last-child{background:#196554;color:white}
+.yaoDay .dadSwap{padding:.6em;margin-bottom:.35em}
+@media(max-width:580px){.yaoDay .boatNumbers{display:grid;grid-template-columns:repeat(4,1fr);max-width:14em}.yaoDay .dadLine{grid-template-columns:repeat(5,1fr)}}
+@media (max-height:365px) and (orientation:landscape){
+ #journey .quietTask.hundredPath:lang(en) .question{padding-block:0;max-width:none}
+ #journey .quietTask.hundredPath:lang(en) .question p{font-size:15px;line-height:1.18;margin-block:1px}
+ #journey .quietTask.hundredPath:lang(en) .question h1{font-size:18px;line-height:1.14}
+ #journey .quietTask.race.hundredPath:lang(en) .calmBar{min-height:48px;padding:2px 10px}
+ #journey .quietTask.race.hundredPath:lang(en) .tControl .say{padding-block:1px}
+ #journey .quietTask.race.hundredPath:lang(en) .raceView{margin-block:0}
+}
+@media(max-width:365px) and (orientation:portrait){
+ #journey .quietTask.hundredPath:lang(en) .question p{line-height:1.23}
+}
+
+body.travelling:has(#journey .gateTask.quietTask) .pageArt{opacity:1}
+.gateStage{
+  --seat:min(calc(91vw / var(--party)),18dvh);
+  display:flex;flex:1;align-items:center;justify-content:center;
+  font-size:clamp(13px,min(2.9vw,3.1dvh),48px);
+  padding:3em 0 1.25em;line-height:1.3;font-weight:750;text-align:center;
+}
+.gateLine,.gateWait,.gateIn{display:flex;align-items:flex-end;position:relative}
+.gatePal{position:relative;display:grid;justify-items:center;gap:.43em;width:var(--seat)}
+.gatePal .pic{display:block;width:94%;max-width:none;transform-origin:50% 95%}
+.gateTicket,.gateIn>span{
+  position:absolute;bottom:calc(100% + .46em);padding:.32em .69em;
+  border-radius:1.3em;white-space:nowrap;
+}
+.gateTicket{right:0;background:#ffe09a;color:#70431f}
+.gateTicket:after{content:'';position:absolute;right:min(1em,27%);top:94%;border:.32em solid transparent;border-top-color:#ffe09a}
+.gateIn>span{left:50%;transform:translateX(-50%);color:#45695c;background:#fffcedb8}
+.gateIn .gatePal{opacity:.4;filter:saturate(.55)}
+.gatePost{position:relative;width:calc(.52 * var(--seat));align-self:stretch}
+.gatePost:before{content:'';position:absolute;bottom:4%;top:-11%;left:46%;width:8%;min-width:3px;background:#ac8557;border-radius:4em}
+.gatePost i{position:absolute;bottom:96%;left:48%;width:90%;height:21%;background:#e77b51;clip-path:polygon(0 0,100% 0,68% 50%,100% 100%,0 100%)}
+.gateNum{padding:.1em .25em;white-space:nowrap;border-radius:2em;color:#436457}
+.gateWait .gateNum{background:#fffdf6c7}
+.gateRank .gateWait .gateNum{background:#fffdf6;color:#20634e}
+.gateRank .gateWait .gatePal:last-child .gateNum{color:#fff;background:#22694f}
+.gateFoot{display:grid;justify-items:center;gap:1.8dvh;padding:0 2vw max(6dvh,env(safe-area-inset-bottom))}
+#gateNote{font-size:clamp(18px,min(3vw,3.25dvh),50px);line-height:1.35;text-align:center;color:#325646;font-weight:650;min-height:2.7em;align-content:center;text-wrap:balance}
+.gateButtons{display:flex;align-items:center;justify-content:center;gap:min(3vw,3.1dvh)}
+.gateButtons button{
+  display:flex;align-items:center;justify-content:center;gap:.23em;
+  font-size:clamp(15px,min(4.2vw,3.55dvh),66px);
+  min-height:max(48px,9dvh);padding:.35em .95em;
+  color:#245c4c;background:#fffef6;font-weight:760;border:0;border-radius:2em;
+  box-shadow:0 .13em 0 #143e3021,0 .17em .65em #193c2410;
+}
+.gateButtons button.gateChoice{width:min(27vw,20dvh);font-size:clamp(23px,min(6vw,4.5dvh),90px);padding-inline:0}
+.gateButtons button:hover{background:#fff0c2}
+.gateButtons button:active{translate:0 2px}
+#gateNext{background:#23644e;color:white}
+#gateNext:hover{background:#165543}
+#gateNext .ico{width:1em;height:1em}
+@media(max-width:500px){
+ .gateButtons button:not(.gateChoice){font-size:clamp(14px,4.1vw,19px);padding-inline:.62em}
+ .gateButtons:lang(en) button:not(.gateChoice){font-size:clamp(13px,3.84vw,19px)}
+}
+@media(max-height:500px){
+ #journey .gateTask .calmBar{min-height:48px;--touch:44px}
+ #journey .gateTask .question{width:100%;padding:0 1vw}
+ #journey .quietTask.gateTask .question p{font-size:clamp(15px,4.3dvh,21px);line-height:1.2;margin-bottom:.1em}
+ #journey .quietTask.gateTask .question h1{font-size:clamp(18px,5.6dvh,28px);line-height:1.2}
+ .gateStage{padding:2.5em 0 .2em}
+ .gateFoot{gap:.9dvh;padding-bottom:max(2.15dvh,env(safe-area-inset-bottom))}
+ #gateNote{font-size:clamp(15px,4dvh,20px);min-height:1.35em}
+ .gateButtons button{min-height:44px;padding-block:.15em}
+}
+@media(max-width:560px) and (orientation:portrait){
+ .gateStage{--seat:calc(89vw / (var(--party) - var(--gone) * .26))}
+ .gateIn .gatePal{width:calc(.74 * var(--seat))}
+ .gateIn .gateNum{padding-inline:0;font-size:.92em}
 }
 
 </style></head>
@@ -1835,7 +2077,7 @@ function problem(c) {
     q.tags = { 1: queue ? (sc ? L('购买中', 'Serving') : L('办理中', 'Serving')) : k === 7 ? L('终点', 'End') : L('起点', 'Start'), [n]: queue ? ME : k === 7 ? L('起点', 'Start') : L('终点', 'End') }
     q.nodes.forEach(i => q.labels[i] = (k === 5 && i === n || k === 6 && i === 1) ? '?' : a + i - 1)
     let start = queue
-      ? L(a + ' 号正在' + doitZh + '，我是 ' + b + ' 号。', 'Ticket ' + a + ' is ' + doitEn + ', and I hold ticket ' + b + '.')
+      ? L(a + ' 号正在' + doitZh + '，我是 ' + b + ' 号。', 'Ticket ' + a + ' is ' + doitEn + '. I have ' + b + '.')
       : EN ? [
           'Seats in a row are numbered in order, from seat ' + a + ' to seat ' + b + '.',
           'Trees along a path are numbered in order, from tree ' + a + ' to tree ' + b + '.',
@@ -1877,10 +2119,10 @@ function problem(c) {
     if (k <= 4) {
       const qs = queue ? (EN ? [
         'How many people are still waiting ahead of me?',
-        'Including the person ' + doitEn + ', how many people are ahead of me?',
-        'Starting from the next call, how many calls until my ticket is called?',
-        'From the person at ' + locEn + ' to me, including both of us, how many people are there?',
-        'Moving one ticket at a time from ' + a + ' to me, how many steps is that?'
+        'Counting ticket ' + a + ', how many are ahead of me?',
+        'How many more calls, counting mine?',
+        'From ' + a + ' to ' + b + ', how many people, counting both ends?',
+        'How many steps from ' + a + ' to me, one ticket at a time?'
       ] : [
         '我前面还有几个人在排队等候？',
         '算上正在' + doitZh + '的人，我前面共有几人？',
@@ -2098,7 +2340,7 @@ function problem(c) {
 
   if (g === 4) {
     let p = y, n = x, m = k === 10 ? 1 : z, after = left(n), before = left(n)
-    const st = L('一队 ' + n + ' 人，我排第 ' + p + '。', 'In a line of ' + n + ' people, I am ' + ordEn(p) + '. ')
+    const st = L('一队 ' + n + ' 人，我排第 ' + p + '。', 'I am ' + ordEn(p) + ' out of ' + n + '. ')
     let eq = p + ' − ' + m
     let tip = L('看看我前面的人变多了、变少了，还是没变？', 'Check whether the number of people ahead of me grew, shrank, or stayed the same.')
     let why = L('我前面少了 ' + m + ' 人，名次就往前移 ' + m + ' 位。', pl(m, 'person', 'people') + ' left ahead of me, so my rank moves forward by ' + m + '.')
@@ -2128,12 +2370,12 @@ function problem(c) {
     }
     if (k === 7 || k === 10) {
       after[p - 1] = p - m; after[p - m - 1] = p
-      desc = L('我和第 ' + (p - m) + ' 名的小米交换位置。', 'I swap places with ' + P1 + ', who is in ' + ordEn(p - m) + ' place.')
+      desc = L('我和第 ' + (p - m) + ' 名的小米交换位置。', 'I swap with ' + P1 + ' in ' + ordEn(p - m) + ' place.')
       eq = String(p - m)
       why = L('交换位置后，我就站在小米原来的位置。', 'After swapping, I stand in ' + P1 + '’s original place.')
     }
     if (k === 10) {
-      desc = L('我刚超过了紧挨在我前面的第 ' + (p - 1) + ' 名选手，没有别的名次变化。', 'In a race, I just passed the ' + ordEn(p - 1) + '-place runner right in front of me, with no other changes.')
+      desc = L('我刚超过了紧挨在我前面的第 ' + (p - 1) + ' 名选手，没有别的名次变化。', 'I just passed the runner in ' + ordEn(p - 1) + ' place. No one else moved.')
       why = L('我占了他原来的位置，就是第 ' + (p - 1) + ' 名。', 'I take that runner’s spot, so I am now ' + ordEn(p - 1) + '.')
       eq = p + ' − 1'
     }
@@ -2225,7 +2467,7 @@ function calc(str) {
 
 function choices(q) {
   const f = q.formula, base = f.replace(/ [−+] 1$/, ''), array = [f]
-  const add = s => { const n = calc(s); if (n >= 0 && n <= 20 && !array.some(r => calc(r) === n)) array.push(s) }
+  const add = s => { const n = calc(s); if (n >= 0 && n <= 100 && !array.some(r => calc(r) === n)) array.push(s) }
   if (q.direct) { add(String(q.alternate)); add(String(q.value + 1)); add(String(q.value - 1)); add(String(q.value + 2)) }
   if (q.raised) { add(q.nodes.length + ' − ' + q.amount); add(q.nodes.length + ' − 1'); add(String(q.nodes.length)) }
   if (q.move && f.endsWith(' + 0')) { let diff = Math.abs(q.before.length - q.after.length); add(q.value + ' + ' + diff); add(q.value + ' − ' + diff) }
@@ -2249,7 +2491,8 @@ function gradeEquation(q, c, expr, result) {
   const src = normalize(expr), ans = normalize(result)
   if (!src && !direct) return fail(L('先用题里的数写一道加法或减法。', 'Write an addition or subtraction expression using numbers from the problem first.'))
   if (!ans) return fail(L('等号右边还没填得数。', 'Enter the result on the right side of the equals sign.'))
-  if (!/^(?:0|[1-9]\d?)$/.test(ans) || +ans > 20) return fail(L('得数填 0 到 20 之间的一个数。', 'Enter a whole number between 0 and 20.'))
+  const cap = Math.max(c.x||0,c.y||0,c.z||0,q.value)>20?100:20
+  if (!/^(?:0|[1-9]\d?|100)$/.test(ans) || +ans > cap) return fail(L('得数填 0 到 '+cap+' 之间的一个数。', 'Enter a whole number between 0 and '+cap+'.'))
   if (src.length > 96) return fail(L('算式太长了，试着简化步骤。', 'The expression is too long; try combining steps.'))
   const givenHint = q.tip || L('想一想，应该数哪些位置？', 'Think about which positions should be counted.')
   function read(text) {
@@ -2268,7 +2511,7 @@ function gradeEquation(q, c, expr, result) {
         } else {
           if (!part || !/^\d+$/.test(part)) throw L('这里还缺一个数。检查加号、减号两边是否完整。', 'A number is missing next to a plus or minus sign.')
           if (part.length > 1 && part[0] === '0') throw L('数字前面多写了一个 0。', 'Remove the leading zero before the number.')
-          if (+part > 20) throw L('这道题只需使用 0 到 20 的数。', 'Use numbers from 0 to 20 for this problem.')
+          if (+part > cap) throw L('这道题只需使用 0 到 '+cap+' 的数。', 'Use numbers from 0 to '+cap+' for this problem.')
           terms.push(sign * Number(part))
         }
         const op = tokens[at]
@@ -3222,7 +3465,7 @@ function raceBoard() {
   const action = c.k===9 ? L('倒放看看','Rewind') : c.k===6 ? L('向后转','Turn around') :
     c.k===7 ? L('换位置','Swap') : c.k===8 || c.k===10 ? L('开跑','Run') : L('走一走','Go')
   $('tripCheck').textContent=action
-  $('playBox').innerHTML=`<div class="raceScene" style="--raceCount:${Math.max(p.before.length,p.after.length)}">
+  $('playBox').innerHTML=`<div class="raceScene${t.hundred?' raceCompact':''}" style="--raceCount:${Math.max(p.before.length,p.after.length)}">
     <div class="raceStatus"></div>
     <div class="raceView"><div class="raceRail"></div></div>
     <div class="racePicks" role="group" aria-label="${p.ask}">${raceChoices().map(n=>
@@ -3256,8 +3499,8 @@ function raceCheck() {
     L('离队头更远了，名次的数字会变大还是变小？','Farther from the front, do rank numbers get larger or smaller?')
   return L('从第 '+from+' 名出发，迈出第一步才数 1。','Start in '+ordEn(from)+' place. Count 1 only after moving one place.')
 }
-function raceFrame(after) {
-  const { c,p }=t, ids=(after?p.after:p.before).slice(), tags=after?p.tags:p.beforeTags
+function raceOrder(after) {
+  const { c,p }=t, ids=(after?p.after:p.before).slice()
   // Where the story only says "ahead of me" or "behind me", place the
   // joining/leaving friends next to me so the change stays on screen.
   if((c.k===0 && !after) || (c.k===9 && after) || (c.k===1 && after)){
@@ -3267,10 +3510,64 @@ function raceFrame(after) {
     const group=ids.splice(-c.z)
     ids.splice(ids.indexOf(c.y)+1,0,...group)
   }
+  return ids
+}
+// Keep a group together if all its members stay on the same side of Yao
+// in BOTH views. Splitting at a rival preserves both ends of a swap.
+function raceGroups(ids, other) {
+  const {c,p}=t
+  const rival=[7,10].includes(c.k)?c.y-(c.k===10?1:c.z):0
+  const otherPlace=new Map(other.map((id,i)=>[id,i+1]))
+  const here=ids.indexOf(c.y), thereMe=otherPlace.get(c.y)
+  const groups=[]
+  for(const [i,id] of ids.entries()){
+    const there=otherPlace.get(id)
+    const alone=id===c.y||id===rival
+    const crosses=!p.turn && c.k!==7 && (i<here)!==(there<thereMe)
+    const type=alone?'solo':!there?'change':crosses?'pass':'stay'
+    let group=groups.at(-1)
+    if(!group||alone||group.type!==type){
+      group={type,first:i+1,ids:[]}
+      groups.push(group)
+    }
+    group.ids.push(id)
+  }
+  return groups
+}
+function raceCompactFrame(rail,ids,tags,after,turned){
+  const {c,p}=t, other=raceOrder(!after)
+  const groups=raceGroups(ids,other)
+  // Reserve a lane for a departing/returning block. A change at the tail
+  // never moves Yao. Reversing the flex order lets everyone turn in place.
+  const slots=Math.max(groups.length,raceGroups(other,ids).length)
+  rail.closest('.raceScene').style.setProperty('--raceCount',slots)
+  rail.innerHTML=groups.map(({type,first,ids:members})=>{
+    const id=Math.min(...members),last=first+members.length-1
+    const me=id===c.y, direction=turned?1:-1
+    const tag=tags[first], many=members.length>1
+    const friend=n=>crewPal((n-1)%10,direction)
+    const pal=me?yaoPal(direction):many?
+      `<span class="racePair">${friend(id)}${friend(Math.max(...members))}</span>`:friend(id)
+    const moving=type==='change'||type==='pass'
+    const label=tag?`<span class="mark${me?'':' dark'}">${tag}</span>`:moving?
+      `<span class="mark dark raceCount">${L(members.length+' 人',pl(members.length,'friend'))}</span>`:''
+    // An ellipsis is a run of positions, never a subtraction sign.
+    const ranks=many?(turned?last+'…'+first:first+'…'+last):first
+    return `<div class="raceLane${me?' raceMe':''}${many?' raceBlock':''}" data-runner="${id}" data-first="${first}" data-last="${last}">
+      <div class="raceActor face">${label}${pal}</div>
+      <div class="raceSpot">${ranks}</div></div>`
+  }).join('')
+  rail.setAttribute('aria-label',p.phase[+after]+' · '+ME+' '+rankLabel(ids.indexOf(c.y)+1)+' · '+L('共 '+ids.length+' 人',pl(ids.length,'person','people')))
+  rail.setAttribute('role','img')
+  return rail
+}
+function raceFrame(after) {
+  const { c,p }=t, ids=raceOrder(after), tags=after?p.tags:p.beforeTags
   const turned=after && p.turn
   const box=$('playBox'), rail=box.querySelector('.raceRail')
   box.querySelector('.raceStatus').innerHTML=`<span>${p.phase[+after]}</span><span>${turned ? L('队头 →','Front →') : L('← 队头','← Front')}</span>`
   rail.classList.toggle('raceTurned',turned)
+  if(t.hundred)return raceCompactFrame(rail,ids,tags,after,turned)
   rail.innerHTML=ids.map((id,i)=>{
     const rank=i+1, tag=tags[rank], me=id===c.y
     const direction=turned?1:-1
@@ -3290,7 +3587,7 @@ function raceFrame(after) {
 // sight. A longer run follows the runner only once they reach the edge.
 function raceAim() {
   const view=document.querySelector('.raceView')
-  if(!view || !t || t.task!=='race')return
+  if(!view || !t || t.task!=='race'||t.hundred)return
   const { c,p }=t, n=Math.max(p.before.length,p.after.length)
   const slots=Math.min(n,Math.max(7,Math.round(view.clientWidth/48),c.k===7?c.z+1:0))
   view.style.setProperty('--raceWindow',slots)
@@ -3325,7 +3622,7 @@ function raceMove() {
   raceFrame(true)
   const pass=[4,5,7,8,10].includes(c.k)
   const steps=Math.abs(p.value-p.before.indexOf(c.y)-1)
-  const slide={duration:pass?Math.max(760,steps*172):760,delay:260,fill:'backwards',easing:'cubic-bezier(.32,0,.4,1)'}
+  const slide={duration:pass?(t.hundred?980:Math.max(760,steps*172)):760,delay:260,fill:'backwards',easing:'cubic-bezier(.32,0,.4,1)'}
   const arrival=slide.delay+slide.duration
   for(const lane of rail.children) {
     const actor=lane.firstElementChild, id=lane.dataset.runner, was=old.get(id)
@@ -3333,11 +3630,11 @@ function raceMove() {
     const pal=actor.querySelector('.pal')
     const me=+id===c.y
     if(p.turn) {
-      pivotPal(pal)
+      actor.querySelectorAll('.pal').forEach(pivotPal)
       lane.lastElementChild.animate([{opacity:0},{opacity:1}],{duration:440,delay:300,fill:'backwards'})
     } else if(!was) {
       actor.animate([{opacity:0,transform:'translateY(-42%)'},{opacity:1,transform:'translateY(0)'}],slide)
-      playPal(pal,'counted',900)
+      actor.querySelectorAll('.pal').forEach(friend=>playPal(friend,'counted',900))
     } else {
       const dx=was.x-lane.getBoundingClientRect().left
       if(me && pass) {
@@ -3388,51 +3685,60 @@ function stepsFor(i,v,extra,big) {
   ]
   return path[level-7].split(' ')
 }
+function currentSize(){return trail.hundred?100:trail.large?20:0}
 function sizeMenu(){
-  const enabled=mode==='trail'
   const d=$('trailRange')
-  d.hidden=!enabled
-  if(!enabled)return
-  d.innerHTML=`<span>${L('闯关难度','Level difficulty')}</span>${[false,true].map(big=>
-    `<button type="button" aria-pressed="${!!trail.large===big}" onclick="switchSize(${big})">${big?L('大数挑战 · 20 以内','Up to 20'):L('普通','Standard')}</button>`).join('')}`
+  d.hidden=mode!=='trail'
+  if(d.hidden)return
+  d.innerHTML=`<span>${L('闯关难度','Level difficulty')}</span>${[0,20,100].map(n=>
+    `<button type="button" aria-pressed="${currentSize()===n}" onclick="switchSize(${n})">${n?L(n+' 以内','Up to '+n):L('普通','Standard')}</button>`).join('')}`
 }
-function switchSize(big) {
-  if (!!trail.large===big) return
-  trail.large=big
+function saveSize(n){
+  if(n===currentSize())return
+  trail.hundred=n===100
+  trail.large=n>0
+  if(trail.resume)trail.resume.step=0
   persist()
+}
+function switchSize(n){
+  if(currentSize()===n)return
+  saveSize(n)
+  if($('gateAsk'))return
   if(t && mode==='trail' && $('tripCheck')){
     beginTrail(t.i,t.v,t.extra,null,t.repeat)
-  }else if(mode==='trail') trailHome(routePage)
+  }else if(mode==='trail')trailHome(routePage)
 }
 function offerChallenge(more,end){
-  if(more || t.repeat || t.extra || t.big || trail.done<3 || end || t.i===58 || t.i===lastAt(t.j))return
-  if(trail.seenOffer && t.i>4 && t.i!==chapterStart[t.j])return
-  trail.seenOffer=true;persist()
+  if(more || t.repeat || t.extra || t.hundred || trail.done<3 || end || t.i===58 || t.i===lastAt(t.j))return
+  const offer=t.big?'seenHundred':'seenOffer'
+  if(trail[offer] && t.i>4 && t.i!==chapterStart[t.j])return
+  trail[offer]=true;persist()
+  const n=t.big?100:20
   const btn=document.createElement('button')
   btn.id='biggerNext'
-  btn.textContent=L('下一关试试 20 以内 →','Next with numbers to 20 →')
-  btn.onclick=()=>{trail.large=true;persist();afterTrail()}
+  btn.textContent=L('下一关试试 '+n+' 以内 →','Next with numbers to '+n+' →')
+  btn.onclick=()=>{saveSize(n);afterTrail()}
   $('tripGo').closest('.tControl').append(btn)
 }
 function activityTip(){
   if(t.task==='race')return raceTip()
-  if(t.task==='forest')return forestTip()
+  if(t.task==='forest')return (t.hundred?farwoodsTip():forestTip())
   return toyTip()
 }
 function activityBoard(){
   if(t.task==='race')raceBoard()
-  else if(t.task==='forest')forestBoard()
+  else if(t.task==='forest')(t.hundred?farwoodsBoard():forestBoard())
   else toyBoard()
   tripMessage('')
 }
 function activityCheck(){
   if(t.task==='race')return raceCheck()
-  if(t.task==='forest')return forestCheck()
+  if(t.task==='forest')return (t.hundred?farwoodsCheck():forestCheck())
   return toyCheck()
 }
 function activitySolved(){
   if(t.task==='race')raceSolved()
-  else if(t.task==='forest')forestSolved()
+  else if(t.task==='forest')(t.hundred?farwoodsSolved():forestSolved())
   else toySolved()
 }
 function showInfo(more){
@@ -3449,10 +3755,8 @@ function nextCaption(more,end){
 }
 function difficultyLink(){
   const size=new URLSearchParams(location.search).get('size')
-  if(size==='20'||size==='normal'){
-    trail.large=size==='20'
-    if(trail.resume)trail.resume.step=0
-    persist()
+  if(['20','100','normal'].includes(size)){
+    saveSize(Number(size)||0)
     // A return visit should respect the child's last choice.
     try { const url=new URL(location.href);url.searchParams.delete('size');history.replaceState(null,'',url.href) } catch {}
   }
@@ -3504,6 +3808,7 @@ function toyVisual(){
   }
   const pair=g===3, jump=task==='hop', rev=p.rev&&jump
   if(jump){
+    if(t.hundred)return wideWalk()
     const n=p.value
     const steps=seq(0,n).map(i=>`<span class="stone" style="left:${100*i/n}%">${i===0||i===n?`<b>${x+i}</b>`:''}</span>`).join('')
     return `<div class="stoneWalk ${rev?'reverse':''}">${steps}<div class="jumper">${yaoPal(rev?-1:1)}</div></div>`
@@ -3515,6 +3820,7 @@ function toyVisual(){
     return `<div class="detective">${view(0)}<div class="rope">${gapWord}</div>${view(1)}</div>`
   }
   if(p.raised){
+    if(t.hundred)return wideHands()
     const friends=x<=7?p.nodes:[1,2,0,x-1,x]
     return `<div class="assembly" style="--n:${friends.length}">${friends.map(i=>i?`<div class="buddy ${p.raised.includes(i)?'hand':''}">${crewPal((i*3+3)%10,p.rev?-1:1)}</div>`:'<span>…</span>').join('')}</div>`
   }
@@ -3539,7 +3845,7 @@ function toyBoard(){
 function toyDigit(key){
   if(!t||t.ok||!$('myGuess'))return
   const now=t.toy.num
-  t.toy.num=key==='back'?now.slice(0,-1):now==='0'||now.length>=2?key:now+key
+  t.toy.num=key==='back'?now.slice(0,-1):now==='0'||now.length>=(t.hundred?3:2)?key:now+key
   $('myGuess').textContent=t.toy.num||'?'
   tripMessage('')
 }
@@ -3588,7 +3894,8 @@ function toySolved(){
   box.querySelector('.guessRow button').hidden=true
   if(t.step===t.steps.length-1)box.querySelector('.guessRow').textContent=p.formula+' = '+p.value
   if(p.raised)box.querySelector('.assembly').classList.add('showHands')
-  if(task==='hop'){
+  if(task==='hop'&&t.hundred)walkInTens()
+  else if(task==='hop'){
     const actor=box.querySelector('.jumper')
     const n=p.value, frames=[]
     for(let i=0;i<=2*n;i++)frames.push({left:((p.rev?2*n-i:i)*50/n)+'%',translate:i%2?'0 -17%':'0 0',offset:i/(2*n)})
@@ -3612,8 +3919,8 @@ function toyWhy(){
 // marks still when a child replays a chapter or switches languages.
 function storyScene(j){
   const entries=[
-    L('出发啦！我排第四，前面有三个小伙伴。','Off we go! I’m fourth. Three friends are ahead of me.'),
-    L('12 号刚上船。我攥着 18 号的票，前面还剩五个人。','Ticket 12 just boarded. I have ticket 18. Five people to go.'),
+    L('进了公园，我们重新排队。这回我排第四，前面有三个小伙伴。','We lined up again inside the park. This time I’m fourth, with three friends ahead.'),
+    L('12 号刚上船，我是 18 号。前面等船的有五个人。要是有个小伙伴不坐了呢？','Ticket 12 just boarded. I have ticket 18. Five ahead. What if a friend leaves?'),
     L('从第一块石头跳到第五块，我只跳了四下。','From the first rock to the fifth, I only had to make four hops.'),
     L('前面两个，后面两个。哎呀，刚才忘了数我自己！','Two ahead, two behind. Oops, I forgot to count myself!'),
     L('从左数第三，从右数也第三。原来我站在正中间。','Third from the left, third from the right. I’m right in the middle!'),
@@ -3621,7 +3928,7 @@ function storyScene(j){
     L('四棵树，三串小旗，刚好挂满。','Four trees. Three strings of flags fit just right.'),
     L('我坐 12 号，往右空两座。爸爸坐 15 号。','I’m in seat 12. Two empty seats to my right, then Dad in 15.'),
     L('我超过了第二名！抬头一看，前面还有一个人。','I passed the runner in second! I looked up. One still ahead.'),
-    L('爸爸，换我出题啦。我排第 5，你排第 9，咱俩中间有几个人？','Dad, my turn! If I’m fifth and you’re ninth, how many people are between us?')
+    L('爸爸，换我出题。我排第 5，你排第 9。你能问一句，答案是 3，再问一句，答案是 4 吗？','Dad, I’m fifth and you’re ninth. Can you ask a question with the answer three? How about four?')
   ]
   const [sky,haze,lit,far,ridge,ground,shade,ink]=[
     'ed9b80 ffe4b9 fff1c1 c79d87 8a7970 d28a56 914a36 573b38',
@@ -3836,9 +4143,395 @@ function storyScene(j){
   const paper=`<rect width="960" height="338" filter="url(#${id}grain)" opacity=".20" style="mix-blend-mode:overlay"/>`
   const caption=EN?entries[j]:entries[j].split(/(?<=[，。！、])/).filter(Boolean).map(s=>`<span>${s}</span>`).join('')
   const art=(bg+painted+people+front+paper).replace(/\d+\.\d{4,}/g,n=>String(Math.round(+n*100)/100))
-  return `<figure class="yaoDay"><svg aria-hidden="true" viewBox="0 0 960 338" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">${art}</svg><figcaption>${caption}</figcaption></figure>`
+  return `<figure class="yaoDay"><svg aria-hidden="true" viewBox="0 0 960 338" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">${art}</svg><figcaption>${caption}</figcaption>${j===1?boatLab():j===9?askDad():""}</figure>`
 }
 
+
+// Rows are first visit, chapter check and independent practice. Keep each
+// comparison intact across all three, even when a boundary case changes it.
+const hundredSamples = (() => {
+  const sets = new Map()
+  function pair(g, kinds, ...rows) {
+    for (const k of kinds) sets.set(g + ':' + k, rows)
+  }
+
+  // The numeral stays the same while "30th" becomes "30 ahead of me".
+  pair(1, [0], [40, 30], [65, 48], [100, 99])
+  pair(1, [2], [40, 31], [65, 49], [100, 100])
+  pair(1, [1], [60, 21], [83, 25], [100, 2])
+  pair(1, [3], [60, 20], [83, 24], [100, 1])
+  pair(1, [6, 7], [50, 20], [74, 38], [100, 99])
+  pair(1, [8, 9], [70, 31], [85, 39], [99, 2])
+
+  // Change the endpoints being counted. Adjacent tickets have no one
+  // between them, but the next number still takes one call.
+  pair(0, [0, 1, 2, 3, 4], [28, 51], [40, 90, 0, 1], [99, 100])
+  pair(5, [0, 1, 2, 3], [30, 60], [37, 82, 0, 1], [1, 100, 0, 2])
+  pair(5, [4, 7], [30, 60, 0, 3], [17, 42, 0, 4], [1, 100, 0, 2])
+
+  // Same pair of numbers, with myself counted zero, once or twice.
+  const clues = [[30, 20], [37, 26], [49, 50]]
+  for (const [k, leftIncludesMe, rightIncludesMe] of [[0,0,0], [2,1,0], [3,0,1], [1,1,1]]) {
+    pair(2, [k], ...clues.map(([a,b]) => [a + b + 1 - leftIncludesMe - rightIncludesMe, a + 1 - leftIncludesMe]))
+  }
+  for (const g of [1, 2]) pair(g, [4, 5], [70, 30], [83, 46], [100, 99])
+  pair(2, [6], [41, 21], [73, 37], [99, 50])
+  pair(3, [0, 7], [28, 51, 51], [59, 60, 60], [40, 100, 100])
+  pair(3, [3], [30, 50, 50], [48, 75, 75], [79, 100, 100])
+
+  // Compare changes ahead and behind. The line can grow to exactly 100.
+  pair(4, [0, 2], [70, 40, 20], [85, 52, 27], [100, 50, 49])
+  pair(4, [1, 3], [60, 40, 20], [74, 48, 16], [89, 89, 11])
+  pair(4, [4, 5], [80, 50, 20], [89, 43, 28], [100, 51, 49])
+
+  // The straight path has one extra mark. Keep every mark within 100.
+  pair(6, [4, 0, 1, 2], [30], [59], [99])
+  pair(6, [3], [30], [59], [100])
+  pair(6, [5, 6], [31], [60], [100])
+
+  // Reverse the question: recover either end from the number between.
+  pair(0, [5, 6], [30, 51], [37, 83, 0, 1], [99, 100])
+  pair(5, [5, 6], [20, 51, 0, 4], [38, 92, 0, 3], [1, 100, 0, 1])
+  pair(0, [7], [28, 51, 40], [40, 90, 57, 1], [98, 100, 99])
+
+  pair(4, [7], [70, 50, 20], [85, 63, 27], [100, 100, 99])
+  pair(4, [8, 9], [60, 60, 20], [82, 82, 37], [100, 100, 49])
+  pair(4, [10], [41, 41], [78, 78], [100, 100])
+  pair(4, [6], [70, 30], [83, 46], [100, 99])
+
+  pair(3, [1, 2], [30, 51, 51], [37, 83, 83], [99, 100, 100])
+  pair(3, [4, 5], [20, 51, 70], [34, 72, 87], [41, 71, 100])
+  pair(3, [6], [20, 41, 70], [38, 57, 80], [47, 52, 94])
+  return sets
+})()
+function hundredConfig(i, v = 0) {
+  const {g, k} = trailConfig(i)
+  const [x, y = 0, z = 0, sc = 0] = hundredSamples.get(g + ':' + k)[v]
+  return {g, k, x, y, z, sc}
+}
+
+// Show a few neighbors at each end, not a hundred tiny trees. The ellipsis
+// is a stretch of trail, not another tree. Never treat the preview as a total.
+function farwoodsTip(){
+  const k=t.c.k
+  if(k<3)return L('中间省略了。点两端种树或移走，再选棵数。','Set the two ends, then pick the total. The middle is hidden.')
+  if(k===3)return L('点小旗绕一圈。最后又回到哪里？','Tap the flag for a lap. Where do you finish?')
+  if(k===4)return L('一跳走一段。选个数，让小兔试试。','Pick the number of hops. The middle goes by fast.')
+  return L('先试锯几次，看看每次多出几段。','Try a few cuts. What changes each time?')
+}
+function farwoodsBoard(){
+  const {k,x}=t.c
+  // One unchanged starting arrangement across the tree questions avoids
+  // encoding the answer as “always flip both controls”.
+  const endTrees=[false,true]
+  t.toy={endTrees,guess:null,cuts:0,sawn:false}
+  const base=Math.max(1,Math.min(k>=5?x-2:x-1,98))
+  const options=[base,base+1,base+2]
+  options.push(...options.splice(0,(x+t.v)%3))
+  const option=n=>`<button type="button" aria-pressed="false" data-n="${n}" onclick="farwoodsPick(${n})">${fmtUnit(n,t.p.unit)}</button>`
+  let body
+  if(k<=2||k===4){
+    const roots=[0,14,28,72,86,100].map((left,i)=>{
+      if(k!==4 && (i===0||i===5)){
+        const side=Number(i===5)
+        return `<button class="fwTree foEdge" style="left:${left}%" type="button" onclick="forestPlant(${side})" aria-pressed="${endTrees[side]}" aria-label="${side?L('右端的树','Tree at right end'):L('左端的树','Tree at left end')}">${forestTree(i)}<span aria-hidden="true"></span></button>`
+      }
+      return `<div class="fwTree" style="left:${left}%">${forestTree(i)}</div>`
+    }).join('')
+    const rabbit=k===4?`<div class="fwRabbit">${queuePal(1,1)}</div>`:''
+    body=`<div class="fwLong ${rabbit?'fwHops':''}"><div class="fwGround">${roots}<span class="fwSkip">${L('中间省略','More trees')}</span>${rabbit}</div></div>`
+  }else if(k===3){
+    // First and last are the same marked spot. The back stretch is omitted.
+    const lane=[0,.15,.32,.68,.85].map((n,i)=>{
+      const pt=farwoodsPos(n)
+      return `<div class="fwTree" style="left:${pt.left};bottom:${pt.bottom}">${forestTree(i)}</div>`
+    }).join('')
+    body=`<div class="fwRing"><div class="fwTrack">${lane}
+      <span class="fwFade" aria-hidden="true">•••</span>
+      <button class="fwFlag" type="button" aria-label="${L('从这棵树出发绕一圈','Take a lap from this tree')}" onclick="farwoodsLap()">
+        <svg viewBox="0 0 58 64" aria-hidden="true">
+          <path fill="#805335" d="M4 3H9V63H4z"/><path fill="#f25937" d="M7 5L54 20L7 36Z"/>
+          <path fill="#ffd26f" d="M7 5L54 20L31 18L7 10Z"/><path fill="white" d="M18 14L30 20L18 27Z"/>
+        </svg>
+      </button><div class="fwWalker">${queuePal(1,1)}</div>
+    </div></div>`
+  }else{
+    body=`<div class="fwLog"><div class="fwTable">
+      <div class="foTimber"><div class="foPiece"></div></div>
+      <button type="button" class="foSaw" aria-label="${L('试着锯一次','Try one cut')}" onclick="farwoodsSaw()">${forestSaw()}</button>
+      <div class="fwReport" aria-live="polite">${L('还没锯，只有一段。','No cuts. One piece.')}</div>
+    </div></div>`
+  }
+  $('playBox').innerHTML=`<div class="fwGame">${body}<div class="foPick">${options.map(option).join('')}</div></div>`
+}
+function farwoodsPos(turn){
+  return {left:(50+50*Math.sin(turn*2*Math.PI))+'%',bottom:(50-50*Math.cos(turn*2*Math.PI))+'%'}
+}
+function farwoodsLap(){
+  if(t.ok)return
+  const ring=$('playBox').querySelector('.fwTrack')
+  ring.classList.add('fwVisited')
+  if(stillPals.matches)return
+  const rabbit=ring.querySelector('.fwWalker')
+  rabbit.getAnimations().forEach(a=>a.cancel())
+  const frames=seq(0,60).map(i=>({
+    ...farwoodsPos(i/60),
+    transform:'translate(-50%,0) scaleX('+(i>15&&i<45?-1:1)+')',
+    opacity:i>22&&i<38?0:1
+  }))
+  rabbit.animate(frames,{duration:2350,easing:'ease-in-out'})
+}
+function farwoodsHop(guess){
+  const bunny=$('playBox').querySelector('.fwRabbit')
+  bunny.getAnimations().forEach(a=>a.cancel())
+  const n=guess-t.c.x
+  const finish=n<0?86:n===0?100:114
+  bunny.style.left=finish+'%'
+  if(stillPals.matches)return
+  // Jump the two visible intervals, skip the hidden middle, and finish
+  // on the neighbor, the last tree or just beyond it.
+  const frames=[{left:'0%',opacity:1,transform:'translateY(0)'}]
+  const hop=(x)=>frames.push({left:(x-7)+'%',opacity:1,transform:'translateY(-44%) rotate(-5deg)'},{left:x+'%',opacity:1,transform:'translateY(0)'})
+  hop(14);hop(28)
+  frames.push({left:'40%',opacity:0},{left:'60%',opacity:0},{left:'72%',opacity:1})
+  hop(86)
+  if(n>=0)hop(100)
+  if(n>0)hop(114)
+  bunny.animate(frames,{duration:frames.length*148})
+}
+function farwoodsSaw(){
+  if(t.ok)return
+  const demo=t.toy
+  // The learner can compare zero through three cuts on a separate short log.
+  demo.cuts=(demo.cuts+1)%4
+  demo.sawn=true
+  const cuts=demo.cuts, pieces=cuts+1
+  const root=$('playBox'), saw=root.querySelector('.foSaw')
+  const pos=[50,50,25,75][cuts]+'%'
+  saw.getAnimations().forEach(a=>a.cancel())
+  saw.style.left=pos
+  if(cuts&&!stillPals.matches){
+    saw.animate([{transform:'translate(-50%,0)'},{transform:'translate(-41%,32%) rotate(-5deg)'},{transform:'translate(-56%,58%)'},{transform:'translate(-50%,0)'}],{duration:390,easing:'ease-in-out'})
+  }
+  // New cut divides one of the remaining pieces. Keep the older seams fixed.
+  const widths=[[4],[2,2],[1,1,2],[1,1,1,1]][cuts]
+  const newest=[-1,0,0,2][cuts]
+  root.querySelector('.foTimber').innerHTML=widths.map((w,i)=>`<div class="foPiece" style="flex:${w};--fo-wait:${i===newest?'120ms':'-1s'}"></div>`).join('')
+  root.querySelector('.fwReport').textContent=L('试一试　'+cuts+' 次 → '+pieces+' 段',pl(cuts,'cut')+' → '+pl(pieces,'piece'))
+  saw.setAttribute('aria-label',cuts===3?L('重新试锯','Reset the sample'):L('再锯一次','Make another cut'))
+  tripMessage('')
+}
+function farwoodsPick(n){
+  if(t.ok)return
+  t.toy.guess=n
+  $('playBox').querySelectorAll('.foPick button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.n===n)))
+  if(t.c.k===4)farwoodsHop(n)
+  if(t.c.k===3)farwoodsLap()
+  tripMessage('')
+}
+function farwoodsCheck(){
+  const {k}=t.c,{guess,endTrees}=t.toy
+  if(k<3){
+    if(endTrees[0]!== (k!==2))return L('先看左端。题目说左端种不种？','Should the left end have a tree?')
+    if(endTrees[1]!== (k===0))return L('再看右端。题目说右端种不种？','Should the right end have a tree?')
+    if(guess!==null&&guess!==t.p.value)return L('把每段和左端的树配成一对。哪头空了，哪头多了？','Pair each gap with a tree on its left. Is one missing or extra?')
+  }
+  if(k===3&&guess!==null&&guess!==t.p.value)return guess<t.p.value?
+    L('每一段都要有自己的起点，还有空着的位置吗？','Every interval starts at a tree. Is a spot missing?'):
+    L('最后一段的终点在哪？那棵树数过了吗？','Where does the last gap end? Did you count that tree already?')
+  return forestCheck()
+}
+function farwoodsSolved(){
+  const box=$('playBox')
+  box.querySelectorAll('button').forEach(b=>b.disabled=true)
+  const {k,x}=t.c
+  if(k>=5){
+    box.querySelector('.foSaw').hidden=true
+    box.querySelector('.foTimber').innerHTML='<div class="foPiece"></div><div class="foPiece"></div><span class="fwBundle">•••</span><div class="foPiece"></div><div class="foPiece"></div>'
+    box.querySelector('.fwReport').textContent=L((x-1)+' 次 → '+x+' 段',pl(x-1,'cut')+' → '+pl(x,'piece'))
+  }
+  const summary=k===1||k===3?t.p.answer:t.p.formula+' = '+t.p.value
+  box.querySelector('.foPick').innerHTML=`<strong>${summary}</strong>`
+}
+
+// Keep the scale linear. Landmarks are jumps of ten, plus the remainder.
+function lapMarks(){
+  const {p,c}=t, points=[]
+  for(let i=0;i<p.value;i+=10)points.push(i)
+  points.push(p.value)
+  return points.map(i=>({at:p.rev?100-100*i/p.value:100*i/p.value,n:p.rev?c.y-i:c.x+i}))
+}
+function wideWalk(){
+  const {p}=t,marks=lapMarks()
+  const dots=marks.map(({at,n},i)=>{
+    const edge=!i||i===marks.length-1
+    const tight=!edge&&Math.abs(at-marks.at(-1).at)<18
+    return `<span class="stone ${edge?'':'tens'} ${tight?'lift':''}" style="left:${at}%"><b>${n}</b></span>`
+  }).join('')
+  return `<div class="stoneWalk longWalk ${p.rev?'reverse':''}">${dots}<div class="jumper">${yaoPal(p.rev?-1:1)}</div></div>`
+}
+function walkInTens(){
+  const actor=$('playBox').querySelector('.jumper'),marks=lapMarks(),frames=[]
+  marks.forEach(({at},i)=>{
+    if(i)frames.push({left:((at+marks[i-1].at)/2)+'%',translate:'0 -23%'})
+    frames.push({left:at+'%',translate:'0 0'})
+  })
+  actor.style.left=marks.at(-1).at+'%'
+  if(!stillPals.matches)actor.animate(frames,{duration:Math.min(3000,400*(marks.length-1)),easing:'ease-in-out'})
+  playPal(actor.querySelector('.pal'),'counted')
+}
+function wideHands(){
+  const {p,c:{x,y}}=t
+  const line=[]
+  let last=0
+  for(const i of [...new Set([1,Math.max(y-1,1),y,Math.min(x,y+1),x])]){
+    if(i-last>1)line.push('<span aria-hidden="true">…</span>')
+    line.push(`<div class="buddy ${p.raised.includes(i)?'hand':''}">${crewPal((line.length+3)%10,1)}<b>${p.rev?x-i+1:i}</b></div>`)
+    last=i
+  }
+  return `<div class="tryHands"><div class="assembly" style="--n:${line.length}">${line.join('')}</div><small>${p.rev?L('从右数 ←','← From the right'):L('从左数 →','From the left →')}</small></div>`
+}
+function wideHint(){
+  const {c,p}=t,{x,y,k,g}=c
+  const me=L('我','Me'),middle=L('中间','Between')
+  function ribbon(...list){return '<div class="spanHint">'+list.map(a=>'<b>'+a+'</b>').join('')+'</div>'}
+  if(p.arc)return ribbon(...lapMarks().map(i=>i.n).sort((a,b)=>a-b))+L('看看两头的号码。每往前挪一个位置，就走了一步。','One step takes you to the next position. Check both ends.')
+  if(g===0||g===5){
+    const left=p.find&&p.rev?'?':x, right=p.find&&!p.rev?'?':y
+    return ribbon(left,p.find?y-x-1:p.skip?L('有人离队','One left'):middle,right)+L('画一条短线代替中间那一段。两头要算谁？','Draw one line for the middle. Which ends count?')
+  }
+  if(p.raised)return ribbon(x,L('举手的','Hands up'),L('没举手的','Hands down'))+L('“第”说的是一个人，还是一群人？','Does a position refer to a group or one person?')
+  if(g===1||g===2)return ribbon(p.row?L('左边','Left'):L('前面','Ahead'),me,p.row?L('右边','Right'):L('后面','Behind'))+L('指一指，每条线索说的是哪几部分？','Point to the parts that each clue counts.')
+  if(g===3)return ribbon('…',P1,middle,P2,'…')+L('先把两个人的位置都换成从同一头数。','Count both positions from the same end first.')
+  if(g===4)return ribbon(L('前面','Ahead'),me,L('后面','Behind'))+(k===6?L('转过身，数数的方向也变了。','Turn around. Which end is first now?'):L('想一想，我前面的人数变了吗？','Does the number ahead of me change?'))
+  return k>=5?ribbon('▰','│','▰')+L('拿一张纸剪一刀，得到几片？','Cut a strip once. How many pieces?'):k===3?ribbon('①','→','②','…','→','①')+L('回到起点时，还要再算它吗？','Count the start again on your return?'):ribbon('●','─','●','─','●')+L('先用两段试一试，留意两头。','Try just two gaps and check both ends.')
+}
+
+// Two small experiments in the notebook. No scoring or locks.
+function boatLab(){
+  return `<details class="boatNote"><summary>${L('让一个小伙伴离开试试','Let someone leave')}</summary>
+    <div class="boatNumbers">${seq(12,19).map(i=>`<button data-ticket="${i}" ${[12,18].includes(i)?'disabled':''} aria-pressed="false" onclick="changeBoat(this)">${i}</button>`).join('')}</div>
+    <div role="status">${L('12 号已上船。点一个号码，看看我前面还剩几位。','12 is on board. Tap a ticket. How many are ahead of me now?')}</div></details>`
+}
+function changeBoat(el){
+  const root=el.closest('details'),n=+el.dataset.ticket,stay=el.getAttribute('aria-pressed')==='true'
+  root.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(!stay&&b===el)))
+  root.querySelector('[role=status]').textContent=stay?L('大家都回来了。13 到 17 号，五位。','Everyone is back. Five ahead, 13 through 17.'):n===19?L('19 号在我后面。它走了，我前面还是五位。','19 was behind me. Still five ahead.'):L(n+' 号走了。我的票没变，前面只剩四位。',n+' left. Same ticket, now four ahead.')
+}
+function askDad(){
+  return `<details class="boatNote"><summary>${L('听听 Yao 怎么问','Yao’s questions')}</summary><div class="boatNumbers dadLine">${[5,6,7,8,9].map(n=>`<b>${n}</b>`).join('')}</div>
+    <button class="dadSwap" onclick="askAnother(this)" aria-pressed="false">${L('我俩中间有几个人？','How many between us?')}</button>
+    <div>${L('点一下问题，换个问法。','Tap the question to change it.')}</div></details>`
+}
+function askAnother(el){
+  const flipped=el.getAttribute('aria-pressed')!=='true'
+  el.setAttribute('aria-pressed',String(flipped))
+  el.parentElement.querySelector('.dadLine').classList.toggle('include',flipped)
+  el.textContent=flipped?L('从我后面数到爸爸，一共几个人？','How many from the next person through Dad?'):L('我俩中间有几个人？','How many between us?')
+}
+
+// Continue the last scene of Piece by Piece. This visit is independent of
+// the saved trail, even if the child has already cleared all 59 levels.
+function enterGate(){
+  const url=new URL(location.href)
+  const variant=url.searchParams.get('set')
+  if(url.searchParams.get('from')!=='bonds'||!['0','1','2'].includes(variant))return false
+  url.searchParams.delete('set')
+  url.searchParams.delete('from')
+  try{history.replaceState(history.state,'',url.href)}catch{}
+  tourMode()
+  const v=Number(variant), a=[3,2,4][v], b=[5,4,3][v], ticket=a+b+1
+  const nth=n=>L('第 '+n,ordEn(n))
+  const skip=trail.done===59?L('回到路线图','See my map'):trail.done?L('继续第 '+(trail.done+1)+' 关','Continue Level '+(trail.done+1)):L('进入第 1 关','Start Level 1')
+  const resume=()=>{silence();if(trail.done<59)chooseTrail(trail.done);else trailHome()}
+  let moved=false,answered=false
+  function render(){
+    silence()
+    const gone=a+Number(moved), ahead=b-Number(moved), position=ahead+1
+    const story=moved?
+      L('又有一位进了公园。我拿的还是 '+ticket+' 号票。','One more friend went in. I still have ticket '+ticket+'.'):
+      L('我拿着 '+ticket+' 号票，前面还有 '+ahead+' 位在等。','I have ticket '+ticket+'. There are '+ahead+' friends still waiting ahead of me.')
+    const ask=L('我现在排第几？','What’s my place in line now?')
+    const card=i=>`<div class="gatePal" data-person="${i}">
+        ${i===ticket?`<span class="gateTicket">${L('我 · '+ticket+' 号票','Me · Ticket '+ticket)}</span>`:''}
+        ${i===ticket?yaoPal(-1):crewPal(i%10,-1)}
+        <span class="gateNum">${L(i+'号','#'+i)}</span>
+      </div>`
+    const choices=[ahead,position,ticket]
+    const rotating=(v+1+Number(moved))%3
+    choices.push(...choices.splice(0,rotating))
+    journey.innerHTML=`<div class="travelTask quietTask gateTask">
+      <div class="calmBar">${homeTool(L('公园门口','Park gate'))}
+        <button id="restartLevel" type="button">${I('restart')}${L('重来','Restart')}</button>
+        <button id="gateRead" type="button" class="roundTool" aria-label="${L('听题','Listen')}">${I('sound')}</button>
+      </div>
+      <div class="focusBody">
+        <div class="question"><p>${numText(story)}</p><h1 id="gateAsk" tabindex="-1">${ask}</h1></div>
+        <div class="gateStage" style="--party:${ticket};--gone:${gone}">
+          <div class="gateLine">
+            <div class="gateIn"><span>${L('已入园','Inside')}</span>${seq(1,gone).map(card).join('')}</div>
+            <div class="gatePost" aria-hidden="true"><i></i></div>
+            <div class="gateWait">${seq(gone+1,ticket).map(card).join('')}</div>
+          </div>
+        </div>
+        <div class="gateFoot">
+          <div id="gateNote" role="status" aria-live="polite">${L('从还在等的第一位数起。','Start with the first friend still waiting.')}</div>
+          <div class="gateButtons">${choices.map(n=>`<button class="gateChoice" data-rank="${n}">${nth(n)}</button>`).join('')}</div>
+        </div>
+      </div>
+    </div>`
+    window.scrollTo(0,0)
+    $('restartLevel').onclick=()=>{moved=false;answered=false;render()}
+    const stage=journey.querySelector('.gateStage'), note=$('gateNote'), tray=journey.querySelector('.gateButtons')
+    const who=stage.querySelector('.yaoPal')
+    if(moved&&!stillPals.matches){
+      const pal=stage.querySelector('[data-person="'+gone+'"]')
+      pal.animate([{translate:'45% 0',opacity:1},{translate:'20% -10%',opacity:.93},{translate:'0 0',opacity:.4}],{duration:480,easing:'ease-out'})
+      walkPal(pal,32)
+    }
+    $('gateRead').onclick=()=>{
+      silence()
+      if(!window.speechSynthesis||!window.SpeechSynthesisUtterance)return
+      const utter=new SpeechSynthesisUtterance((answered?'':story+' '+ask+' ')+note.textContent)
+      utter.lang=L('zh-CN','en-US')
+      utter.rate=.85
+      speakAsMe(utter,stage,speechId)
+    }
+    function choose(n){
+      if(answered)return
+      silence()
+      if(n!==position){
+        note.textContent=n===ticket?
+          L('这是我的票号。进了公园的，还在排队吗？','That’s my ticket. Are the friends inside still in line?'):
+          L('我前面有 '+ahead+' 位。再往后数一个是谁？','You counted '+ahead+' friends ahead. Who comes next?')
+        playPal(who,'think')
+        if(!stillPals.matches){
+          const targets=stage.querySelectorAll(n===ticket?'.gateTicket':'.gateWait .gatePal:not(:last-child) .pic')
+          targets.forEach((item,i)=>item.animate([{translate:'0 0'},{translate:'0 -13%'},{translate:'0 0'}],{duration:380,delay:i*180}))
+        }
+        return
+      }
+      answered=true
+      stage.classList.add('gateRank')
+      stage.querySelectorAll('.gateWait .gateNum').forEach((label,i)=>{
+        label.textContent=nth(i+1)
+        if(!stillPals.matches)label.animate([{scale:'.6',opacity:.4},{scale:'1.09',opacity:1,offset:.7},{scale:'1',opacity:1}],{duration:295,delay:i*65,fill:'backwards'})
+      })
+      playPal(who,'counted',ahead*65)
+      note.textContent=moved?
+        L('票号没变，我却从第 '+(position+1)+' 变成了第 '+position+'！','Same ticket! I moved from '+ordEn(position+1)+' to '+ordEn(position)+'.'):
+        L('前面有 '+ahead+' 位，再数上我，我排第 '+position+'。',ahead+' friends ahead, then me. I’m '+ordEn(position)+'.')
+      $('gateRead').setAttribute('aria-label',L('听结果','Listen to result'))
+      tray.innerHTML=(moved?'':`<button id="gateMore">${L('再进一位试试','Let one more in')}</button>`)+`<button id="gateNext">${skip}${I('next')}</button>`
+      if(!moved)$('gateMore').onclick=()=>{moved=true;answered=false;render();$('gateAsk').focus({preventScroll:true})}
+      $('gateNext').onclick=resume
+      if(!matchMedia('(pointer:coarse)').matches)$('gateNext').focus({preventScroll:true})
+    }
+    tray.querySelectorAll('.gateChoice').forEach(el=>el.onclick=()=>choose(Number(el.dataset.rank)))
+  }
+  render()
+  return true
+}
 
 const journey = $('journey')
 const chapterStart = chapters.map((ch, i) => chapters.slice(0, i).reduce((n, c) => n + c.pairs.length, 0))
@@ -3874,8 +4567,8 @@ function bookMap() {
 function goChapter(j) { $('modal').close(); trailHome(j) }
 function introGuide() {
   openBox(L('闯关说明', 'How the Path Works'), EN ?
-    '<h3>Grade 1 Core vs. Extension</h3><p>Chapters 1–5 (Levels 1–30) cover core Grade 1 queue concepts: telling rank from count, checking endpoints, and drawing dots. Chapters 6–10 (Levels 31–59) are optional extensions for higher grades.</p><h3>From counting to equations</h3><p>Count with Yao, stamp tickets, take steps, predict a race, grow trees and write equations. Switch to larger clues in the level menu. The same level starts again with new numbers and keeps your progress.</p><h3>Hints and stars</h3><p>Press Hint for a direction first, then a visual, then a worked example. After passing a level, use Independent Retry with fresh numbers and no hints to earn a ★.</p><h3>Progress</h3><p>Progress is stored locally in this browser. Tap any completed level number to replay it.' + (storage ? '' : ' Local storage is unavailable on this browser.') + '</p>' :
-    '<h3>一年级核心与进阶拓展</h3><p>第 1–5 章（第 1–30 关）覆盖小学一年级核心内容：区分次序与数量、判断端点以及自主画图。第 6–10 章（第 31–59 关）涉及动态变化、植树间隔与多步逆推，供学有余力或二至四年级拓展使用，不必强求一年级全部完成。</p><h3>从数到画，再到列式</h3><p>和 Yao 一起数伙伴、画队伍、验票、猜名次、种树，再把你的想法写成算式。左上角点关卡号，可随时切换到 20 以内的大数挑战，当前关换题重来，已经通关的记录和星星都保留。</p><h3>提示与星星</h3><p>按“帮帮我”先看思考方向，再看图示或示范。过关后可用“独立再练”换一道新题，不看提示答对即可获得 ★。</p><h3>进度保存</h3><p>闯关进度保存在当前浏览器中，过关后点击关号可重玩。' + (storage ? '' : '当前浏览器未能保存本地记录，仅本页有效。') + '</p>')
+    '<h3>Grade 1 Core vs. Extension</h3><p>Chapters 1–5 (Levels 1–30) cover core Grade 1 queue concepts: telling rank from count, checking endpoints, and drawing dots. Chapters 6–10 (Levels 31–59) are optional extensions for higher grades.</p><h3>From counting to equations</h3><p>Count with Yao, stamp tickets, take steps, predict a race, grow trees and write equations. The menu lets you choose standard numbers, up to 20, or up to 100. The same level starts again with new numbers and keeps your progress.</p><h3>Hints and stars</h3><p>Press Hint for a direction first, then a visual, then a worked example. After passing a level, use Independent Retry with fresh numbers and no hints to earn a ★.</p><h3>Progress</h3><p>Progress is stored locally in this browser. Tap any completed level number to replay it.' + (storage ? '' : ' Local storage is unavailable on this browser.') + '</p>' :
+    '<h3>一年级核心与进阶拓展</h3><p>第 1–5 章（第 1–30 关）覆盖小学一年级核心内容：区分次序与数量、判断端点以及自主画图。第 6–10 章（第 31–59 关）涉及动态变化、植树间隔与多步逆推，供学有余力或二至四年级拓展使用，不必强求一年级全部完成。</p><h3>从数到画，再到列式</h3><p>和 Yao 一起数伙伴、画队伍、验票、猜名次、种树，再把你的想法写成算式。左上角点关卡号，可随时切换普通、20 以内和 100 以内三档，当前关换题重来，已经通关的记录和星星都保留。</p><h3>提示与星星</h3><p>按“帮帮我”先看思考方向，再看图示或示范。过关后可用“独立再练”换一道新题，不看提示答对即可获得 ★。</p><h3>进度保存</h3><p>闯关进度保存在当前浏览器中，过关后点击关号可重玩。' + (storage ? '' : '当前浏览器未能保存本地记录，仅本页有效。') + '</p>')
 }
 function routeScene(j, first, last) {
   const len = last - first + 1
@@ -3902,7 +4595,8 @@ function chooseTrail(i) {
 }
 function beginTrail(i, v = 0, extra = false, resume = null, repeat = i < trail.done) {
   $('modal').close(); tourMode()
-  const big=!!trail.large, c = big?largeConfig(i,v):trailConfig(i,v), p = problem(c), j = station(i)
+  const hundred=!!trail.hundred,big=hundred||!!trail.large, c = hundred?hundredConfig(i,v):big?largeConfig(i,v):trailConfig(i,v), p = problem(c), j = station(i)
+  if(c.g===0&&c.k!==7)p.story=L('按号排队，不跳号。','No skips. ')+p.story
   if(j===0 && c.k<4){
     if(EN){
       p.ask=p.ask.replace('people','friends')
@@ -3914,7 +4608,7 @@ function beginTrail(i, v = 0, extra = false, resume = null, repeat = i < trail.d
   }
   const steps=stepsFor(i,v,extra,big)
   const step=resume?.path===steps.join('.')?Math.min(resume.step||0,steps.length-1):0
-  t = { i, j, v, c, p, big, steps, extra, step, helped: !!resume?.helped, bonus: v === 1, repeat, firstLine: '', ink: [] }
+  t = { i, j, v, c, p, big, hundred, steps, extra, step, helped: !!resume?.helped, bonus: v === 1, repeat, firstLine: '', ink: [] }
   beginStep()
 }
 function keepTrip() {
@@ -3986,6 +4680,11 @@ function prepareMenus(){
   desk.insertBefore($('nav'),$('deskMore'))
   $('nav').insertAdjacentHTML('beforebegin','<div id="trailRange" hidden></div>')
   desk.append(document.querySelector('.familyBar'))
+  const prev=document.createElement('a')
+  prev.className='previousStory'
+  prev.href=(EN?'/en':'')+'/education/math/bonds/play/'
+  prev.textContent=L('春游的早上 · 拼拼看','Earlier that day · Piece by Piece')
+  desk.append(prev)
   settings.append($('view'), $('opts'), $('switches'), $('side'))
   for (const box of [desk,settings]) {
     box.querySelector('.shut').setAttribute('aria-label', L('关闭','Close'))
@@ -4032,8 +4731,8 @@ function restartLevel() {
 function tripRender() {
   const {i, p, task, extra, bonus}=t
   const name = extra ? L('独立再练','Retry') : bonus ? L('换数字','New numbers') : L('第 '+(i+1)+' 关','Level '+(i+1))
-  const levelTitle=t.big&&!extra&&!bonus?L('挑战 '+(i+1)+' 关','Big · '+(i+1)):name
-  journey.innerHTML = '<div class="travelTask quietTask '+task+(t.big?' bigPath':'')+'"><div class="calmBar">'+homeTool(levelTitle)+
+  const levelTitle=t.hundred&&!extra&&!bonus?L('100 以内 · '+(i+1),'100 · Level '+(i+1)):t.big&&!extra&&!bonus?L('挑战 '+(i+1)+' 关','Big · '+(i+1)):name
+  journey.innerHTML = '<div class="travelTask quietTask '+task+(t.hundred?' bigPath hundredPath':t.big?' bigPath':'')+'"><div class="calmBar">'+homeTool(levelTitle)+
    '<button id="restartLevel" type="button" aria-label="'+L('重来，重玩这一关','Restart this level')+'" onclick="restartLevel()">'+I('restart')+L('重来','Restart')+'</button><div class="row">'+
    roundTool('readTip','sound',L('听题','Listen'),'travelRead()')+
    roundTool('helpBtn','help',L('帮帮我','Hint'),'trailHelp()')+'</div></div>'+
@@ -4472,7 +5171,7 @@ function mathKey(k) {
   } else if (t.focus === 'op') { tripMessage(L('请先选择加号或减号。', 'Choose + or − first.'), true); return }
   else if (t.focus === 'result') {
     if (!/^[0-9]$/.test(k)) return
-    t.result = t.result === '0' || t.result.length === 2 ? k : t.result + k
+    t.result = t.result === '0' || t.result.length >= (t.hundred?3:2) ? k : t.result + k
   } else if (t.expr.length < 30 && /^[0-9()−+]$/.test(k)) t.expr += k
   displayMath(); tripMessage(t.focus === 'result' ? L('填好得数后再检查一遍。', 'Enter the result and double-check.') : t.focus === 'op' ? L('选择加号或减号。', 'Pick + or −.') : L('写完算式后按等号。', 'Press = after finishing the expression.'))
 }
@@ -4585,7 +5284,8 @@ function trailHelp() {
   const hint = task === 'write' || task === 'fill' ? t.mathP.tip : p.tip
   $('tripHint').hidden = false
   let s = hint
-  if (t.help === 2) {
+  if(t.help===2 && t.hundred) s=wideHint()
+  else if (t.help === 2) {
     let data = c.g === 4 && !t.split ? seq(1, p.value) : p.nodes
     s = '<div class="hintArt">' + data.map(i => '<b class="chip ' + (!p.arc && p.aim.includes(i) ? 'y' : '') + '">' + (p.labels[i] || p.tags[i] || '·') + '</b>' + (p.arc && i < data.length ? '<b class="arrow">' + (p.rev ? '←' : '→') + '</b>' : '')).join('') + '</div><span>' + (p.arc ? L('两个位置之间的箭头就是一段。', 'Each arrow between two spots is one interval.') : p.find ? L('从已知的一头往另一头数。', 'Count from the known end toward the unknown end.') : p.ring ? L('这些点围成一圈，最后回到第一棵。', 'These spots form a loop returning to the first tree.') : p.aim.length ? L('绿色的圈是要数的。', 'The green circles are the ones to count.') : L('这里没有要选的圈。', 'None of the circles should be selected.')) + '</span>'
   }
@@ -4605,8 +5305,10 @@ function trailHelp() {
 }
 difficultyLink()
 prepareMenus()
-if(trail.done<59) chooseTrail(trail.done)
-else trailHome()
+if(!enterGate()){
+  if(trail.done<59) chooseTrail(trail.done)
+  else trailHome()
+}
 
 function together() {
   let first = 12, last = 18, kid = true, revealed = false

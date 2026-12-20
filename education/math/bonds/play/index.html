@@ -424,6 +424,152 @@ summary{cursor:pointer;font-weight:700;line-height:2}
  .question,.equation .question{width:100%;padding:0 2vw}
 }
 
+.yaoMorning{width:100%;max-width:112dvh;margin:0 auto clamp(12px,2dvh,32px);text-align:center}
+.yaoMorning svg{display:block;width:100%;height:auto;aspect-ratio:960/338;border-radius:clamp(14px,2.5dvh,46px);overflow:hidden;isolation:isolate}
+.yaoMorning figcaption{font-size:1.02em;font-weight:600;color:#334d46;line-height:1.55;margin:.75em auto 0;max-width:38em;text-wrap:balance}
+.yaoMorning figcaption span{display:inline-block;max-width:100%}
+@media(max-width:680px){.yaoMorning svg{aspect-ratio:2.05}.yaoMorning figcaption{padding-inline:.25em}}
+@media(max-height:510px) and (orientation:landscape){.yaoMorning{max-width:76dvh}.yaoMorning figcaption{font-size:15px}}
+@media(prefers-reduced-motion:no-preference){
+ .yaoMorning .ymBreathe{transform-origin:0 -35px;animation:ymBreath 4.8s ease-in-out infinite alternate}
+ @keyframes ymBreath{to{transform:scale(1.012,1.027) rotate(-1deg)}}
+}
+.busLab,.busChoices,.twoStops,.onboard,.busHistory,.twoStops>div{display:flex;align-items:center;justify-content:center;gap:.76em}
+.busLab{width:96%;flex-direction:column;gap:clamp(16px,3dvh,46px);font-weight:680;text-align:center}
+.twoStops{width:min(68vw,112dvh)}
+.twoStops>div{flex-direction:column;width:31%;gap:.18em}
+.twoStops>div>.prop,.twoStops .friend .pic{width:100%;max-height:22dvh}
+.twoStops b{font-size:1.12em;white-space:nowrap}
+.busChoices .secondary[aria-pressed=true]{color:#fff;background:#166351;box-shadow:none}
+.busChoices .secondary{min-height:48px;padding:.46em .9em;line-height:1.24;font-size:1.06em;min-width:6.5em}
+.busHistory{gap:.52em;width:100%;font-size:1.05em}
+.busHistory b:first-child{color:#315675}
+.busHistory b:nth-child(3){color:#925212}
+.onboard{width:min(94vw,130dvh);gap:0}
+.onboard span{width:min(93vw / var(--people),21dvh);padding-bottom:5px;border-bottom:.42em solid #4586b2}
+.onboard .new{border-color:#eda636}
+.onboard .pic{width:100%;display:block}
+@media(prefers-reduced-motion:no-preference){
+ .onboard .new{animation:riderIn .5s cubic-bezier(.2,.8,.2,1) both}
+ @keyframes riderIn{0%{transform:translate(28%,5%);opacity:.4}65%{transform:translate(0,-6%)}}
+}
+.meaningBars{width:min(59vw,85dvh);margin:auto;font-size:clamp(17px,min(2.3vw,3.1dvh),58px)}
+.meaningBars>div{display:flex;gap:.24em;margin-top:.28em}
+.meaningBars .meaning{width:100%;padding:.45em .24em;background:#fffdf4;gap:.46em;border-radius:.65em;min-height:2.85em;color:#28483d;box-shadow:inset 0 -.1em #231d0f15}
+.meaningBars>div .meaning{min-width:4.2em;background:#c9e6f6}
+.meaningBars>div .meaning:last-child{background:#ffe4a5}
+.meaningBars .meaning[aria-pressed=true]{box-shadow:inset 0 0 0 .14em #116352}
+.meaningBars .meaning b{font-size:1.33em}
+dialog:has(.entryPage){width:min(94vw,102dvh,48em);max-height:94dvh;padding:0 min(2.8vw,1.35em) .85em}
+.entryPage .drawerHead{padding:.65em 0 .35em}
+.entryPage .drawerHead h2{font-size:1.23em}
+.entryPage .chapterTag{display:flex;align-items:center;gap:.65em;font-size:.9em;color:#406456;font-weight:600;margin:.1em 0 .6em}
+.chapterTag .round{background:#e5f0e9}
+.diaryNext,#petalLab{display:flex;align-items:center;justify-content:center;gap:.65em;flex-wrap:wrap}
+.diaryNext .primary,.diaryNext .secondary{font-size:1.08em;min-height:48px;gap:.25em}
+.diaryNext .primary{background:#166554;color:white;box-shadow:0 .12em #074737}
+#petalLab{font-size:.92em;margin:.3em auto .8em;text-align:center}
+#petalLab .secondary{font-size:1em;min-height:44px}
+.petals{width:100%}
+.petals>div{display:flex;align-items:center;justify-content:center;gap:.26em}
+.petals>div span{width:4.5em;text-align:left}
+.petals .prop{width:1.95em}
+.petals b{min-width:1.5em}
+.stacked{display:grid;margin:.95em 0}
+.stacked .pageLine{justify-content:start;gap:.78em;min-height:3.1em;border-top:1px solid #e6e6d8}
+.pageLine[disabled]{opacity:.42}
+.pageLine .ico{margin-left:auto}
+.pageLine span{font-variant-numeric:tabular-nums;color:var(--forest)}
+.listenFirst h3{font-size:1.04em;margin:.75em 0}
+.listenFirst summary{padding:.6em 0;color:var(--forest);font-weight:660}
+.listenFirst details{border-bottom:1px solid #deded4}
+.listenFirst blockquote{margin:.7em 0;color:#255e4d;background:#e7f0dc;border-radius:.8em;padding:.7em}
+.listenFirst p{line-height:1.65;margin:.5em 0}
+@media(max-width:680px) and (orientation:portrait){
+ .twoStops,.meaningBars{width:89vw}
+ .twoStops{gap:6px}
+ .twoStops>div{width:25vw}
+ .busLab{font-size:clamp(14px,4vw,18px)}
+ .busChoices .secondary{min-width:0}
+ .busHistory{gap:.3em;font-size:1em}
+ .busHistory:lang(en){font-size:.93em}
+ .meaningBars .meaning{gap:.23em;flex-direction:column;padding:.25em;line-height:1.24}
+ .entryPage .chapterTag{font-size:.82em}
+ #room .scene.queue .waiting .rider{min-width:0}
+}
+@media(max-height:520px) and (orientation:landscape){
+ dialog:has(.entryPage){max-width:96vw;width:96vw;padding:.2em 1em .6em}
+ .entryPage{display:grid;grid-template-columns:58% 42%;align-items:center;gap:.35em 0}
+ .entryPage .drawerHead{grid-column:1/-1;padding:.2em 0}
+ .entryPage .yaoMorning{grid-area:2/1/5/2;margin:auto;max-width:92%}
+ .entryPage .yaoMorning figcaption{font-size:14px}
+ .entryPage .chapterTag{justify-content:center;font-size:.79em;margin:0}
+ .entryPage .chapterTag .round{width:36px;height:36px;min-height:36px;min-width:36px}
+ .entryPage .diaryNext .primary{min-height:42px}
+ .busChoices .secondary{min-height:40px;font-size:15px;padding:.16em .65em}
+ .busLab{gap:.55em}
+ .twoStops>div>.prop,.twoStops .friend .pic{max-height:17dvh}
+ .twoStops b{font-size:.92em}
+ .meaningBars .meaning{min-height:2.1em;padding:.16em .28em}
+}
+
+/* Keep the audio control and the part/whole labels tappable in landscape. */
+@media (orientation:landscape) and (max-height:520px){
+ .entryPage .chapterTag .round,.busChoices .secondary,.entryPage .diaryNext .primary{min-width:44px;min-height:44px}
+ .meaningBars{width:min(66vw,108dvh)}
+ .meaningBars .meaning{min-height:44px;line-height:1.13}
+ .meaningBars>div .meaning{min-width:5.7em}
+ .arrange .loose,.supply{min-width:44px;min-height:44px}
+ .rail,.goalrow{--size:min(max(44px,14dvh),calc(67vw / var(--len)))}
+ .put .pile{--size:max(44px,12dvh)}
+ .top button{min-height:44px}
+}
+@media (orientation:landscape) and (max-height:510px) and (max-width:760px){
+ html[lang=en] .question{--hStory:inherit;--hTitle:inherit}
+ .question,.equation .question{line-height:1.21}
+ .bottom{padding-block:4px max(8px,env(safe-area-inset-bottom));gap:5px}
+ .numbers:not(.ops){gap:clamp(2px,calc((98vw - 528px) / 11),6px)}
+ .bottom:has(.actions){display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;padding-inline:2vw}
+ .bottom:has(.actions) .numbers,.bottom:has(.actions) .formula{grid-column:1/-1}
+ .bottom:has(.actions) .numbers{width:98vw;justify-self:center}
+ #note{line-height:1.28;min-height:0;justify-self:center}
+ #note.success{font-size:16px;line-height:1.28}
+ #note:empty{display:none}
+ .bottom:has(#note:empty) .actions{grid-column:1/-1}
+ .bottom .primary{padding-inline:.94em}
+ .bottom:has(.numbers):has(.formula) .formula{grid-column:1;grid-row:1}
+ .bottom:has(.numbers):has(.formula) .actions{grid-column:2;grid-row:1}
+ .bottom:has(.numbers):has(.formula) #note{grid-column:1/-1}
+ .twin>.model,.twin .model{width:42vw}
+ .twin .model .segment{font-size:17px;padding:.15em .08em}
+ .scene.strip{gap:.25em}
+ .scene.pick,.scene.split{padding-bottom:6dvh}
+ #room.author{gap:0;align-items:stretch}
+ .author .ownGroup .onmat{min-height:16dvh}
+ .busLab .busLab{gap:.38em}
+ .onboard span{width:min(93vw / var(--people),17.5dvh)}
+ .num .versus .partner .pal{max-height:12.5dvh}
+ .num .scene.queue .waiting{max-width:132dvh}
+ .entryPage .diaryNext .primary{height:auto;padding:.4em .8em;text-align:center}
+}
+@media (orientation:portrait) and (max-width:410px){
+ .supply{min-height:44px}
+}
+@media (orientation:portrait) and (max-height:620px){
+ .question,.equation .question{line-height:1.27}
+ .bottom{gap:6px;padding-block:4px max(10px,env(safe-area-inset-bottom))}
+ #note{line-height:1.33;min-height:0}
+ #note:empty{display:none}
+ #note.success{font-size:17px;line-height:1.25}
+ .rack.hideScene>.friend{width:min(21vw,14dvh)}
+ .relate{gap:6px}
+ .scene.pick,.scene.split{padding-bottom:5dvh}
+ .twin .model{width:89vw;font-size:18px}
+ .twin .model .segment{font-size:18px;padding-block:.18em}
+ .twins{gap:.48em}
+ .twin>small{font-size:17px}
+ .scene.strip{padding-block:1dvh}
+}
 </style></head><body><div class="pageArt" aria-hidden="true">
  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 810" preserveAspectRatio="none">
  <defs>  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#d3eaf2"/><stop offset=".43" stop-color="#edf6f5"/><stop offset=".74" stop-color="#fffbed"/><stop offset="1" stop-color="#fff5d8"/></linearGradient>
@@ -653,6 +799,7 @@ const icons = {
   book: 'M12 6Q8 3 3 5v14q5-2 9 1 4-3 9-1V5q-5-2-9 1v14',
   next: 'M5 12h14m-6-6 6 6-6 6', arrow: 'm9 5 7 7-7 7', down: 'm5 9 7 7 7-7',
   play: 'M6 4v16l13-8z', stop: 'M5 5h14v14H5z',
+  restart: 'M3 11a9 9 0 1 1 2.6 7.3M3 4v7h7',
   redo: 'M20 7H9a5 5 0 0 0 0 10h10M16 3l4 4-4 4M15 13l4 4-4 4',
   help: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20M9 9a3 3 0 1 1 4 3q-1 .5-1 2M12 17h.01',
   menu: 'M4 6h16M4 12h16M4 18h16'
@@ -749,6 +896,14 @@ function playPal(svg, action, delay=0) {
         move('head',525,[.51,pose(-1,-2,-5)])
         blink(237)
         break
+      case 6: case 7: case 8: case 9: crewMotion(k,move,pose,blink); break
+      case 10:
+        move('body',510,[.22,pose(0,2,0,1.03,.96)],[.49,pose(1,-9,0,.99,1.03)],[.8,pose(0,2,0,1.025,.975)])
+        move('head',540,[.46,pose(1,-2,-7)],[.81,pose(0,1,3)])
+        move('tail',540,[.42,pose(-3,0,5)])
+        move('arm',492,[.49,pose(0,0,-33)])
+        blink(25)
+        break
       default:
         move('torso',545,[.17,pose(0,3,3)],[.47,pose(1,-2,-2)],[.77,pose(0,2,1)])
         move('head',600,[.24,pose(0,2,5)],[.54,pose(0,-2,-6)],[.8,pose(0,1,2)])
@@ -808,6 +963,219 @@ stillPals.addEventListener('change',()=>{
   document.querySelectorAll('.pal').forEach(svg=>svg.getAnimations({subtree:true}).forEach(a=>a.cancel()))
 })
 
+
+// The same 120-unit walking rig as the other travellers. Profile, three-quarter and pivot.
+function yaoPal(dir=1,pivot=false) {
+  const front=!dir
+  const part=(n,x,y,body)=>`<g class="pa-${n}" style="transform-origin:${x}px ${y}px">${body}</g>`
+  const d=(path,fill)=>`<path fill="${fill}" d="${path}"/>`
+  const pen=(path,ink,width=1.4)=>`<path fill="none" d="${path}" stroke="${ink}" stroke-width="${width}"/>`
+  const oval=(x,y,a,b,fill)=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${fill}"/>`
+  const hair='#302937',ink='#302231',skin='#ffcb9e',gold='#ffc33d',boot='#343047'
+  const foot=part('foot',49,109,
+     d('M40 102L60 103L43 129L30 124Z','#273954')+
+     d('M32 118L46 124L43 132Q40 136 34 133L20 126Q15 122 20 118Q23 115 32 118',boot)+
+     pen('M20 124L36 132Q39 133 41 132','#75564a',3)+pen('M27 119L33 121','#957465',2))+
+    part('frontFoot',69,109,d('M60 103L77 101L87 127L73 128Z','#374a68')+
+      d('M71 122L85 119Q101 121 98 130Q97 134 91 134L78 134Q72 134 71 122',boot)+
+      pen('M75 132L96 132','#775646',3)+pen('M86 122L91 123','#957465',2))
+  const coat=part('farArm',76,85,oval(101,89,6.5,6.2,skin)+pen('M71 83Q79 100 96 91','#b56828',13)+pen('M72 81Q79 97 96 90','#ee9521',11))+
+     d('M38 70Q11 65 16 94L19 102Q26 108 42 103L55 75','#933d31')+
+     d('M32 71Q14 67 15 88Q19 95 35 91L40 74','#ce5740')+pen('M17 89L31 91','#fa9054',2)+
+     d('M47 67Q74 65 78 82L87 109Q70 116 27 108Q33 96 35 84Q24 79 25 67L39 70Z','#ce7721')+
+     d('M47 65L70 68Q79 76 80 89L86 106Q65 111 34 105L42 79Q29 76 28 66Z',gold)+
+     d('M60 72L74 74L82 106L64 108L69 103Z','#ffd058')+
+     d('M36 83Q57 98 68 99L66 110L28 106Z','#e79422')+
+     pen('M68 80L74 107','#b46b26',1.5)+pen('M69 87L70 87M71 95L72 95','#fff5bc',3.3)+
+     pen('M42 75Q52 76 55 93','#964533',5)+
+     part('arm',47,84,oval(33,107,6.3,6,skin)+pen('M46 85Q45 97 34 103','#c67521',15)+pen('M46 84Q44 94 35 101','#ffb92c',14)+pen('M44 82Q43 90 39 93','#ffdb64',3))
+  // Soft locks part in uneven groups and flick out at the jaw.
+  const bob=part('tail',42,46,
+     d('M68 8Q92 10 97 37Q100 61 107 65L98 63L102 69Q93 75 84 73L85 77Q60 75 50 80L54 75Q35 80 18 67L24 67Q14 63 10 54Q19 60 21 44Q20 11 52 8Z',hair)+
+     d('M30 28Q29 57 15 63L23 62L18 66Q30 64 33 59L28 71L42 75L55 72L45 37Z','#433340')+pen('M19 65Q25 61 26 59M27 69L31 66','#6a4744',1.5))
+  const cheek=d('M42 27C49 16 84 15 92 30C97 38 95 45 100 52C105 68 88 77 70 77Q48 77 42 62C28 66 25 44 40 49Z',skin)+
+    d('M39 50Q29 48 33 56Q35 61 41 60L45 60Q54 76 76 76Q49 80 41 62Q28 65 29 52Z','#ef9e77')+
+    pen('M34 54Q37 52 39 56','#de845d',1.8)+oval(55,59,7.1,3.9,'#fa9b82')+oval(95,57,4,3,'#fa9b82')
+  const eye=(x,y,w)=>oval(x,y,w,5.4,ink)+oval(x+1,y-2,1.42,1.55,'white')
+  const face=part('face',73,55,cheek+
+     part('gaze',74,50,part('open',74,51,eye(62,51,3.9)+eye(89,50,3.25))+
+     part('closed',74,50,pen('M57 52Q62 45 66 52M86 51Q89 45 93 51',ink,2.2)))+
+     pen('M55 43Q59 40 63 42M85 41Q88 39 91 41','#644039',1.8)+
+     pen('M78 55L79 57L77 58','#e59267',1.45)+
+     part('smile',77,63,pen('M71 63Q77 68 83 62','#9a503b',2))+
+     part('grin',77,64,d('M70 62Q77 65 84 61Q83 71 77 70Q72 70 70 62','#873c36')+d('M73 68Q77 64 81 68Q78 72 73 68','#fc8777')))
+  const fringe=d('M29 49C17 17 43 6 58 8Q67 1 77 8Q99 12 100 41Q93 39 88 28L90 39Q82 34 80 22Q80 35 83 41Q77 38 74 30L74 41Q69 37 70 23Q65 30 67 39Q63 37 62 31Q61 40 56 42L56 34Q49 45 44 44L46 38Q40 44 43 55Q38 51 37 46L37 49Z',hair)+
+     d('M25 43Q22 14 55 9Q75 0 87 15Q77 8 69 10L73 13Q54 7 43 28L43 19Q30 29 25 43Z','#483742')+
+     d('M34 31Q40 15 55 13Q43 19 39 27L40 23ZM56 18Q61 9 69 11Z','#684841')+
+     pen('M25 34Q29 8 56 9M60 9Q61 4 68 3M83 16Q91 22 93 32M55 26Q51 41 43 43M33 40Q29 52 35 63',hair,1.25)+
+     pen('M36 29L43 22M30 41L32 36M77 13L81 15','#8b5d4e',1.5)
+  const head=part('head',60,75,`<g transform="translate(${front?-8:0} 0)">${bob+face+fringe}</g>`)
+  const body=part('body',60,134,foot+part('torso',60,111,coat+head))
+  if(pivot)return `<g class="pa-pivot" style="transform-origin:60px 122px;opacity:0">${body}</g>`
+  return `<svg xmlns="http://www.w3.org/2000/svg" class="pic pal yaoPal" data-pal="10" viewBox="0 0 120 139.2" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">${oval(59,134,42,4,'#52384326')}<g transform="${dir<0?'translate(120 0) scale(-1 1)':'translate(0 0)'}">${body}</g></svg>`
+}
+function lineupFriend(p,i){
+  const dir=p.row?1:-1
+  if(p.tags[i]===ME)return yaoPal(dir)
+  return p.kind==='animal'?crewPal((i+t.i*3+3)%10,dir):pic(p.kind,i,null,dir)
+}
+
+// Four more friends on the same 120-unit ground plane. The pose at the
+// midpoint of a turn looks straight ahead, with the same outfit and markings.
+function crewPal(index,direction,turnFrame=false){
+  const k=(index%10+10)%10
+  if(k<6)return queuePal(k,direction,turnFrame)
+  const path=(d,fill)=>`<path d="${d}" fill="${fill}"/>`
+  const dot=(cx,cy,rx,ry,fill)=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${fill}"/>`
+  const line=(d,stroke,width)=>`<path d="${d}" fill="none" stroke="${stroke}" stroke-width="${width}"/>`
+  const part=(name,x,y,s)=>`<g class="pa-${name}" style="transform-origin:${x}px ${y}px">${s}</g>`
+  const at=(x,y,s,scale=1)=>`<g transform="translate(${x} ${y}) scale(${scale})">${s}</g>`
+  const flip=s=>'<g transform="translate(120 0) scale(-1 1)">'+s+'</g>'
+  const front=!direction, bird=k===6||k===9
+  const ink='#30263b',white='#fff',cream='#fff7df',rose='#ff998b'
+  const [coat,shadow,deep,light,shirt,hem]=[
+    ['#9177df','#7353bf','#583a9d','#c1a8f6','#bda1f6','#7450c8'],
+    ['#dd874b','#bd6038','#814534','#ffcd8d','#16b6ae','#0d9288'],
+    ['#a1b7cf','#7f99b9','#607c9f','#d4e1ed','#ff7968','#e15458'],
+    ['#37517f','#29375d','#202745','#5b78a6','#3b5581','#2b395e']
+  ][k-6]
+  const cx=front?60:63, nose=front?60:80
+  const far=(a,b)=>front?a:b
+  function eye(x,y,w,h,halo=''){
+    const dx=front?.5:w*.18
+    return part('eye',x,y,
+      (halo?dot(x,y+.2,w+2.6,h+2.6,halo):'')+
+      part('open',x,y,dot(x,y,w,h,white)+part('gaze',x,y,
+        dot(x+dx,y+.9,w*.73,h*.8,ink)+dot(x+dx-w*.25,y-h*.29,w*.23,w*.23,white)))+
+      part('closed',x,y,line(`M${x-w*.68} ${y+1}q${w*.68} ${-h*.86} ${w*1.36} 0`,ink,3.5)))
+  }
+  function mouth(y){
+    return at(nose,y,part('smile',0,2,line('M-6 0Q0 6 6 0',ink,2.8))+
+      part('grin',0,2,path('M-8 0Q-9 -2 0 -2T8 0Q7 9 0 9T-8 0',ink)+
+      path('M-5 6Q0 2 5 6Q0 11 -5 6','#ff7d85')))
+  }
+  function bill(y,w){
+    const side=front?0:2
+    return at(nose+side,y,part('smile',0,0,
+      path('M-9 0Q-4 8 0 8T9 0','#ef7b26')+line('M-8 0Q0 4 8 0','#ae5024',2.5))+
+      part('grin',0,1,path('M-10 -2Q-11 11 0 11T10 -2',ink)+path('M-6 7Q0 3 6 7Q1 13 -6 7','#ff8791'))+
+      path('M-11 0Q-6 -7 0 -7Q5 -7 11 -1Q12 2 2 2T-11 0','#ffb52f')+
+      line('M-4 -3L-1 -4','#ffe88b',2.5),w)
+  }
+  const cheeks=(y,offset=29)=>dot(nose-offset,y,6.9,3.7,rose)+dot(front?nose+offset:103,y-1,front?6.9:4,3.5,rose)
+  const roundHead=(w,y,h)=>dot(cx-1,y+3,w+1,h+1,shadow)+dot(cx+1,y,w,h,coat)
+  let rear='',skull='',near='',features='',trim='',tail=''
+  if(k===6){
+    // Little owl. The pale disks merge into a heart around the beak.
+    const tuft=path('M20 56Q8 40 15 15Q17 9 22 14Q37 25 53 26Z',shadow)+
+      path('M22 50Q13 38 16 15Q17 10 23 15Q34 23 54 26Z',coat)+
+      path('M22 37L20 21Q25 26 40 29Z',light)
+    rear=part('farEar',92,40,flip(tuft))
+    skull=roundHead(47,57,37)
+    near=part('ear',28,40,tuft)
+    const mask=(x,y,a)=>dot(x,y,a,23,cream)+dot(x,y+5,a-1,19,cream)
+    const a=far(39,54), b=far(81,93)
+    features=mask(a,59,25)+mask(b,58,far(25,17))+
+      path(`M${a-3} 80 Q${nose} 96 ${b+1} 80L${nose} 54Z`,cream)+
+      at(nose,32,path('M-10 -4Q-8 3 -4 1L-2 -4M2 -4Q4 4 8 0L10 -4',light))+
+      eye(a,58,13,14.6,'#ffda7b')+eye(b,57,far(13,9.4),far(14.6,12.5),'#ffda7b')+
+      cheeks(75,33)+bill(72,.92)
+    trim=at(front?60:67,103,line('M-13 0q5 9 10 0M3 0q5 9 10 0M-4 10q5 8 10 0',cream,3.3))
+    tail=path('M39 106L13 110Q7 117 20 120L36 118Z',deep)
+  }else if(k===7){
+    // Fawn. Spotted coat and velvet antlers, with the far antler foreshortened.
+    const ear=path('M46 43C32 58 8 47 6 27Q5 22 11 22Q33 19 46 43',shadow)+
+      path('M43 40C30 51 10 44 6 26Q5 22 11 22Q32 19 43 40',coat)+
+      path('M36 40Q22 44 14 29Q29 27 36 40','#ffb28b')
+    const antler=line('M46 31Q34 23 39 10M37 20Q29 20 25 13',deep,7.5)+
+      line('M38 16L39 10M26 13L29 16','#ab6250',5.6)
+    rear=part('farEar',88,40,flip(ear+antler))+antler
+    skull=roundHead(43,58,35)
+    near=part('ear',37,42,ear)
+    const spots=dot(0,0,4.1,5,cream)+dot(-9,6,3,3.5,cream)+dot(9,6,3,3.5,cream)
+    const whiteNose=path('M-25 2Q-25 -5 -13 -6Q-8 -6 -6 -13Q0 -22 6 -13Q9 -6 15 -6Q25 -4 25 3Q25 17 0 17T-25 2',cream)
+    features=at(nose,34,spots)+at(nose,74,whiteNose)+
+      eye(far(39,56),57,10,11.4)+eye(far(81,94),56,far(10,7.2),far(11.4,10))+
+      cheeks(72,32)+part('snout',nose,68,dot(nose,68,8.6,5.8,ink)+dot(nose-2,66,3,1.3,'#ffffff85'))+mouth(77)
+    trim=at(front?60:67,103,path('M-6 1Q-7 11 0 13Q7 11 6 1','#ffe784')+
+      line('M1 -1L3 -6',deep,3)+path('M-8 1C-9 -7 8 -7 8 1V3H-8Z',deep))
+    tail=path('M37 112Q12 115 14 96Q32 95 37 112',shadow)+path('M32 107Q11 108 14 95Q26 95 32 107',cream)
+  }else if(k===8){
+    // A fluffy rim, big warm ears and a polished, vertical nose.
+    function ear(x){
+      return dot(x,44,20,21,shadow)+dot(x,42,20,20,coat)+
+        dot(x-1,42,14,13,light)+dot(x,45,11,11,'#f0a3a0')+
+        at(x,58,path('M-14 -6L-17 0L-8 -2L-10 4L-1 1L4 5L8 -4Z',light))
+    }
+    rear=part('farEar',88,49,ear(97))
+    skull=roundHead(42,59,34)+path('M37 34Q42 24 56 25L51 19Q63 17 70 25L71 20Q77 22 82 32Z',coat)
+    near=part('ear',30,49,ear(22))
+    features=dot(nose,76,far(25,23),14,'#e9eff6')+
+      eye(far(39,56),56,9.1,10.5)+eye(far(81,95),55,far(9.1,6.6),far(10.5,9.8))+
+      cheeks(72,34)+part('snout',nose,63,at(nose,63,path('M-10 4Q-9 -12 0 -12Q9 -12 10 4Q10 12 0 12T-10 4',ink)+
+      dot(-2.4,-6,3.4,2,'#ffffff75')))+mouth(79)
+    trim=at(front?60:68,111,line('M-3 5L4 -9',cream,2.5)+path('M1 -3Q-11 -3 -9 -12Q2 -13 1 -3M2 -4Q4 -17 12 -15Q14 -4 2 -4',cream))
+  }else{
+    // Baby penguin with a short scarf and a swept crown.
+    rear=part('farEar',65,30,path('M59 29Q59 11 76 12Q81 13 77 16L70 26Z',shadow))
+    skull=roundHead(44,57,38)
+    near=part('ear',54,28,path('M66 27Q62 11 45 11Q38 13 45 18L52 25Z',coat))
+    const mask=front?'M60 43C27 9 0 91 60 91C120 91 93 9 60 43':
+      'M80 44C48 9 8 92 70 92C93 92 109 83 108 68C107 49 98 24 80 44'
+    features=path(mask,'#f7fbff')+eye(far(41,59),57,9.5,11.7)+
+      eye(far(79,93),56,far(9.5,7.1),far(11.7,10.5))+cheeks(73,26)+bill(70,1.07)
+    trim=at(front?60:67,98,dot(0,8,20,15,'#f7fbff')+path('M-29 -8L-2 -4L22 -9L18 1L-21 4Z','#ffb52f')+
+      path('M-14 1L-4 1L-8 18L-19 16Z','#ff962a')+line('M-15 11L-8 12','#ffdf70',3))
+    tail=path('M35 109L18 109Q12 113 24 120L35 119Z',shadow)
+  }
+  const foot=bird?'#ffaf36':k===7?'#8d4b39':coat
+  const sole=bird?'#ec772c':k===7?'#673638':shadow
+  const boot=(x,site,shape)=>part(site,x,116,line(shape,sole,15)+at(0,-3,line(shape,foot,15)))
+  const legs=boot(44,'foot',front?'M46 118L41 127H32':'M44 118L38 128L27 124')+
+    boot(76,'frontFoot',front?'M74 118L79 127H88':'M76 117L81 128H93')
+  const arm=bird?path('M44 91Q48 107 28 114C16 117 18 109 22 102Q29 91 44 91',shadow)+
+    path('M44 91Q45 105 27 110C17 113 17 100 30 94Z',coat)+line('M28 102L33 99',light,3):
+    line('M41 97Q37 107 26 108',shadow,17)+line('M41 95Q37 104 26 105',coat,16)
+  const sleeve=part('arm',41,95,arm)
+  const arms=part('farArm',79,95,front?flip(arm):line('M80 94Q86 104 96 101',shadow,16))
+  const belly=path('M42 84C33 98 20 126 48 126H74C99 126 88 97 79 84Z',hem)+
+    path('M42 84C33 98 22 121 48 121H74C99 121 87 97 79 84Z',shirt)+trim
+  const head=part('head',61,85,rear+skull+near+part('face',nose,62,features))
+  const torso=part('torso',60,119,part('tail',37,110,front?'':tail)+arms+belly+sleeve+head)
+  if(front&&turnFrame)return part('pivot',60,134,legs+torso)
+  return `<svg xmlns="http://www.w3.org/2000/svg" class="pic pal" data-pal="${k}" viewBox="0 0 120 139.2" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round">`+
+    part('shadow',60,133,dot(60,133,47,5.3,'#78552930'))+
+    `<g transform="${direction<0?'translate(120 0) scale(-1 1)':'translate(0 0)'}">`+
+    part('body',60,134,legs+torso)+'</g></svg>'
+}
+
+// Brief reactions to a tap. Arms remain below the shoulder so they never answer a hand-raising question.
+function crewMotion(k,move,pose,blink){
+  if(k===6){
+    move('head',550,[.23,pose(-1,1,-12)],[.52,pose(2,-1,9)],[.78,pose(0,0,-3)])
+    move('arm',455,[.26,pose(0,0,23)],[.54,pose(0,0,-7)],[.76,pose(0,0,12)])
+    move('farArm',455,[.26,pose(0,0,-11)],[.54,pose(0,0,5)])
+    blink(140)
+  }else if(k===7){
+    move('ear',510,[.25,pose(0,0,17)],[.51,pose(0,0,-12)],[.78,pose(0,0,8)])
+    move('tail',420,[.34,pose(0,0,24)],[.62,pose(0,0,-7)])
+    move('torso',435,[.22,pose(0,3)],[.48,pose(0,-4,-3)],[.79,pose(0,1)])
+    move('frontFoot',465,[.46,pose(0,-4,-14)])
+    blink(61)
+  }else if(k===8){
+    move('ear',560,[.28,pose(-2,0,0,1.12,1.12)],[.56,pose(0,0,0,.96,.96)],[.77,pose(-1,0,0,1.03,1.03)])
+    move('farEar',490,[.25,pose(1,0,0,1.09,1.09)],[.62,pose(0,0,0,.97,.97)])
+    move('snout',445,[.26,pose(0,-2,0,1.04,.92)],[.56,pose()],[.78,pose(0,-1)])
+    move('head',470,[.46,pose(0,1,-6)])
+    blink(38);blink(256)
+  }else{
+    move('body',565,[.2,pose(-3,0,-7)],[.51,pose(3,-1,7)],[.77,pose(-1,0,-3)])
+    move('frontFoot',465,[.25,pose(0,-4,-6)])
+    move('foot',510,[.56,pose(0,-4,6)])
+    move('ear',390,[.4,pose(0,0,-14)],[.75,pose(0,0,7)])
+    blink(198)
+  }
+}
 
 // Props share a ground line with the little animals. No IDs, even when
 // several copies of the same drawing appear in one counting row.
@@ -978,8 +1346,8 @@ function makePlan(i,v) {
  const same={a:c,b:d-c,w:d,pal:2,item:'block'}
  switch(i){
  case 0:
-  add('count','scatter',L('小兔摘了一些苹果。','Bunny picked some apples.'),L('一共有几个苹果？','How many apples?'),tap,L('点过的会有小号码，每个苹果只数一次。','Each apple you tap gets a number. Count it once.'),X('最后数到 '+f+'，这一堆就有 '+f+' 个。','You ended on '+f+'. That tells you how many apples there are.'),{...pair,n:f})
-  number('row',L('苹果排成了一排。','The apples are in a row now.'),L('现在有几个？','How many now?'),L('有没有苹果跑掉？再点一遍也可以。','Did an apple go away? You can tap and count again.'),X('换了位置，还是 '+f+' 个。','Same apples, still '+f+'.'),f,{...pair,n:f})
+  add('count','scatter',L('我是 Yao。今天去春游，我来装苹果！','I’m Yao. Let’s pack apples for our trip!'),L('一共有几个苹果？','How many apples?'),tap,L('点过的会有小号码，每个苹果只数一次。','Each apple you tap gets a number. Count it once.'),X('最后数到 '+f+'，这一堆就有 '+f+' 个。','You ended on '+f+'. That tells you how many apples there are.'),{...pair,n:f,pal:10,role:'whole'})
+  number('row',L('苹果排成了一排。','The apples are in a row now.'),L('现在有几个？','How many now?'),L('有谁拿走苹果了吗？也可以再点一次。','Did an apple go away? You can tap and count again.'),X('换了位置，还是 '+f+' 个。','Same apples, still '+f+'.'),f,{...pair,n:f,pal:10,role:'whole'})
   break
  case 1:
   add('take','pick',L('小猫想把星星装进右边的盘子。','Kitten wants stars on the right plate.'),X('帮它拿 '+h+' 颗星星。','Pick '+h+' stars.'),L('点一下拿走，再点一下放回','Tap to take a star. Tap again to return it.'),L('点亮几颗就拿几颗。够了就停下来。','Stop when you have enough.'),X('盘子里正好有 '+h+' 颗。','Exactly '+h+' stars on the plate.'),{item:'star',n:h+2,answer:h})
@@ -1018,7 +1386,13 @@ function makePlan(i,v) {
   number('remain',X('本来有 '+w+' 个，送出 '+a+' 个。','Bunny had '+w+' and gave away '+a+'.'),L('小兔还剩几个？','How many are left?'),L('送出去的不用再数。','Leave out the gift.'),X('原来的 '+w+' 个里，送出 '+a+' 个，剩下 '+b+' 个。','Of the '+w+', Bunny gave '+a+' away and kept '+b+'.'),b,{pal:1})
   break
  case 11:
-  number('bus',X('车上有 '+a+' 人。到站后有 '+w+' 人，没人下车。','There were '+a+' riders. Now there are '+w+'. Nobody left.'),L('刚才上车的有几人？','How many got on?'),L('现在的人里，哪些是一开始就在车上的？','Who was on the bus at the start?'),X('现在的 '+w+' 人里，有 '+a+' 人早就在车上。新上来 '+b+' 人。','Of the '+w+' riders, '+a+' were already there. So '+b+' got on.'),b,{item:'star',pal:4})
+  add('match','busLab',X('到站前车上有 '+a+' 人。车再开时，有 '+w+' 人。','There were '+a+' riders before the stop and '+w+' after.'),
+    X('上车的一定是 '+b+' 人吗？','Did exactly '+b+' people have to get on?'),
+    L('先猜猜，再看看车门口发生了什么。','Predict, then check what happened at the door.'),
+    L('我数了两次，可我没看车门。有人下车吗？','I only counted twice. Did anyone get off?'),
+    L('两次车上都一样多，上车的人却不同。','Same final count, different numbers getting on.'),
+    {pal:10,busLab:true,answer:1})
+  number('bus',X('原来 '+a+' 人，现在 '+w+' 人。这回没人下车。','There were '+a+' riders. Now there are '+w+'. Nobody left.'),L('刚才上车的有几人？','How many got on?'),L('现在的人里，哪些是一开始就在车上的？','Who was on the bus at the start?'),X('现在的 '+w+' 人里，有 '+a+' 人早就在车上。新上来 '+b+' 人。','Of the '+w+' riders, '+a+' were already there. So '+b+' got on.'),b,{item:'star',pal:10})
   break
  case 12:case 13:case 14:
   makeMatch(i,v,add);break
@@ -1065,18 +1439,27 @@ function makePlan(i,v) {
   add('author','author',L('把刚才的水果变成题目。','Turn your fruit into a puzzle.'),L('挑一个数藏起来。','Which number will you hide?'),L('选好后，讲给身边的人听','Choose one, then tell the story'),L('可以藏一盘，或让别人猜一共多少。','Hide one plate or ask for the total.'),'',{pal:4})
   eq('','','','',{own:true,pal:4})
   break
- case 24:
+ case 24:{
+  const h=[7,8,6][v]
   eq(X('一页能贴 '+(h+2)+' 张贴纸，小猫贴了 '+(c+1)+' 张。','A page holds '+(h+2)+' stickers. Kitten put in '+(c+1)+'.'),L('还能贴几张？','How many will still fit?'),L('把一整页想成一排，贴好的占了哪一段？','Picture a full row. Which part is taken?'),L('空位和贴好的合在一起，正好是一页。','The spaces and the stickers together fill the page.'),{a:c+1,w:h+2,b:h+1-c,pal:2,item:'star',free:true})
   break
+ }
  case 25:
   eq(X('车上下来 '+c+' 人，还坐着 '+h+' 人。没有人上车。',c+' riders got off. '+h+' are still on board. Nobody got on.'),L('到站前有几人？','How many before the stop?'),L('下车的人一开始也在车上。','The people who got off were on the bus too.'),L('把下车的和留下的放回同一辆车。','Put both groups back on the bus.'),{a:c,b:h,w:h+c,pal:5,free:true,item:'block'},'whole')
   break
  case 26:{
-  const story=X('从 1 号排起，我是 '+(w+1)+' 号。前 '+a+' 人已进场。','Tickets start at 1. I am number '+(w+1)+'. The first '+a+' went in.')
-  eq(story,L('我前面还有几人在等？','How many are still waiting ahead of me?'),L('先找排在我前面的所有人。这里面谁已经进去了？','Find everyone ahead of me. Who already went in?'),X('我前面原有 '+w+' 人。去掉已进场的 '+a+' 人，还有 '+b+' 人。','Of the '+w+' ahead of me, '+a+' went in. So '+b+' are waiting.'),{pal:3,free:true,queue:true,item:'apple'})
-  add('mark','queue',X('刚才算出有 '+b+' 人在等。','You found '+b+' waiting.'),L('你算的是哪几位？','Who did you count?'),L('点出还在我前面等的小动物','Tap those still waiting ahead of me'),L('进场的和我自己都不算。','Leave out those inside and me.'),X('从 '+(a+1)+' 号到 '+w+' 号，正好 '+b+' 人。','From '+(a+1)+' through '+w+', exactly '+b+' are waiting.'),{queue:true,pal:3,answer:b})
+  number('queue',X('到公园啦！从 1 号排起，我是 '+(w+1)+' 号。','At the park! Tickets start at 1. I’m number '+(w+1)+'.'),
+    L('我前面一共有几位？','How many are ahead of me?'),
+    L('数到我前面那一位就停。','Stop at the friend just before me.'),
+    X('第 '+(w+1)+' 个是我，排在我前面的有 '+w+' 位。','I am number '+(w+1)+', with '+w+' ahead of me.'),w,{beforeGate:true,role:'whole',pal:10})
+  const story=X('我前面有 '+w+' 位。前 '+a+' 位进了公园。','There were '+w+' ahead of me. The first '+a+' went inside.')
+  eq(story,L('我前面还有几人在等？','How many are still waiting ahead of me?'),L('先找排在我前面的所有人。这里面谁已经进去了？','Find everyone ahead of me. Who already went in?'),X('我前面原有 '+w+' 人。去掉已进场的 '+a+' 人，还有 '+b+' 人。','Of the '+w+' ahead of me, '+a+' went in. So '+b+' are waiting.'),{pal:10,free:true,queue:true,item:'apple'})
+  add('mark','queue',X('我还是 '+(w+1)+' 号。前面有 '+b+' 位在等。','My ticket still says '+(w+1)+'. There are '+b+' waiting ahead.'),L('你算的是哪几位？','Who did you count?'),L('点出还在我前面等的伙伴','Tap those still waiting ahead of me'),L('进场的和我自己都不算。','Leave out those inside and me.'),X('从 '+(a+1)+' 号到 '+w+' 号，正好 '+b+' 人。','From '+(a+1)+' through '+w+', exactly '+b+' are waiting.'),{queue:true,pal:3,answer:b})
  }
  }
+ // Keep the same character across one exchange, varying the cast across stops.
+ const narrator=[10,2,1,5,0,2,1,2,1,1,1,10,6,7,9,10,10,1,1,2,5,8,3,10,2,9,10][i]
+ for(const part of levels)part.pal=narrator
  return levels
 }
 function makeMatch(i,v,add) {
@@ -1093,9 +1476,10 @@ function makeMatch(i,v,add) {
  const words=first?L([['要搭的','已有','补上'],['所有橡果','露出','藏着']], [['Goal','Have','Add'],['All','Outside','Hidden']]):
    second?L([['现在','原来','飞来'],['一共有','一筐','另一筐']],[['Now','Before','Joined'],['All','One basket','Other']]):
    L([['蓝积木','一样多','多的'],['我的花','一样多','多的']],[['Blue','Matched','Extra'],['My flowers','Matched','Extra']])
- const base={words,firstIcon:first?'block':second?'wing':'block',item:good[0],pal:i-11,a:x,b:y,w:z,role:second?'whole':'part',source:[m,n,t],pair:true}
+ const mirror=(v+i)%2===1
+ const base={mirror,words,firstIcon:first?'block':second?'wing':'block',item:good[0],pal:i-11,a:x,b:y,w:z,role:second?'whole':'part',source:[m,n,t],pair:true}
  add('match','match',prompt,lead,L('选一个故事，再确认','Pick a story, then check'),hint,L('找到朋友了。轮到你给它配图。','A match! Now show where the question belongs.'),{...base,cards:pos?[foil,good]:[good,foil],answer:pos})
- add('point','strip',good[1],first?L('哪个数说的是藏着的橡果？','Which number counts the hidden acorns?'):second?L('哪段是两筐合起来的？','Which bar is both baskets together?'):L('哪段是我多出来的花？','Which bar shows my extra flowers?'),L('看上面一整条和下面两段，点你要找的','Tap the whole bar or one of its parts'),hint,why,{...base,answer:second?'whole':'right'})
+ add('point','strip',good[1],first?L('哪一段是藏着的橡果？','Which bar shows the hidden acorns?'):second?L('哪段是两筐合起来的？','Which bar is both baskets together?'):L('哪段是我多出来的花？','Which bar shows my extra flowers?'),L('看上面一整条和下面两段，点你要找的','Tap the whole bar or one of its parts'),hint,why,{...base,answer:second?'whole':mirror?'left':'right'})
 }
 
 const $=id=>document.getElementById(id), room=$('room'),desk=$('desk')
@@ -1130,7 +1514,8 @@ function listen(){
  if(q.kind==='author'&&s.pick!=null)text+=' '+created(s.pick).story+' '+created(s.pick).ask
  if(!s.ok&&(s.error||s.hint||s.findEntry))text=q.story+' '+q.ask+' '+$('note').innerText
  if(!s.ok&&q.stories)text+=' '+q.stories.map((row,j)=>row[1]+' '+storyOptions(j).join(L('，还是',' or '))+'?').join(' ')
- if(!s.ok&&q.kind==='point')text+=L('。上面是 '+q.w+'，下面是 '+q.a+' 和 '+q.b+'。','. Top: '+q.w+'. Bottom: '+q.a+' and '+q.b+'.')
+ if(!s.ok&&q.kind==='point')text+=' '+Array.from(room.querySelectorAll('.meaningBars button')).map(el=>el.getAttribute('aria-label')).join('。')
+ if(q.busLab)text+=' '+Array.from(room.querySelectorAll('.busChoices button, .busHistory')).map(el=>el.textContent).join('。')
  speak(text)
 }
 function start(i=0,v=0,remember=true){
@@ -1151,7 +1536,7 @@ function restartLevel(){
 function initPhase(){
  q=s.steps[s.k]
  if(q.own)q=Object.assign(q,created(s.hide))
- Object.assign(s,{ok:false,findEntry:false,pointed:null,countHelp:[],marks:[],pick:null,left:0,right:0,expr:[],result:null,slot:0,hint:0,error:'',focus:null,tries:0,first:null,tool:false,board:[],helped:false,method:'',moved:false,decide:false})
+ Object.assign(s,{ok:false,stopCase:1,findEntry:false,pointed:null,countHelp:[],marks:[],pick:null,left:0,right:0,expr:[],result:null,slot:0,hint:0,error:'',focus:null,tries:0,first:null,tool:false,board:[],helped:false,method:'',moved:false,decide:false})
  if(q.again)s.marks=s.prev.slice()
  if(q.scene==='remain')s.marks=s.given.slice()
  drawScreen()
@@ -1228,7 +1613,7 @@ function grade(){
   if(s.left!==(q.compare?q.w:q.a)||s.right!==(q.compare?q.a:q.b))return q.compare?L('看看长排、短排能不能对上这两个数。','Check the long and short rows against the numbers.'):L('两盘里的数，要分别和加号两边对上。','Match each plate to its number.')
   break
  case 'symbol':return s.pick===(q.role==='whole'?'+':'−')?'':q.hint
- case 'match':return s.pick===q.answer?'':q.hint
+ case 'match':return q.busLab?'':s.pick===q.answer?'':q.hint
  case 'point':return s.pick===q.answer?'':L('再读一遍，问的是全部，还是一部分？','Does the question ask for the whole or a part?')
  case 'num':
   if(s.pick!==q.answer){
@@ -1244,6 +1629,7 @@ function targetIds(){
  return q.all?seq(q.w+q.a):seq(q.b).map(j=>q.a+j)
 }
 function response(){
+ if(q.busLab)return s.pick===0?L('有人下车时，还和你猜的一样吗？','What if one got off? Try both ways.'):L('换一换下车的人数。上车的人数也变了吗？','We need to know who got off. Try switching.')
  if(q.kind==='split')return X((q.n-s.marks.length)+' 个和 '+s.marks.length+' 个合起来，还是 '+q.n+' 个。',(q.n-s.marks.length)+' and '+s.marks.length+' still make '+q.n+'.')
  if(q.kind==='author')return created(s.pick).ask
  if(q.queue&&q.kind==='eq'&&s.expr.map(x=>x==='?'?s.result:x).includes(q.w+1))return X('前 '+(q.w+1)+' 人中，进去了 '+q.a+' 人，去掉他们和我，还有 '+q.b+' 人。','Exclude the '+q.a+' inside and me from the first '+(q.w+1)+'. That leaves '+q.b+'.')
@@ -1259,7 +1645,7 @@ function attempt(){
   s.findEntry=true;s.error='';s.tool=false;s.hint=0;drawScreen()
   $('live').textContent=$('note').textContent;return
  }
- if(s.first===null)s.first={right:!error,assist:s.helped,method:s.method||'own',entry:q.kind==='eq'?expression()+(s.expr.includes('?')?' □='+s.result:''):String(s.pick??s.marks.length)}
+ if(s.first===null)s.first={right:q.busLab?null:!error,assist:s.helped,method:s.method||'own',entry:q.kind==='eq'?expression()+(s.expr.includes('?')?' □='+s.result:''):String(s.pick??s.marks.length)}
  if(error){
   s.tries++;s.error=error;paintNote()
   room.querySelectorAll('.narrator .pal').forEach(el=>playPal(el,'think'))
@@ -1287,7 +1673,7 @@ function attempt(){
 function next(){
  silence()
  if(s.k<s.steps.length-1){const old=bounds();s.k++;initPhase();flip(old);return}
- if(s.i===26)return openDesk('end')
+ if(s.i%3===2)return journal(Math.floor(s.i/3),true)
  start(s.i+1,s.v);$('ask').focus({preventScroll:true})
 }
 function bounds(){
@@ -1365,6 +1751,7 @@ room.addEventListener('click',e=>{
   if(s.hint)$('live').textContent=clean($('note').innerHTML)
   return
  }
+ if(act==='door'&&q.busLab&&s.ok)return update(()=>{s.stopCase=k})
  if(s.ok)return
  if(act==='role'){s.pointed=k;return attempt()}
  if(act==='revise')return update(()=>{s.findEntry=false;s.pointed=null;s.slot=0})
@@ -1379,18 +1766,18 @@ room.addEventListener('click',e=>{
   return update(()=>s[side]++)
  }
  if(act==='remove')return update(()=>s[k==='l'?'left':'right']--)
- if(act==='scratch')return update(()=>{s.tool=!s.tool;if(s.tool&&!s.method)s.method='objects'})
- if(act==='counter')return update(()=>{if(s.board.length<20)s.board.push(k)})
+ if(act==='scratch')return update(()=>{s.tool=!s.tool})
+ if(act==='counter')return update(()=>{if(s.board.length<20){s.board.push(k);if(!s.method)s.method='objects'}})
  if(act==='undo')return update(()=>s.board.pop())
  if(act==='clear')return update(()=>s.board=[])
- if(act==='answer')return update(()=>{s.decide=true;s.method=s.method||'mental'})
+ if(act==='answer')return update(()=>{s.decide=true;s.method=s.method||''})
 })
 function boot(){
  document.documentElement.lang=L('zh-CN','en')
  document.title=L('拼拼看 · 从数数到加减法｜女儿的教育 · 数学 00','Piece by Piece · Counting, Adding and Subtracting')
  const requested=Number(param.get('level'))
  const i=valid(requested-1,27)?requested-1:logbook.at
- start(i,requested?0:logbook.v)
+ start(i,requested?0:logbook.v,!requested)
 }
 document.addEventListener('keydown',e=>{
  if(desk.open||e.metaKey||e.ctrlKey||e.altKey||!q)return
@@ -1407,8 +1794,8 @@ function btn(act,arg,body,cl='',label='',pressed,disabled=false) {
  return '<button type="button" class="'+cl+'" data-act="'+act+'" data-arg="'+arg+'"'+(label?' aria-label="'+label+'"':'')+(pressed!==undefined?' aria-pressed="'+pressed+'"':'')+(disabled?' disabled':'')+'>'+body+'</button>'
 }
 const field=(n,c='')=>'<span class="field '+c+'">'+n+'</span>'
-const cast=(id,dir=1,c='')=>'<div class="friend '+c+(s.ok?' chosen':'')+'">'+queuePal(id,dir)+'</div>'
-const rack=(hero,content,c='')=>'<div class="rack '+c+'">'+(hero?cast(hero,1,'narrator'):'')+'<div class="objects">'+content+'</div></div>'
+const cast=(id,dir=1,c='')=>'<div class="friend '+c+(s.ok?' chosen':'')+'">'+(id===10?yaoPal(dir):crewPal(id,dir))+'</div>'
+const rack=(hero,content,c='')=>'<div class="rack '+c+'">'+(hero!=null?cast(hero,1,'narrator'):'')+'<div class="objects">'+content+'</div></div>'
 const inside=j=>s.marks.includes(j)
 const stamp=(n,cl='')=>'<span class="stamp '+cl+'">'+n+'</span>'
 const badge=n=>'<span class="badge">'+n+'</span>'
@@ -1473,14 +1860,15 @@ function basket(){
  return rack(1,'<div class="put">'+bucket+(q.scene==='join'?row(pile(fruit,'apple','',true),q.b,'offtree'):'')+'</div>','basketScene')
 }
 function bus(){
- return rack(4,'<div class="busPair"><div>'+prop('bus')+'<b>'+L('原来 ','Before ')+q.a+'</b></div>'+I('next')+'<div>'+prop('bus')+'<b>'+L('现在 ','Now ')+q.w+'</b></div></div>')
+ return rack(10,'<div class="busPair"><div>'+prop('bus')+'<b>'+L('原来 ','Before ')+q.a+'</b></div>'+I('next')+'<div>'+prop('bus')+'<b>'+L('现在 ','Now ')+q.w+'</b></div></div>')
 }
 function queue(){
  return '<div class="waiting" style="--seats:'+(q.w+1)+'">'+seq(q.w+1).map(j=>{
- const id=j===q.w?3:(j+1)%6
- const info=j<q.a?L('已进','In'):j===q.w?L('我','Me'):''
- const cl='rider '+(j<q.a?'inside':j===q.w?'myself narrator':'')
- const inn=(info?'<span class="above">'+info+'</span>':'')+queuePal(id,-1)+badge(j+1)+(inside(j)?stamp('✓','tick'):'')
+ const id=j===q.w?10:(j+1)%10
+ const gone=!q.beforeGate&&j<q.a
+ const info=gone?L('已进','In'):j===q.w?L('我','Me'):''
+ const cl='rider '+(gone?'inside':j===q.w?'myself narrator':'')
+ const inn=(info?'<span class="above">'+info+'</span>':'')+(id===10?yaoPal(-1):crewPal(id,-1))+badge(j+1)+(inside(j)?stamp('✓','tick'):'')
  return q.kind==='mark'&&!s.ok?btn('mark',j,inn,cl,L((j+1)+' 号','Ticket '+(j+1))+info,inside(j)):'<div class="'+cl+(inside(j)?' counted':'')+'">'+inn+'</div>'
  }).join('')+'</div>'
 }
@@ -1498,8 +1886,8 @@ function strip(a,b,mode='answer',part='part',select=null){
 }
 function matches(){
  if(s.ok&&q.kind==='match')return rack(q.pal,'<div class="matchedStory">'+prop(q.item)+'<b>'+q.cards[q.answer][1]+'</b></div>','matchResult')
- if(s.ok)return '<div class="twins">'+[q.source,[q.a,q.b,q.w]].map(([a,b,w],i)=>'<div class="twin"><small>'+(i?L('它的朋友','Its twin'):L('第一个故事','First story'))+'</small>'+model(a,b,q.words[i],q.role)+'</div>').join('')+'</div>'
- if(q.kind==='point')return rack(q.pal,strip(q.a,q.b,'point',q.role),'pointScene')
+ if(s.ok)return '<div class="twins">'+[q.source,[q.a,q.b,q.w]].map(([a,b,w],i)=>'<div class="twin"><small>'+(i?L('它的朋友','Its twin'):L('第一个故事','First story'))+'</small>'+matchedModel(i,a,b)+'</div>').join('')+'</div>'
+ if(q.kind==='point')return rack(q.pal,meaningBars(),'pointScene')
  return '<div class="stories">'+q.cards.map(([kind,text],j)=>'<div class="storyOption">'+
  btn('pick',j,prop(kind)+'<span>'+text+'</span>','choice','',s.pick===j)+btn('say',j,I('sound'),'round readChoice',L('听第 '+(j+1)+' 个故事','Read story '+(j+1)))+'</div>').join('')+'</div>'
 }
@@ -1536,6 +1924,8 @@ function connections(){
  }).join('')+'</div>'
 }
 function mainScene(){
+ if(q.busLab)return busExperiment()
+ if(q.beforeGate)return queue()
  if(q.stories)return connections()
  if(!s.ok&&s.hint===2&&q.kind==='num'&&['hide','bus','goal','remain','basket','parts'].includes(q.scene)){
    const counters=seq(q.w).map(i=>{
@@ -1646,18 +2036,21 @@ function paintNote(){
  note.className=s.ok?'success':s.error?'error':s.hint?'helping':''
 }
 function secondHint(){
+ if(q.busLab)return q.hint
  if(q.stories)return X('每次都从 '+q.w+' 里面找出 '+q.a+'，余下的一份呢？','Set aside '+q.a+' of '+q.w+'. Which part remains?')
  if(q.kind==='num'&&['hide','bus','goal','remain','basket','parts'].includes(q.scene))return q.role==='whole'?L('一个积木算一个。两种颜色都点一点。','One block for each object. Count both colors.'):L('蓝色是已经知道的那份。点金色的数一数。','Blue is the part you know. Tap the gold blocks to count them.')
  if(q.kind==='match'||q.kind==='point')return q.role==='whole'?L('哪一个要把两份都数进去？','Which asks you to count both groups?'):L('两份合起来是全部。我们要找其中一份。','Two parts make a whole. Find one of the parts.')
  if(q.kind==='act')return q.create?L('两盘可以一样多，也可以不一样。','Make the same or different amounts.'):q.compare?L('蓝块和金块各排成一行。','Blue and gold form separate rows.'):q.hint
+ if(q.scene==='row')return L('换了位置，苹果会变多吗？','Can moving apples make more of them?')
  if(q.kind==='num'&&q.role==='part'&&q.scene!=='compare')return X('从 '+q.a+' 往上数到 '+q.w+'。数了几下？','Count up from '+q.a+' to '+q.w+'. How many steps?')
  if(q.scene==='compare')return q.all?L('上下两排，一个也别漏。','Count every one in both rows.'):L('从左边开始配对，看右边还剩哪些。','Match from the left. Look for extras on the right.')
  return q.hint
 }
 function actionLabel(){
+ if(q.busLab)return s.ok?L('试试没人下车','Try nobody getting off'):L('打开车门看看','Check the door')
  if(s.ok){
   if(s.k<s.steps.length-1)return q.kind==='count'?L('排成一排','Make a row'):q.kind==='author'?L('猜一猜','Solve it'):q.kind==='split'?L('再分一次','Split again'):q.kind==='match'?L('指给我看','Show me'):L('接着试','Continue')
-  return s.i===26?L('看看我走了多远','My journey'):L('下一关','Next')
+  return s.i%3===2?L('翻开日记','Read my journal'):L('下一关','Next')
  }
  if(q.kind==='look')return L('盖起来','Cover some')
  if(q.kind==='count')return L('数好了','Done')
@@ -1730,17 +2123,18 @@ function observation(){
  ])
  const report=logs.slice(-8).reverse().map(r=>{
   const print=n=>{
-   const method=n.method==='objects'?L('先摆','Blocks first'):n.method==='mental'?L('先写','Writing first'):''
+   if(r.i===11&&n.type==='match')return L('先猜了“'+(String(n.entry)==='0'?'一定是':'还不一定')+'”。','First guess: '+(String(n.entry)==='0'?'It must be.':'Not sure yet.'))
+   const method=n.method==='objects'?L('先摆','Blocks first'):n.method==='eq'?L('先列式','Equation first'):''
    return [n.type==='eq'?L('第一次写 ','First equation ')+n.entry:'',method,n.right?L('首次答对','First try'):L('改了 '+n.tries+' 次','Revised '+n.tries+' times'),n.help?L('用过提示','Used hint'):''].filter(Boolean).join(' · ')
   }
   return '<li><b>'+(r.i+1)+'　'+titleFor(r.i)+'</b>'+r.notes.map(n=>'<small>'+print(n)+'</small>').join('')+'</li>'
  }).join('')
- return deskHeader(L('陪她一起想','For grown-ups'))+
- '<div class="guideText"><p>'+L('先听孩子怎么想。她即使数出了答案，也值得再问一句“你刚才数的是谁？”同一堆东西换一个问题，看她的手会指向哪里。','Listen first. Ask “Which things did you count?” Change the question, leaving the objects in place. See where the child points.')+'</p>'+
+ return deskHeader(L('陪她一起想','For grown-ups'))+listenFirst()+
+ '<div class="guideText"><p>'+L('等她自己说完。要是她说不清，就把东西摆出来，请她指给你看。','Listen first. Ask “Which things did you count?” Change the question, leaving the objects in place. See where the child points.')+'</p>'+
  '<h3>'+unitName(Math.floor(s.i/3))+'</h3><p>'+ideas[Math.floor(s.i/3)]+'</p><h3>'+L('九段路，慢慢走','The nine stages')+'</h3>'+
  units.map((u,i)=>'<details><summary>'+(3*i+1)+'–'+(3*i+3)+'　'+unitName(i)+'</summary><p>'+u[EN?3:2]+' '+ideas[i]+'</p></details>').join('')+
  '<h3>'+L('最近完成的关卡','Recent levels')+'</h3><p>'+L('这里只记录本机上最近的尝试。看过提示或改过答案，都可以再换一组数字试试。第一次做对也不表示已经掌握。','These attempts stay on this device. Try a new set later. A correct first answer alone does not show mastery.')+'</p><ul class="logs">'+(report||'<li>'+L('还没有完成的关卡。','No completed levels yet.')+'</li>')+'</ul>'+
- '<p>'+L('最后三关先不给图。选“摆一摆”或“写算式”只代表先用了哪个工具，不代表脑子里一定用了哪种算法。','The last three levels start without diagrams. The first button used cannot tell us how the child thought.')+'</p>'+btn('desk','reset',L('清除本机记录','Clear local records'),'ink')+'</div>'
+ '<p>'+L('最后三关记录她先放了积木还是先写了数，点开工具看看不算。排队那关会先给一排伙伴。想知道她怎么想的，可以请她指给你看。','At the last three stops we record the first block placed or digit entered. Ask what it stood for.')+'</p>'+btn('desk','reset',L('清除本机记录','Clear local records'),'ink')+'</div>'
 }
 function openDesk(name='main'){
  silence()
@@ -1749,19 +2143,15 @@ function openDesk(name='main'){
  if(name==='main')html=deskHeader(L('拼拼看','Piece by Piece'),false)+
  '<p class="quiet">'+L('女儿的教育 · 数学 00　从数数到加减法','Math 00 · Counting, adding and subtracting')+'</p>'+
  '<div class="deskButtons">'+btn('close','',L('继续第 '+(s.i+1)+' 关','Resume level '+(s.i+1)),'primary')+
- btn('desk','map',L('闯关路线','Level map'),'secondary')+btn('variant','',L('换一组数字','Change numbers'),'secondary')+
+ btn('desk','map',L('闯关路线','Level map'),'secondary')+btn('desk','index',L('春游日记','Journal'),'secondary')+btn('variant','',L('换一组数字','Change numbers'),'secondary')+
  btn('again','',L('重玩这一关','Replay level'),'secondary')+btn('desk','parent',L('给家长','For grown-ups'),'secondary')+
  '<a class="secondary" id="language" href="'+lang.href.replaceAll('"','%22')+'">'+L('English','中文')+'</a></div>'+
  '<p class="quiet">'+(storage?L('已完成 '+completed()+' / 27 关 · 进度保存在本机',completed()+' of 27 complete · Saved on this device'):L('暂时无法保存进度。','Progress cannot be saved.'))+'</p>'
+ else if(name==='index')html=storyList()
  else if(name==='map')html=deskHeader(L('闯关路线','Level map'))+'<p class="quiet">'+L('从第 1 关慢慢玩，也可以选一关试试。','Start at level 1 or pick a stop.')+'</p>'+units.map((unit,j)=>'<section class="group"><h3>'+unitName(j)+'</h3><div>'+seq(3).map(k=>{
  const i=j*3+k;return btn('begin',i,'<span>'+(i+1)+'</span>'+titleFor(i)+(logbook.wins[i]?' ✓':''),'mapLevel '+(s.i===i?'here':''))}).join('')+'</div></section>').join('')
  else if(name==='parent')html=observation()
  else if(name==='reset')html=deskHeader(L('清除本机记录？','Clear local records?'))+'<p class="quiet">'+L('会清除《拼拼看》的闯关进度和观察记录，不能撤回。','This removes this game’s progress and observations permanently.')+'</p><div class="deskButtons">'+btn('desk','parent',L('保留记录','Keep records'),'primary')+btn('reset','yes',L('确认清除','Clear records'),'secondary')+'</div>'
- else if(name==='end'){
- const next=seq(27).find(i=>!logbook.wins[i])
- html=deskHeader(L('从数数到加减法','Counting to equations'))+'<div class="farewell">'+cast(1)+cast(2)+cast(3)+'</div><p class="quiet">'+(completed()===27?L('27 关走完啦！挑一道题，考考爸爸妈妈。','All 27 complete! Make a puzzle for your family.'):L('已经走过 '+completed()+' 关。看看还有哪些朋友在等你。','You finished '+completed()+' levels. See who else is waiting.'))+'</p><div class="deskButtons">'+
- btn('begin',next??23,next===undefined?L('我来出题','Make a story'):L('接着闯关','Keep playing'),'primary')+btn('desk','map',L('看路线','Level map'),'secondary')+'<a class="secondary" href="'+urlQueue()+'">'+L('去玩《排排看》','Play Line Up')+'</a>'+btn('desk','parent',L('给家长','For grown-ups'),'secondary')+'</div>'
- }
  desk.innerHTML=html
  if(!desk.open)desk.showModal()
  desk.scrollTop=0;$('deskTitle').focus({preventScroll:true})
@@ -1777,6 +2167,382 @@ desk.addEventListener('click',e=>{
  else if(action==='desk')openDesk(arg)
  else if(action==='reset'&&arg==='yes'){logbook={at:0,v:0,wins:{},runs:[]};start(0,0)}
 })
+
+// Yao's field notebook. Each entry is a particular little story, separate from the replayed numbers.
+function morningLine(j) {
+  return [
+    L('春游带六个梨。这盘挪一个到那盘，还是六个！','Six pears for our trip. I can move them from plate to plate and there are still six!'),
+    L('小猪藏起了几颗橡果。嘿嘿，幸好我刚才数过一共有几颗。','Piglet hid some acorns under a bowl. Good thing I counted them all first!'),
+    L('我和小猫一朵对一朵地摆。我多两朵。要是送它一朵呢？','Kitten and I paired up our flowers. I have two more. What if I give her one?'),
+    L('两个苹果变成了五个。我差点就说小兔放了三个。等一下，小兔，你拿走过吗？','Two apples became five. I almost said Bunny put in three. Wait, Bunny, did you take any out?'),
+    L('左边一群鸟，右边一群鸟。我想起了早上那两盘梨。','Birds on the left, birds on the right. They remind me of my two plates of pears.'),
+    L('八颗星，挂好了三颗。还差几颗？我接着数，小猫用八减三。','Eight stars to hang. Three up. How many left? I counted on. Kitten took three from eight.'),
+    L('小猪说：“送人了，要减！”我说：“可你问的是原来有几颗呀！”','Piglet said, “I gave some away. Subtract!” I said, “But you asked how many you started with!”'),
+    L('我盖住一盘水果让爸爸猜。爸爸说：“你还没说一共有几个呀！”','I covered one plate of fruit and asked Dad how many I’d hidden. “Wait! How many are there altogether?”'),
+    L('到公园啦！前面的小伙伴进去了。我的票号没变，我还排在原来的位置吗？','At the park! Some friends went in. Same ticket. Am I still in the same place?')
+  ][j]
+}
+function morningScene(j) {
+  const [sky,haze,lit,far,ridge,ground,shade,ink]=[
+    'cb8683 ffdeb1 fff5ca d6977e 987e6d dfad7d a96746 573d3b',
+    '637ea0 ffc492 fff0bc b98d7a 555564 b06c50 6b4347 342b40',
+    '78b2d5 fde5ae fff7d7 a8b795 5d8766 9daa4c 4d733d 1c4941',
+    'f3b188 ffe6ac fff0bc c8997d 9a7757 d08a47 9f583a 4d3a36',
+    '2c76ad bee4de fdf8ce 87b8bf 3a8184 6bbab9 31687e 1d4154',
+    '276d88 b1d6be fff3ae 7db098 417f77 63896e 265252 143b47',
+    '849486 f5cf97 fff6c4 b39866 72804a 989346 66622f 393528',
+    'dc9573 ffeed7 fff3ca b79091 786c78 db9374 995955 4f3945',
+    '599cd1 ffe9c6 fff9cb 89b3c2 5a8c78 e4b86e 997759 283e44'
+  ][j].split(' ').map(c=>'#'+c)
+  const id='ym'+j
+  let seed=9182+j*269
+  const rand=()=>((seed=(1664525*seed+1013904223)>>>0)/4294967296)
+  const many=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
+  const path=(d,c,a=1)=>`<path d="${d}" fill="${c}" opacity="${a}"/>`
+  const pen=(d,c,w,a=1)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" opacity="${a}"/>`
+  const mark=(x,y,w,h,c,a=1,dy=-3)=>path(`M${x} ${y}l${w} ${dy} -${w*.24} ${h*.5} ${w*.09} 0 -${w*.41} ${h*.7-dy*.5} -${w*.49} ${-h*.7-dy*.5}Z`,c,a)
+  const dot=(x,y,r,c,a=1)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" opacity="${a}"/>`
+  const oval=(x,y,w,h,c,a=1)=>`<ellipse cx="${x}" cy="${y}" rx="${w}" ry="${h}" fill="${c}" opacity="${a}"/>`
+  const put=(x,y,s,v,flip=false)=>`<g transform="translate(${x} ${y}) scale(${flip?-s:s} ${s})">${v}</g>`
+  const rot=(a,x,y,v)=>`<g transform="rotate(${a} ${x} ${y})">${v}</g>`
+  const tag=(cls,v)=>`<g class="${cls}">${v}</g>`
+  const def=`<defs>
+    <linearGradient id="${id}sky" x2="0" y2="1"><stop stop-color="${sky}"/><stop offset="1" stop-color="${haze}"/></linearGradient>
+    <linearGradient id="${id}floor" x2=".1" y2="1"><stop stop-color="${ground}"/><stop offset="1" stop-color="${shade}"/></linearGradient>
+    <filter id="${id}brush" x="-4%" y="-5%" width="108%" height="110%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".085 .28" numOctaves="2" seed="${j+1}" result="m"/>
+      <feDisplacementMap in="SourceGraphic" in2="m" xChannelSelector="R" yChannelSelector="G" scale="5.3"/>
+    </filter>
+    <filter id="${id}paper"><feTurbulence type="fractalNoise" baseFrequency=".4" numOctaves="3" stitchTiles="stitch"/></filter>
+  </defs>`
+  const sx=[695,337,706,327,709,423,537,621,325][j]
+  let bg=path('M-4 -8H969V232H-4Z','url(#'+id+'sky)')+dot(sx,112,76,lit,.08)+dot(sx,112,53,lit,.09)
+  if([0,3,7].includes(j))bg+=dot(sx,112,22,lit,.95)
+  let land=many(75,()=>mark(-100+rand()*1067,rand()*170,22+rand()*165,3+rand()*11,rand()>.35?lit:far,.046+rand()*.076,-rand()*33))
+  land+=many(6,()=>{
+    const x=rand()*1000-60,y=35+rand()*80
+    return many(13,()=>{
+      const dx=112*rand()
+      return mark(x+dx,y-dx*.14+rand()*12,25+rand()*72,rand()*5+1,lit,.15+rand()*.34,-rand()*16)
+    })
+  })
+  for(let layer=0;layer<2;layer++){
+    let d='M-7 214'
+    for(let x=-7;x<=976;x+=18){
+      const y=172+layer*19-13*Math.sin(x*.012+j+layer)-13*Math.cos(.021*x-j)-29*Math.abs(x-480)/480-rand()*12
+      d+=`L${x} ${y}`
+    }
+    land+=path(d+'V239H-7Z',layer?ridge:far)
+  }
+  land+=path('M-4 191L970 188V362H-4Z','url(#'+id+'floor)')
+  land+=many(135,()=>mark(rand()*1130-117,194+rand()*161,16+rand()*127,1+rand()*9,rand()<.6?lit:ink,.04+rand()*.14,j===4?-1:-rand()*18))
+  let set='',focus='',near=''
+  function sprig(x,y,s,c){
+    return put(x,y,s,many(7,()=>path(`M${rand()*41} 0l${rand()*16-5} ${-rand()*32-6} 1 13 4 -4 -3 20Z`,c,.64+rand()*.36)))
+  }
+  function leaf(x,y,s,c){
+    return put(x,y,s,path('M-1 .5L-1.3 -.1L-.65 -.29L-.92 -.64L-.31 -1L.12 -.8L.7 -.88L.68 -.63L1.13 -.25L.7 .12L.95 .54L.04 .92Z',c,.93)+path('M-.9 -.61L-.33 -1L.15 -.79L.49 -.95L.21 -.51L-.73 -.29Z',lit,.07+rand()*.18))
+  }
+  function spray(x,y,s,c,flowers=false){
+    return put(x,y,s,many(23,()=>{
+      const a=rand()*Math.PI*2,k=rand(),tx=Math.cos(a)*66*k,ty=Math.sin(a)*38*k
+      return leaf(tx,ty,12+rand()*18,c)+(flowers?mark(tx-2,ty-8,8+rand()*7,4+rand()*4,rand()<.77?'#ffd4bc':'#cb6d5c',.77):'')
+    }))
+  }
+  function tree(x,y,s,c,flowers){
+    return put(x,y,s,path('M-12 0L-4 -18L-5 -64L-19 -87L-5 -74L2 -122L5 -71L26 -97L7 -60L8 -18L14 0Z',ink)+spray(0,-114,1.12,c,flowers)+spray(18,-84,.6,c,flowers))
+  }
+  function house(x,y,s){
+    return put(x,y,s,path('M-31 0L-31 -51L19 -48L23 0Z',haze)+path('M-37 -43L-18 -64L13 -62L34 -46L2 -40Z',shade)+path('M-31 0L-31 -45L-3 -40V0Z',ink,.3)+path('M-25 -31H-15V-18H-25Z M4 -35H17V-22H4Z M-9 -17H-1V0H-9Z',ink))
+  }
+  function plank(x,y,w,h,c){
+    return put(x,y,1,path(`M0 0L${w} -1V${h}H0Z`,c)+mark(0,0,w,3,lit,.3,0))
+  }
+  function plate(x,y,n,kind='pear'){
+    return put(x,y,1,oval(6,4,17*n,5,ink,.32)+oval(0,0,16*n,5,'#9ca99e')+oval(0,-3,16*n,4,'#fff4d5')+many(n,i=>fruit(-12*(n-1)+i*24,-13,.9,kind)))
+  }
+  function fruit(x,y,s,kind){
+    const pear=kind==='pear',acorn=kind==='nut'
+    return put(x,y,s,
+      pen('M0 -6L-4 -17',ink,2)+
+      (acorn?'':path('M-2 -13Q3 -20 11 -17Q7 -11 -2 -13','#496334'))+
+      path(pear?'M-5 -9Q-1 -16 4 -10L8 -3Q16 11 0 11Q-13 10 -9 -2Z':'M0 -9C12 -13 14 9 2 10Q-8 12 -10 2Q-11 -9 0 -9',pear?'#b5bb37':acorn?'#b76a38':'#c63d2c')+
+      (acorn?path('M-12 -3Q-9 -13 0 -11Q14 -11 11 -4Q1 0 -12 -3','#653d36'):'')+oval(-4,1,3,5,lit,.52))
+  }
+  function field(){
+    return many(65,()=>sprig(rand()*950,195+rand()*61,.2+rand()*.22,rand()>.5?ridge:lit))
+  }
+  function flower(x,y,s,c){
+    return put(x,y,s,many(5,i=>rot(i*72,0,0,oval(0,-4.8,3.4,4.5,c)))+dot(0,0,3.5,'#eba72f'))
+  }
+  // A child in a yellow windbreaker. Draw the fringe as separate locks
+  // against the face, with the tips of the bob lifted away from the cheeks.
+  function yao(x,y,s,pose='standing',flip=false){
+    const run=pose==='run', jump=pose==='jump', walk=pose==='walk'
+    const hair='#372831',face='#e4a36f',brown='#53343a',ochre='#a95022',yellow='#f9b123',gold='#ffdc5c'
+    let feet=run
+      ?path('M-16 -39L-30 -23L-53 -36L-56 -30L-27 -12L-8 -24L5 -19L12 -38Z',ink)
+       +path('M0 -25L17 -35L36 -8L42 -11L37 -18L24 -45L8 -47Z',face)+path('M-49 -37L-58 -45L-59 -32L-53 -29Z M32 -10L38 -5L49 -13L46 -16L38 -15Z',ink)
+      :jump
+      ?path('M-17 -37L-30 -26L-37 -46L-46 -44L-36 -16L-10 -23L14 -33L24 -5L30 -7L24 -45L0 -38Z',ink)+path('M-48 -40L-45 -52L-39 -54L-37 -43Z M22 -8L31 -10L39 -6L39 -2L24 -1Z',brown)
+      :walk
+      ?path('M-11 -42L-14 -26L-27 -7L-21 -4L-5 -20L1 -30L12 -9L16 -4L23 -9L11 -35L10 -43Z',ink)+path('M-26 -10L-31 -5L-19 0L-17 -3L-20 -7Z M15 -9L18 -2L31 -5L30 -9L22 -10Z',brown)
+      :path('M-12 -42L-13 -29L-12 -7H-5L-1 -29L7 -8H14L10 -43Z',ink)+path('M-12 -8L-14 -2L-1 -2L-2 -6L-7 -8Z M6 -9L8 -2L20 -3L19 -7L12 -9Z',brown)
+    if(pose==='sit')feet=path('M-15 -38L-10 -26L16 -20L18 0H24L28 -28L9 -39Z M-11 -27L8 -18L10 -4L18 -5L19 -26Z',ink)+path('M17 -2L20 2L32 3L33 0L21 -5Z',brown)
+    const farArm=jump?'M6 -62L15 -69L23 -85L28 -83L20 -59L10 -51Z':run?'M6 -64L25 -55L35 -65L39 -60L27 -45L4 -52Z':walk?'M3 -58L24 -43L19 -36L5 -46Z':'M5 -64L13 -55L26 -62L29 -56L13 -45L5 -47Z'
+    const coat=path(farArm,ochre)+path('M-9 -68L5 -70L13 -59L12 -46L17 -35L4 -32L-21 -34L-16 -46L-14 -58Z',ochre)+path('M-7 -69L6 -68L12 -60L10 -50L17 -38L5 -35L-15 -38L-9 -49L-11 -61Z',yellow)+path('M1 -64L7 -66L11 -59L10 -51L6 -57Z M-11 -43L4 -45L-4 -42Z M4 -39L14 -42L13 -38Z',gold)+path('M-12 -69L8 -68L-2 -58L-9 -51L-19 -61Z','#d77d21')
+    const head=path('M-8 -79L5 -76L5 -68L-6 -65Z',face)+path('M-12 -85L-8 -96L8 -97L15 -89L14 -82L17 -78L15 -77L14 -73L11 -70L3 -70L-5 -75Z',face)
+      +path('M12 -86L15 -84L14 -82L17 -78L13 -78Z M12 -73L11 -71L5 -71Z','#ffd194')+dot(11.4,-82,.88,hair)
+      +path('M-9 -97Q0 -104 11 -97L16 -93L18 -87Q14 -88 12 -91L11 -87L8 -92L5 -92Q8 -88 7 -85L3 -89L2 -82L-1 -78Q1 -68 7 -68Q-1 -65 -8 -69L-6 -66Q-14 -65 -19 -70Q-22 -71 -26 -70Q-19 -74 -19 -82L-22 -78Q-21 -89 -15 -93L-18 -93Q-14 -95 -9 -97Z',hair)
+      +path('M-19 -85Q-14 -97 -2 -99Q-10 -94 -12 -89L-9 -90L-17 -80L-19 -75Z M2 -95L11 -96L16 -89L10 -93Z M-9 -71L-11 -67L-16 -69L-20 -73Z',brown)
+      +path('M-13 -91L-9 -95L-8 -94L-15 -87Z M-2 -96L1 -98L7 -96Z','#9c5f42',.64)
+      +path('M-12 -90Q-21 -79 -19 -73L-28 -73Q-20 -78 -21 -85Z M-10 -80Q-8 -68 -1 -69Q-11 -65 -14 -77Z',brown)
+    const hand=jump?[-29,-82]:run?[-37,-38]:walk?[-22,-33]:[-9,-36]
+    const sleeve=jump?'M-6 -64L-16 -69L-27 -85L-33 -80L-19 -60L-6 -54Z':run?'M-8 -64L-19 -59L-29 -48L-38 -43L-35 -36L-21 -42L-4 -56Z':walk?'M-6 -63L-16 -59L-26 -34L-19 -32L-10 -46L-2 -58Z':'M-10 -61L-16 -53L-11 -36L-4 -36L-5 -56Z'
+    const up=pose==='point',reach=pose==='reach'||pose==='sit',look=pose==='look'
+    const arm=up?path('M-11 -62L-13 -57L8 -48L32 -76L28 -81L3 -59Z','#e99025')+dot(31,-79,3.6,face)+pen('M31 -80L36 -86',face,2.6):
+      reach?path('M-9 -61L-14 -55L4 -41L32 -47L31 -53L8 -51Z','#ed9023')+dot(32,-50,3.4,face):
+      dot(hand[0],hand[1],3.7,face)+path(sleeve,'#e8931c')
+    const upper=coat+rot(up?-14:reach||look?14:0,1,-71,head)+arm+path('M-13 -57L-10 -62L-6 -61L-13 -53Z',gold)
+    const shadow=path('M-24 1L-12 -4L25 -3L86 0L110 5L38 3L76 6L-3 5Z',ink,.35)
+    return put(x,y,s,(jump?'':shadow)+feet+tag('ymBreathe',rot(run?14:reach?8:0,0,-34,upper)),flip)
+  }
+  function dad(x,y,s,seat){
+    let figure=path('M-23 -55L-14 -42L14 -41L14 -56Z',ink)
+    figure+=seat?path('M-18 -52L-28 -45L-29 -4L-21 -4L-16 -32L12 -32L15 -48Z M-10 -42L-18 -39L-13 -5L-4 -3L-4 -35Z M-29 -9L-37 -5V-1H-20L-22 -7Z M-12 -7L-16 -2H-2L-4 -7Z',ink)
+      :path('M-16 -49L-14 -7L-5 -6L0 -38L8 -7L16 -7L12 -47Z M-14 -9L-23 -4L-22 -1H-4L-5 -7Z M9 -7L4 -2L22 -1L16 -9Z',ink)
+    figure+=path('M-7 -98L-20 -85L-24 -65L-37 -74L-42 -68L-25 -54L-15 -60L-18 -45L23 -43L19 -85L5 -99Z',j===7?'#35646a':'#875d4c')
+    figure+=path('M-10 -96L3 -88L10 -57L7 -44L-18 -45L-13 -84Z',lit,.32)
+    figure+=path('M-10 -107L-14 -94L-6 -88L4 -94L6 -110L-16 -118L-20 -105L-22 -102L-19 -100L-18 -95L-15 -94L-7 -97Z M-40 -68L-46 -75L-40 -78L-35 -73Z','#bb7958')
+    figure+=path('M-22 -110Q-23 -120 -12 -121L-18 -124L-4 -123Q10 -122 10 -108L5 -97L-1 -103L-3 -109L-9 -108L-15 -114Z',ink)
+    figure+=path('M16 -85L7 -82L-6 -59L-24 -64L-27 -58L0 -49L16 -64L21 -73Z',j===7?'#29565a':'#795042')
+    return put(x,y,s,figure)
+  }
+  function pal(x,y,s,k,flip=false){
+    const bear=k===0,bunny=k===1,cat=k===2,pig=k===3,owl=k===4
+    const coat=['#9e6041','#fff1d7','#e18d45','#ec9081','#966e96'][k]
+    const shirt=['#ef9744','#cb5545','#427b7a','#438c87','#e7a858'][k]
+    const dark='#402f3a',cream='#fff1db'
+    const ears=bunny?oval(-8,-73,5,19,coat)+oval(6,-74,5,18,coat)+oval(-8,-75,2,14,'#e9aa96')+oval(6,-75,2,12,'#e9aa96'):
+      bear?dot(-13,-61,8,coat)+dot(12,-61,8,coat):
+      path('M-17 -47L-17 -71L-3 -62L4 -60L17 -70L17 -46Z',coat)
+    const mask=owl?dot(-6,-51,10,cream)+dot(10,-51,9,cream)+path('M-3 -47L7 -47L2 -40Z','#ee822c'):
+      pig?oval(7,-44,8,5,'#b95859')+dot(5,-44,1,dark)+dot(10,-44,1,dark):
+      oval(7,-44,9,6,cream)+oval(7,-46,2.4,1.7,dark)
+    const tail=cat?pen('M-8 -16Q-35 -14 -30 -36',coat,6)+pen('M-30 -33V-39',cream,6):bunny?dot(-14,-18,7,coat):''
+    return put(x,y,s,oval(7,0,26,3.1,ink,.35)+tail+
+      pen('M-7 -18L-11 -3H-5M5 -19L9 -3H16',dark,6)+
+      path('M-8 -39L9 -39L17 -12L-17 -13Z',shirt)+pen('M-10 -34L-4 -23L8 -26',coat,6)+
+      ears+oval(0,-51,20,17,coat)+mask+
+      (cat?path('M-11 -65L-7 -58L-5 -67L-2 -68L2 -59L4 -68Z','#995b34')+pen('M-4 -43L-16 -42M-3 -41L-13 -38',dark,1):'')+
+      dot(-4,-51,2.55,dark)+dot(12,-51,2.1,dark)+dot(-3.4,-52,.7,'white')+dot(12.5,-51.5,.65,'white'),flip)
+  }
+  function table(x,y,w){
+    return put(x,y,1,oval(0,78,w*.67,6,ink,.34)+plank(-w*.45,4,12,77,ink)+plank(w*.45-11,3,12,78,ink)+plank(-w*.5,0,w,13,'#694137')+plank(-w*.5,-3,w,7,'#c48857'))
+  }
+  function bowl(x,y,s){
+    return put(x,y,s,oval(4,0,48,7,ink,.3)+path('M-43 0C-39 -49 40 -49 43 0Z','#9dbac0')+path('M-39 -4Q-30 -34 -6 -34Q-20 -23 -18 -4Z','#dfe7d6')+plank(-15,-39,30,5,'#aecdd2')+pen('M-41 -6H41','#477590',4)+pen('M-37 -15H38','#477590',2))
+  }
+  function hanger(x,y,s){
+    return put(x,y,s,pen('M0 -64V-19',ink,2)+path('M0 -20L6 -7L21 -6L10 4L13 19L0 12L-13 19L-10 4L-21 -6L-6 -7Z','#ffbe39')+path('M-6 -7L0 -20L1 2L-21 -6Z','#fff2a6'))
+  }
+  const corner=(x,y,s,c=ink)=>put(x,y,s,path('M-22 51Q-7 -20 -15 -111L-78 -174L-68 -178L-27 -152L-30 -288L-4 -306L3 -171L65 -243L64 -224L18 -144L17 -82Q12 -20 42 0L23 -3L20 10Z',c)+spray(0,-216,1.56,c)+spray(82,-255,1.62,c))
+  if(j===0||j===7){
+    land+=many(14,i=>house(i*68+rand()*12,195,.47+rand()*.32))
+    set+=path('M-16 -31L260 0L324 232L0 337Z',j===0?'#c97c5f':'#a56663')+
+      path('M-5 -20V318L61 285L35 -18Z M97 24L214 44L234 243L107 281Z',ink)+
+      path('M103 42L192 58L214 242L122 265Z','#456b78')+
+      path('M119 56L173 67L185 129L122 133Z M133 145L189 143L198 236L140 246Z','#26445d')+
+      path('M225 0L261 0L331 232L274 248Z',lit,.22)+
+      path('M-16 368L-16 317L302 216L355 227L362 241L412 251V268L467 282L474 311L397 361Z',ink,.57)+
+      path('M-10 309L296 221L355 225L4 337Z M28 344L361 238L415 247L138 342Z M190 351L413 267L467 277L259 345Z',ground)
+    set+=spray(197,0,1.9,'#6b6747',true)+spray(263,48,1.03,'#85794a',true)+corner(937,273,1.27)
+    set+=many(22,()=>mark(rand()*790+141,258+rand()*55,22+rand()*91,5,lit,.24,-2-rand()*12))
+  }
+  if(j===0){
+    focus+=yao(367,282,1.58,'reach')+pal(640,275,1.33,1,true)
+    focus+=table(507,209,207)+plate(454,205,3)+plate(557,205,3)
+    set+=plank(222,233,51,34,'#9a4f37')+spray(240,227,.43,ridge)
+  }
+  if(j===1){
+    // The kitchen window opens onto the same hills as the front door.
+    set+=many(20,i=>house(i*46,161,.22+rand()*.4))+path('M193 158H752V199H193Z',ridge)+many(9,i=>spray(219+i*64,171,.54,'#47585b'))
+    set+=path('M-4 -5H205V232H-4ZM759 -6H970V235H770Z',ink)+path('M0 207H962V370H0Z',shade)
+    set+=plank(151,0,53,208,'#634549')+plank(733,0,56,209,'#634549')+plank(178,0,580,21,ink)+plank(535,0,11,209,ink)+plank(203,71,540,9,ink)
+    set+=path('M191 206H751L665 361H-44Z',ground,.84)+path('M537 205L378 359L399 365L547 205Z',ink,.42)
+    set+=plank(85,194,763,16,'#9f644d')+plank(97,194,721,4,lit)
+    set+=path('M693 191L682 147L728 147L720 190Z','#934d3e')+spray(699,134,.57,'#305154')
+    focus+=yao(331,277,1.51,'look')+pal(607,275,1.43,3,true)
+    focus+=table(466,197,198)+bowl(506,191,1.04)+many(3,i=>fruit(391+22*i,183,.87,'nut'))
+  }
+  if(j===2){
+    set+=field()+many(7,i=>tree(i*147+rand()*50,193,.24+rand()*.15,ridge,true))
+    set+=corner(100,286,1.45)+corner(889,255,1.13,ridge)
+    set+=many(45,i=>flower(i*25,240+rand()*78,.33+rand()*.46,i%3?lit:'#f1936a'))
+    set+=plank(310,222,45,49,'#815337')+oval(333,226,28,8,'#c69057')+pen('M314 236L314 267M342 232L343 271M332 240L333 267',ink,3,.6)
+    focus+=yao(336,267,1.27,'sit')+pal(637,271,1.24,2,true)
+    focus+=path('M387 222L592 223L627 294L377 294Z','#ffe0b0')+pen('M390 229L586 230M382 286L616 286','#d69676',3)
+    focus+=many(5,i=>flower(416+i*39,244,1.38,'#d26247'))+many(3,i=>flower(416+i*39,270,1.38,'#fffce3'))
+  }
+  if(j===3){
+    set+=field()+many(9,i=>tree(77+108*i,196,.38+rand()*.12,ridge))
+    set+=corner(790,260,1.3)+pen('M807 28Q593 36 460 78',ink,13)+pen('M584 47L415 19',ink,6)+path('M766 217L789 258L870 279L801 270L827 283L774 272L724 284L757 263L766 218',ink)+sprig(739,269,.93,shade)
+    set+=many(5,i=>spray(407+110*i,-24+rand()*83,1.4,'#6c6233'))+many(10,i=>{
+      const x=420+i*49,y=rand()*46+41
+      return pen(`M${x} 22L${x-4} ${y-8}`,ink,2)+fruit(x,y,.83,'apple')
+    })
+    focus+=pal(594,286,1.24,1,true)+yao(350,277,1.37,'point')
+    focus+=put(478,277,1,oval(15,5,70,6,ink,.46)+pen('M-50 -33C-49 -107 49 -111 51 -28','#6b4336',6)+many(5,i=>fruit(-43+i*21,-41,.96,'apple'))+path('M-58 -35L56 -34L45 1H-42Z','#824333')+many(4,i=>plank(-52+i*2,-33+i*8,104-i*4,5,'#c5803e')))
+  }
+
+  if(j===4){
+    // Two small flocks settle on the same wire.
+    set+=many(71,()=>mark(100+rand()*851,196+rand()*123,rand()*89,1.7,lit,.36,-1))
+    set+=path('M-13 261L420 252L657 289L712 351L-12 350Z',ink)+path('M-8 287L418 257L586 282L-9 329Z',ridge)
+    set+=plank(196,27,9,256,ink)+plank(170,45,59,6,ink)+plank(826,19,8,218,ink)+plank(802,39,57,6,ink)
+    focus+=pen('M-9 76L199 45Q513 114 831 39L970 65',ink,2.4)
+    focus+=[.15,.22,.30,.61,.68,.75,.81].map((t,i)=>{
+      const x=(1-t)**2*199+2*t*(1-t)*513+t*t*831, y=(1-t)**2*45+2*t*(1-t)*114+t*t*39
+      return put(x,y,.79+rand()*.2,path('M-25 1L-7 -10Q-1 -19 6 -21Q17 -21 16 -14L21 -12L14 -11Q12 -3 1 -1L-7 -4Z',ink)+path('M-8 -8Q2 -16 6 -12L-2 -5Z',ridge),i>=3)
+    }).join('')
+    focus+=yao(423,273,1.24,'point')+pal(329,269,1.08,1)
+    near+=many(12,i=>sprig(i*51,344,1.57,ink))
+  }
+  if(j===5){
+    set+=field()+many(6,i=>tree(i*197+rand()*90,198,.4+rand()*.13,ridge))
+    set+=corner(69,257,1.05)+corner(919,267,1.41)
+    set+=path('M96 -9L799 -9L859 65L133 80Z',ink)+path('M186 54V280H207V56Z M753 43V261L778 269V32Z',ink)
+    set+=path('M195 274L758 252L894 317L21 328Z','#80564a')+path('M63 317L236 268L725 251L890 308Z',lit,.26)
+    focus+=many(8,i=>{
+      const x=278+i*57,y=112+16*Math.sin(i*.46)
+      return i<3?hanger(x,y,.9):pen(`M${x} 58V${y-5}`,ink,1.4)+dot(x,y-5,3,lit)
+    })
+    focus+=yao(399,266,1.29,'point')+pal(598,270,1.2,2,true)
+    focus+=many(5,i=>put(482+i*17,268+rand()*3,.42,path('M0 -20L6 -7L21 -6L10 4L13 19L0 12L-13 19L-10 4L-21 -6L-6 -7Z','#ffcc4d')))
+    near+=spray(83,318,1.3,ink)+spray(902,305,1.6,ink)
+  }
+  if(j===6){
+    set+=field()+many(8,i=>tree(i*139,199,.58+rand()*.27,ridge))
+    set+=path('M448 187L535 187L317 257L876 350H253L227 261Z',lit,.35)
+    set+=corner(218,280,1.51)+corner(830,276,1.26)+tree(46,251,1.87,shade)
+    set+=many(35,()=>mark(rand()*819,204+rand()*121,12+rand()*53,4,lit,.29,-12))
+    focus+=yao(395,274,1.29,'reach')+pal(569,265,1.46,3,true)
+    focus+=many(3,i=>fruit(463+i*22,258,.81,'nut'))+fruit(448,210,.76,'nut')
+  }
+  if(j===7){
+    set+=plank(206,0,13,263,ink)+plank(99,0,211,58,ink)
+    set+=many(13,i=>put(119+i*35,41,1,path('M-12 -44H19L14 26Q-7 40 -20 22Z',i%2?'#bc624b':'#f8d699')))
+    set+=spray(275,224,.79,'#586837',true)
+    set+=path('M795 75L961 71V236L698 220L699 122Q698 106 714 102Z','#336e75')+plank(703,128,288,51,'#344357')+plank(701,182,271,24,'#bd7854')
+    set+=many(5,i=>plank(710+i*57,131,49,42,'#8fc0c1'))+dot(764,222,29,ink)+dot(764,222,13,ridge)
+    focus+=yao(342,273,1.35,'reach')+dad(614,276,1.37,false)
+    focus+=table(476,195,191)+plate(426,190,3,'apple')+bowl(518,191,1.04)
+  }
+  if(j===8){
+    set+=many(10,i=>tree(i*109,213,.52+rand()*.52,ridge,true))
+    set+=path('M644 197L777 198L553 342H-21Z',haze,.54)
+    set+=corner(56,278,1.54)+tree(900,266,1.97,ink)
+    set+=many(16,i=>plank(753+15*i,191,7,62,shade))+plank(725,204,238,8,ink)
+    set+=plank(583,98,12,162,ink)+plank(765,95,14,159,ink)+plank(567,75,223,31,ink)
+    set+=path('M554 76L584 50L753 42L799 72Z',shade)+path('M584 50L753 42L784 62L568 70Z','#be6240')
+    set+=many(6,i=>put(613+i*26,105,1,path('M-9 0L-2 17L9 0Z',i%2?lit:'#d05037')))
+    focus+=yao(223,297,1.19,'look')+put(253,229,1,rot(-13,1,0,path('M-3 -7H15V7H-3Z',lit)+plank(1,-5,3,10,'#cc6e52')))
+    focus+=many(5,i=>pal(312+i*67,289-i*6,1.08-i*.059,[2,1,0,3,4][i]))
+  }
+  if(![1,4,5].includes(j))near+=many(26,i=>sprig(i*41-23,354,rand()*1.24+.43,ink))
+  const effect=`<g filter="url(#${id}brush)">${land}${set}</g>`
+  const texture=`<rect width="960" height="338" filter="url(#${id}paper)" opacity=".23" style="mix-blend-mode:overlay"/>`
+  const caption=EN?morningLine(j):morningLine(j).split(/(?<=[，。！？])(?!”)|(?<=”)/).filter(Boolean).map(s=>`<span>${s}</span>`).join('')
+  const art=(def+bg+effect+focus+near+texture).replace(/\d+\.\d{4,}/g,n=>String(Math.round(+n*100)/100))
+  return `<figure class="yaoMorning"><svg aria-hidden="true" viewBox="0 0 960 338" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">${art}</svg><figcaption>${caption}</figcaption></figure>`
+}
+
+
+// Let the child test a claim, without counting a first conjecture as an error.
+function busExperiment(){
+ const {a,b,w}=q, off=s.stopCase||0
+ const choice=(n,label)=>btn('pick',n,label,'secondary','',s.pick===n)
+ const opts=`<div class="busChoices">${choice(0,L('一定是','It must be'))}${choice(1,L('还不一定','Not sure yet'))}</div>`
+ if(!s.ok)return `<div class="busLab"><div class="twoStops">${cast(10,1,'narrator')}<div>${prop('bus')}<b>${L('原来 ','Before ')+a}</b></div>${I('next')}<div>${prop('bus')}<b>${L('现在 ','Now ')+w}</b></div></div>${opts}</div>`
+ const scenario=n=>btn('door',n,n?L('下了 1 人','1 got off'):L('没人下车','Nobody got off'),'secondary','',off===n)
+ const riders=seq(w).map(i=>'<span class="'+(i<a-off?'old':'new')+'">'+crewPal(i<a-off?9-i:i-a+off,1)+'</span>').join('')
+ return `<div class="busLab">
+  <div class="busChoices">${scenario(0)}${scenario(1)}</div>
+  <div class="onboard" style="--people:${w}">${riders}</div>
+  <div class="busHistory" aria-live="polite"><b>${L('留下 '+(a-off)+' 人',(a-off)+' stayed')}</b><span>+</span><b>${L('上来 '+(b+off)+' 人',(b+off)+' got on')}</b><span>=</span><strong>${L(w+' 人',w+' riders')}</strong></div>
+ </div>`
+}
+function meaningBars(){
+ const [whole,known,goal]=q.words[1]
+ const bar=(id,label,n,ratio)=>btn('pick',id,`<span>${label}</span><b>${n}</b>`,'meaning',label+' '+n,s.pick===id).replace('<button','<button style="flex:'+ratio+'"')
+ const a=q.a, b=q.b
+ const first=bar('left',q.mirror?goal:known,q.mirror?b:a,q.mirror?b:a)
+ const second=bar('right',q.mirror?known:goal,q.mirror?a:b,q.mirror?a:b)
+ return `<div class="meaningBars">${bar('whole',whole,q.w,1)}<div>${first}${second}</div></div>`
+}
+function matchedModel(i,a,b){
+ const block=model(a,b,q.words[i],q.role)
+ return i&&q.mirror?block.replace('class="pairParts"','class="pairParts" style="flex-direction:row-reverse"'):block
+}
+function stampCount(j){
+ return !!logbook.wins[j*3+2]
+}
+function storyList(){
+ const line=j=>btn('page',j,`<span>${String(j+1).padStart(2,'0')}</span>${unitName(j)}${I('next')}`,'pageLine','',undefined,!stampCount(j))
+ return deskHeader(L('Yao 的春游日记','Yao’s field journal'))+
+  '<p class="quiet">'+L('每走完三关，就能读到一页。','A new page after every third level.')+'</p><div class="stacked">'+seq(9).map(line).join('')+'</div>'
+}
+function journal(j,after=false){
+ silence()
+ if(!valid(j,9)||!stampCount(j))return
+ const head=deskHeader(L('Yao 的春游日记','Yao’s field journal'),false)
+ const read=btn('read-page',j,I('sound'),'round',''+L('读给我听','Read this page'))
+ const chapter=`<div class="chapterTag">${read}<span>${j+1} / 9　${unitName(j)}</span></div>`
+ const forward=j===8?`<a id="toQueue" class="primary" href="${urlQueue()}?from=bonds&amp;set=${s.v}">${L('和 Yao 一起排队','Line up with Yao')} ${I('next')}</a>`:
+   btn('journey-next',j*3+3,L('去第 '+(j*3+4)+' 关','Go to level '+(j*3+4))+I('next'),'primary')
+ const whatIf=j===2?'<div id="petalLab">'+btn('petal',0,L('试试送一朵','Try giving one'),'ink')+'</div>':''
+ const more=after?forward:btn('desk','index',L('回到日记','All entries'),'secondary')+(j===8?forward:'')
+ const returnLink=after&&j===8?btn('desk','map',L('回到拼拼看','Back to the map'),'ink'):''
+ desk.innerHTML=`<section class="entryPage">${head}${chapter}${morningScene(j)}${whatIf}<div class="diaryNext">${more}${returnLink}</div></section>`
+ if(!desk.open)desk.showModal()
+ desk.scrollTop=0;$('deskTitle').focus({preventScroll:true})
+}
+function petals(give){
+ const a=5-give,b=3+give
+ const bouquet=(n,who)=>'<div><span>'+who+'</span>'+seq(n).map(()=>prop('flower')).join('')+'<b>'+n+'</b></div>'
+ $('petalLab').innerHTML=`<div class="petals">${bouquet(a,'Yao')}${bouquet(b,castNames[2])}</div>`+
+ btn('petal',1-give,give?L('还回来','Give it back'):L('送一朵','Share one'),'secondary')+
+ '<div role="status">'+(give?L('我少一朵，它多一朵。现在一样多了！','One fewer for me and one more for Kitten. We’re even!'):L('我多两朵。送它一朵，谁会多？还是一样多？','I have two more. If I give one away, who has more? Or is it a tie?'))+'</div>'
+}
+desk.addEventListener('click',e=>{
+ const el=e.target.closest('button')
+ if(!el||el.disabled)return
+ const act=el.dataset.act,n=+el.dataset.arg
+ if(act==='journey-next')start(n,s.v)
+ if(act==='page')journal(n)
+ if(act==='read-page')speak(morningLine(n))
+ if(act==='petal')petals(n)
+})
+desk.addEventListener('close',()=>{if(!desk.open)silence()})
+
+
+// A parent can select an observation without scoring or profiling the child.
+function listenFirst(){
+ const moments=L([
+ ['她把苹果从头数了一遍','把同样的苹果拨散。先别伸手，让她猜猜，再让她自己检查。','“你刚才数到五。这回还会是五吗？”','她愿意先猜，数完还能解释刚才的想法。重新数是她自己找的证据。'],
+ ['她说“8”，我以为她没算对','摆好三块蓝积木，补到八块。她说八，可能是在报告现在有多少。','“八块我看见了。你能把刚才新放的指给我吗？”','手指只落在新加的五块上。到穿鞋时，再问两双鞋已经拿出三只，还缺几只。'],
+ ['她问“有人下车吗”','这正是值得停下来的地方。两手各拿一堆东西，演一遍没人离开，再演一遍有人离开。','“你能让两次最后的人数一样，上车的人数不一样吗？”','她能举一个反例，这比只报出两数之差多了一步。'],
+ ['她一看到“多”就想加','桌上摆五颗和三颗。两排不动，一次问一共，一次问多几颗。','“换了问题，刚才你多算了哪几颗？”','她能把两种答案分别指给你。换成两条长短不同的积木路，再让她自己提问。'],
+ ['她很快做完，嫌简单','把题交给她。和她并排站，给你们各取一个号码。让她想办法改变名次，保留号码。','“你的票还是 9 号，能让你排第六吗？”','她会让三个人先进门。再请她想想，队尾来了人，她手里的票和位置会怎样。']
+ ],[
+ ['She counts everything again','Spread the same apples apart. Wait for a prediction before checking.','“We counted five. How many do you think we’ll find now?”','Let her recount to test her idea. Listen to what changed.'],
+ ['She said eight','Start with three blue blocks and build up to eight. Eight may refer to the new total.','“Can you point to only the blocks you just added?”','Does she show the five new blocks? Try finding a missing shoe from two pairs later.'],
+ ['She asks who got off','Act out two bus stops, with and without someone leaving.','“Same number at the end, but different numbers got on. Can you do it?”','A counterexample tells you more than a difference alone.'],
+ ['She adds whenever she hears “more”','Arrange rows of five and three. Ask for the total, then the difference.','“What did you count each time?”','Try two roads of blocks. Invite her to ask her own question.'],
+ ['She finds it too easy','Give everyone a ticket, then change their places without exchanging tickets.','“You still hold 9. Can you be sixth?”','Let three enter first. What if someone else joins at the back?']
+ ])
+ return '<div class="listenFirst"><h3>'+L('她刚才怎么做的？','What did you notice?')+'</h3>'+moments.map(([key,move,ask,sign])=>'<details><summary>'+key+'</summary><p>'+move+'</p><blockquote>'+ask+'</blockquote><p>'+sign+'</p></details>').join('')+'</div>'
+}
 
 boot()
 </script>
