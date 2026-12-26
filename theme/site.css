@@ -413,3 +413,22 @@ html[data-pref="en"] .lang-hint[data-for="en"],html[data-pref="zh"] .lang-hint[d
 
 /* 手机上阅读页的卡片铺满屏宽：正文离屏幕边 24px，返回图标落在这段留白里 */
 @media (max-width:600px){main > article.paper,main > .app{margin:0 -16px;border-radius:0}.frame:has(> main > article.paper),.frame:has(> main > .app){margin-top:0}}
+
+/* 四个主导航入口在小屏幕上保持单行。 */
+@media(max-width:420px){
+  .appbar nav{gap:clamp(12px,5.5vw,23px)}
+  .minibar-in{padding-inline:12px;gap:12px}
+  .minibar nav{gap:clamp(9px,3.5vw,14px)}
+  .minibar nav a{font-size:14px}
+  .minibar .lang-btn{min-width:34px;padding-inline:5px;margin-right:0}
+}
+@media(max-width:355px){
+  .minibar-in{gap:8px;padding-inline:10px}
+  .minibar nav{gap:9px}
+  .minibar nav a{font-size:13px}
+}
+@media(max-width:440px){
+  html:lang(en) body:not(.listening) .brand b{font-size:clamp(19px,5.9vw,26px)}
+  html:lang(en) body:not(.listening) .theme-pick{gap:0;right:8px}
+  html:lang(en) body:not(.listening) .theme-pick>:is(.lang-btn,.theme-btn){width:34px;min-width:34px;padding:0}
+}

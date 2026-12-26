@@ -1,0 +1,39 @@
+figure.music-ref {
+  display:flex;align-items:center;flex-wrap:wrap;gap:0 16px;container-type:inline-size;
+  margin:24px 0;padding:12px;border-radius:var(--r-m);
+  background:var(--tone);color:var(--muted);font:var(--fs-label)/1.5 var(--sans)
+}
+.music-ref img {margin:0;display:block;border-radius:var(--r-s);object-fit:cover}
+.music-ref-body {flex:1;min-width:0}
+.music-ref-heading,.music-ref-timeline {display:flex;align-items:center;gap:12px}
+.music-ref-heading a {color:var(--on);font-size:16px;font-weight:600;overflow-wrap:anywhere}
+.music-ref-heading a:hover {color:var(--primary)}
+.music-ref-heading span {min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.music-ref-timeline {font-size:var(--fs-small);font-variant-numeric:tabular-nums;white-space:nowrap}
+.music-ref-timeline [data-elapsed]::before {content:attr(data-elapsed) ' / '}
+.music-ref button:not([hidden]) {
+  display:grid;place-items:center;flex:none;width:44px;height:44px;
+  padding:0;border:0;border-radius:50%;background:var(--primary-soft);color:var(--on-primary-soft);cursor:pointer
+}
+.music-ref button:hover,.music-ref-playing button:not([hidden]) {background:var(--primary);color:var(--paper)}
+.music-ref:not(.music-ref-playing) path:last-child,.music-ref-playing path:first-child {display:none}
+.music-ref :focus-visible {outline:2px solid var(--primary);outline-offset:2px}
+.music-ref input {
+  appearance:none;-webkit-appearance:none;flex:1;min-width:0;width:100%;height:32px;
+  margin:0;padding:0;border:0;cursor:pointer;color:var(--primary);
+  background:linear-gradient(to right,currentColor var(--position,0%),var(--line) 0) center / 100% 3px no-repeat
+}
+.music-ref input::-webkit-slider-thumb {-webkit-appearance:none;width:10px;height:10px;border-radius:50%;background:currentColor}
+.music-ref input::-moz-range-thumb {width:10px;height:10px;border:0;border-radius:50%;background:currentColor}
+.music-ref [role=status] {flex-basis:100%;text-align:end}
+.music-ref [role=status]:empty {display:none}
+@container (max-width:410px) {
+  .music-ref-heading span {display:none}
+  .music-ref-heading a {font-size:15px}
+  .music-ref-timeline {gap:8px}
+}
+@container (max-width:300px) {
+  .music-ref img {width:48px;height:48px}
+  .music-ref-timeline [data-elapsed]::before {content:none}
+  .music-ref-timeline span {font-size:11px}
+}

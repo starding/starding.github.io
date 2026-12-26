@@ -13,6 +13,11 @@
 - [LessonML](https://xinghua.spacehttps://github.com/starding/lessonml)：写给语言模型的互动课程剧本语言，编程语言 · 开源 · 早期草案
 - [Markdown 上传到 Notion](https://xinghua.spacehttps://github.com/starding/markdown-upload-to-notion)：把 Markdown 文件和图片批量上传到 Notion，工具 · 开源
 
+## 音乐
+
+- [八点以后](https://xinghua.space/music/after-eight/)
+- [不远离人间](https://xinghua.space/music/close-to-home/)
+
 ## 文章
 
 - [孩子明明会算加减法，为什么遇到实际问题却想不到用？](https://xinghua.space/education/math/bonds/index.md)：2026-12-19，学习与认知（[English](https://xinghua.space/en/education/math/bonds/index.md)）

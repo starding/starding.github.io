@@ -1,0 +1,215 @@
+/* 一整页插画。曲名与人物各占一侧，窄屏时把曲名移到天空。 */
+body.listening{
+  --gutter:clamp(24px,4.5vw,88px);
+  --ink:#f8f8f5;
+  --serif:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC",Georgia,serif;
+  background:#061c34;color:var(--ink)
+}
+.listening .minibar{display:none}
+.listening .appbar{
+  position:absolute;inset:0 0 auto;z-index:3;background:none;
+  transition:opacity .55s;color:var(--ink)
+}
+.listening .appbar-in{
+  display:grid;align-items:center;grid-template-columns:1fr auto 1fr;gap:20px;max-width:none;
+  padding:calc(clamp(16px,3.2vh,40px) + env(safe-area-inset-top)) var(--gutter) 0
+}
+.listening .brand{gap:12px;justify-self:start;white-space:nowrap}
+.listening .brand img{width:34px;height:34px}
+.listening .brand b{font-size:18px;line-height:1.4;font-weight:500;letter-spacing:.08em}
+.listening .brand small{display:none}
+.listening .theme-pick{position:relative;top:auto;right:auto;order:1;justify-self:end;gap:6px;margin-right:-8px}
+.listening .appbar nav{margin:0;gap:clamp(20px,3vw,52px);white-space:nowrap}
+.listening .appbar nav a{font-size:15px;opacity:.78;letter-spacing:.06em}
+.listening .appbar nav a[aria-current],.listening .appbar nav a:hover{opacity:1}
+.listening .appbar nav a::after{height:1px;bottom:1px}
+.listening .lang-btn,.listening .theme-btn{opacity:.82}
+.listening .frame{display:block;max-width:none;margin:0;padding:0}
+.listening .frame>main{margin:0;padding:0}
+#music{
+  --night:#04162d;--shade:rgba(0,10,23,.88);
+  isolation:isolate;position:relative;min-height:320px;height:100vh;height:100dvh;
+  font-variant-numeric:tabular-nums;overflow:hidden;line-height:1.5
+}
+#music[data-scene="dawn"]{--night:#393448;--shade:rgba(28,25,43,.85)}
+#music .landscape,#music .landscape img,#music .landscape::after{position:absolute;inset:0;width:100%;height:100%}
+#music .landscape{background:var(--night);z-index:-1;pointer-events:none;user-select:none}
+#music .landscape img{display:block;opacity:0;object-fit:cover;object-position:36% 73%;transition:opacity 1s ease-in-out}
+#music .landscape img[data-view="dawn"]{object-position:64% 54%}
+#music #art{opacity:1}
+#music .landscape::after{
+  content:"";background:linear-gradient(to bottom,rgba(2,9,23,.56),transparent 21%,transparent 65%,var(--shade))
+}
+.listening:has([data-scene="dawn"]) .appbar{--on-appbar:#302437}
+#music[data-scene="dawn"] .landscape::after{background:linear-gradient(transparent 64%,var(--shade))}
+#music .song{
+  position:absolute;left:70%;top:clamp(24%,calc(56% - 16.5vw),37%);transform:translate(-50%,-50%);width:47%;text-align:center;
+  color:var(--ink);text-shadow:0 2px 22px #05182e50;transition:opacity .6s
+}
+#music[data-scene="dawn"] .song{left:57%;top:23.5%;color:#3b2d40;text-shadow:0 1px 24px #ffe4d380}
+#music h1,#music h2,#music h3,#music p{margin:0}
+#music h1{font:400 clamp(44px,min(5.1vw,8.7vh),104px)/1.28 var(--serif);letter-spacing:.15em;text-indent:.15em}
+:lang(en) #music h1{font-family:Georgia,serif;letter-spacing:-.02em;text-indent:0}
+#music #instrument{margin-top:1.15em;font-weight:400;font-size:clamp(14px,1.14vw,20px);letter-spacing:.22em;text-indent:.22em;opacity:.86}
+:lang(en) #music #instrument{letter-spacing:.06em;text-indent:0}
+#music a,#music button{color:inherit;text-decoration:none}
+#music button{
+  display:inline-flex;justify-content:center;align-items:center;gap:9px;font:inherit;border:none;
+  border-radius:50%;padding:0;min-width:44px;min-height:44px;cursor:pointer;background:transparent;touch-action:manipulation
+}
+#music [hidden]{display:none!important}
+#music :is(button,a):focus-visible,#wave:has(:focus-visible){outline:2px solid currentColor;outline-offset:4px}
+#music .console{
+  position:absolute;inset:auto var(--gutter) calc(clamp(24px,4vh,80px) + env(safe-area-inset-bottom));
+  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;justify-items:center;
+  row-gap:clamp(6px,1.25vh,18px);font-size:15px;transition:opacity .55s
+}
+#music .timeline{
+  display:flex;align-items:center;gap:18px;grid-column:1/-1;
+  width:min(100%,clamp(420px,36vw,750px));font-size:13px;line-height:1.3;letter-spacing:.02em
+}
+#music .timeline>span{min-width:3em;text-align:center;opacity:.9}
+#wave{flex:1;height:46px;position:relative;--played:0%}
+#wave svg,#seek{position:absolute;display:block;inset:0;margin:0;width:100%;height:100%}
+#wave svg{stroke:currentColor}
+#wave .played{clip-path:inset(0 calc(100% - var(--played)) 0 0)}
+#seek{opacity:0;cursor:pointer}
+#wave::after{content:"";position:absolute;pointer-events:none;top:10%;bottom:10%;left:var(--played);width:2px;background:currentColor;border-radius:2px}
+#music .transport{grid-area:2/2;display:flex;gap:clamp(16px,2.25vw,44px);align-items:center}
+#music .transport button{transition:background .25s,transform .25s}
+#music .transport button:hover{background:#ffffff18}
+#music .transport button:active{transform:scale(.95)}
+#music #toggle{background:var(--ink);color:var(--night);width:62px;height:62px;box-shadow:0 3px 24px #08162b1c}
+#music #toggle:hover{background:#fff;transform:scale(1.055)}
+#music #toggle svg{width:30px;height:30px}
+#music .ico-pause,#music.is-playing #toggle .ico-play,#music.is-playing .track[aria-current] .ico-play{display:none}
+#music.is-playing #toggle .ico-pause,#music.is-playing .track[aria-current] .ico-pause{display:block}
+#music #playlist{grid-area:2/1;justify-self:start}
+#music #order{margin-left:5px;font-size:13px;letter-spacing:.05em;opacity:.78}
+#music .options{grid-area:2/3;display:flex;justify-self:end;gap:10px;margin-right:-10px}
+#music #journal{margin-right:10px}
+#music #playlist,#music .options button{opacity:.82;transition:opacity .2s;border-radius:6px}
+#music #playlist:hover,#music .options button:hover{opacity:1}
+#music .options svg,#music #playlist svg{width:21px;height:21px}
+#music .shrink,:fullscreen #music .expand{display:none}
+:fullscreen #music .shrink{display:block}
+#music #status:not(:empty){
+  position:absolute;top:17%;left:50%;transform:translateX(-50%);width:max-content;max-width:86vw;
+  padding:10px 16px;border-radius:12px;background:var(--shade);text-align:center;font-size:14px;overflow-wrap:anywhere
+}
+.listening.quiet .appbar,.listening.quiet #music .console,.listening.quiet #music .song{opacity:0;pointer-events:none}
+.listening.quiet{cursor:none}
+#music .static-tracks{position:absolute;bottom:10px;left:10%;display:grid;max-width:80%;overflow:auto;max-height:48%}
+#music .static-tracks audio{max-width:100%}
+
+/* 曲目和手记只在需要时出现。 */
+#music dialog{
+  background:var(--night);background:color-mix(in srgb,var(--night) 84%,transparent);color:var(--ink);
+  border:1px solid #ffffff25;padding:0;border-radius:20px;width:min(480px,92vw);max-height:85dvh;
+  backdrop-filter:blur(32px);-webkit-backdrop-filter:blur(32px);box-shadow:0 18px 80px #02081140
+}
+#music dialog::backdrop{background:#04132240;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+#music .sheet{padding:18px 28px 20px}
+#music .sheet header{display:flex;align-items:center;justify-content:space-between;padding-bottom:12px}
+#music .sheet h2{font-size:17px;letter-spacing:.06em;font-weight:500}
+#music .sheet-close{margin-right:-10px;opacity:.85}
+#music .sheet-close:hover{background:#ffffff16}
+#music .sheet-close svg{width:19px}
+#music .track{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:16px;padding:16px 0;border-top:1px solid #ffffff20;font-size:14px}
+#music .track img{border-radius:6px}
+#music .track b{font:500 17px/1.5 var(--sans);display:block}
+#music .track small{font-size:13px;opacity:.72}
+#music .track:not([aria-current]):not(:hover){opacity:.78}
+#music .track[aria-current] b::before{content:"";width:6px;height:6px;border-radius:50%;display:inline-block;margin:0 9px 3px 0;background:#f5c673}
+#music #notes{width:min(700px,92vw)}
+#music .entry{display:grid;grid-template-columns:38% 1fr;align-items:center;gap:28px;margin:8px 0 24px}
+#music #noteArt{width:100%;border-radius:8px}
+#music .entry h3{font:400 28px/1.3 var(--serif);letter-spacing:.06em}
+#music #note{line-height:1.9;font-size:16px;margin:12px 0 16px;text-wrap:pretty}
+#music #readLink{font-size:14px}
+#music #readLink::after{content:" ↗"}
+#music .sheet a:not(.track):hover{text-decoration:underline}
+#music .sheet footer{border-top:1px solid #ffffff26;padding-top:16px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#music .sheet footer,#music .legal{font-size:12px;color:#ffffffb8}
+#music .legal{border:none;padding:0}
+@media(min-aspect-ratio:9/10) and (max-aspect-ratio:6/5){
+  #music[data-scene="dawn"] .song{left:29%;top:22%}
+}
+@media(min-aspect-ratio:19/10){
+  #music .landscape img{object-position:36% 79%}
+  #music .song{top:42%}
+  #music .landscape img[data-view="dawn"]{object-position:64% 62%}
+  #music[data-scene="dawn"] .song{left:29%;top:33%}
+}
+@media(max-width:840px){
+  .listening .brand span{display:none}
+  .listening .appbar-in{gap:12px}
+  .listening .appbar nav{gap:22px}
+  #music .options{gap:0}
+  #music #order{display:none}
+  #music .options span{display:none}
+  #music #journal{margin:0}
+}
+@media(max-aspect-ratio:9/10),(max-width:640px) and (orientation:portrait){
+  #music .landscape img{object-position:21% 65%}
+  #music .landscape img[data-view="dawn"]{object-position:74% 60%}
+  #music .song,#music[data-scene="dawn"] .song{left:50%;top:27%;width:95%}
+  #music[data-scene="dawn"] .song{top:24%}
+  #music h1{font-size:clamp(34px,11vw,64px)}
+  #music #instrument{font-size:14px;margin-top:1em}
+  #music .timeline{width:min(100%,460px);gap:12px}
+  #music .console{row-gap:1.7vh}
+  #music #toggle{width:58px;height:58px}
+}
+@media(max-width:610px){
+  body.listening{--gutter:20px}
+  .listening .appbar-in{display:flex;justify-content:space-between;gap:8px}
+  .listening .appbar nav{gap:clamp(11px,4vw,24px)}
+  .listening .appbar nav a{font-size:14px;letter-spacing:0}
+  .listening .brand img{width:28px;height:28px}
+  .listening .theme-pick{gap:0;margin-right:-7px}
+  .listening .theme-btn,.listening .lang-btn{min-width:32px;width:32px;font-size:13px;padding:0}
+  #music #playlist{margin-left:-8px}
+  #music #playlist span{display:none}
+  #music .options{margin-right:-8px}
+  #music #fullscreen{display:none}
+  #music .transport{gap:12px}
+  #music .sheet{padding:12px 20px 18px}
+  #music .entry{display:block;margin:0 0 20px}
+  #music #noteArt{float:left;width:78px;margin:0 16px 6px 0}
+  #music .entry h3{font-size:23px}
+  #music #note{font-size:15px}
+  #music .track{gap:12px}
+  #music .track img{width:48px;height:48px}
+}
+@media(max-width:390px){
+  body.listening{--gutter:15px}
+  .listening .appbar nav{gap:10px}
+  .listening .appbar nav a{font-size:13px}
+  #music .timeline{font-size:12px;gap:8px}
+  #music .transport{gap:6px}
+  #music .options button{min-width:37px}
+  #music .track small{display:none}
+}
+@media(max-width:354px){
+  .listening .theme-btn{display:none}
+}
+@media(max-height:700px){
+  #music .console{bottom:max(15px,3.7vh);row-gap:5px}
+  #wave{height:40px}
+  #music #toggle{width:52px;height:52px}
+}
+@media(max-height:510px) and (orientation:landscape){
+  .listening .appbar-in{padding-top:4px}
+  #music .song{top:44%}
+  #music[data-scene="dawn"] .song{left:29%;top:32%}
+  #music h1{font-size:clamp(26px,7.6vh,38px)}
+  #music #instrument{margin-top:.45em;font-size:12px}
+  #music .console{bottom:10px;row-gap:0}
+  #music #toggle{width:46px;height:46px}
+  #music .timeline{width:43%;gap:9px}
+  #wave{height:35px}
+}
+@media(prefers-reduced-motion:reduce){
+  .listening *, .listening *::before,.listening *::after{transition:none!important;animation:none!important}
+}

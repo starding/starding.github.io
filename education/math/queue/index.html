@@ -30,14 +30,17 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <script>(()=>{let s=null;try{s=localStorage.getItem('lang')}catch(e){}const ls=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''];const p=s==='zh'||s==='en'?s:ls.some(l=>/^zh(-|$)/i.test(l))?'zh':'en';document.documentElement.dataset.pref=p;if(location.pathname==='/'&&p==='en'&&!navigator.webdriver&&!/bot|crawl|spider|slurp|preview|lighthouse/i.test(navigator.userAgent))location.replace('/en/'+location.search+location.hash)})()</script>
 <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="/theme/tokens.css?v=5554d614">
-<link rel="stylesheet" href="/theme/site.css?v=5554d614">
-<script src="/theme/overlay-scroll.js?v=5554d614" defer></script>
-<script src="/theme/theme.js?v=5554d614" defer></script>
-<script src="/theme/nav.js?v=5554d614" defer></script>
+<link rel="stylesheet" href="/theme/tokens.css?v=72b2438a">
+<link rel="stylesheet" href="/theme/site.css?v=72b2438a">
+<script src="/theme/overlay-scroll.js?v=72b2438a" defer></script>
+<script src="/theme/theme.js?v=72b2438a" defer></script>
+<script src="/theme/nav.js?v=72b2438a" defer></script>
 <script>(()=>{if(navigator.webdriver)return;const S='https://xinghua-stats.xinghua-space.workers.dev',P=location.pathname,live=location.hostname==='xinghua.space',all=0;const got=live?fetch(S+'/c',{method:'POST',keepalive:true,body:JSON.stringify({p:P,r:document.referrer,w:innerWidth,l:navigator.language,all})}):fetch(S+'/v?p='+encodeURIComponent(P)+(all?'&all':''));const ready=new Promise(r=>document.readyState==='loading'?addEventListener('DOMContentLoaded',r):r());const show=(e,n)=>{if(!n)return;e.textContent=n.toLocaleString('en');e.closest('[hidden]')?.removeAttribute('hidden')};let m=null;window.fillViews=root=>{if(m)for(const e of (root||document).querySelectorAll('[data-views]'))show(e,m[e.dataset.views]??m[encodeURI(e.dataset.views)])};Promise.all([got.then(r=>r.ok?r.json():null),ready]).then(([d])=>{if(!d)return;const v={'page-views':d.page.views,'site-views':d.site.views,'site-visitors':d.site.visitors};for(const e of document.querySelectorAll('[data-stat]'))show(e,v[e.dataset.stat]);if(d.pages){m=d.pages;fillViews()}}).catch(()=>{})})()</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-V9SXMWSY9Z"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-V9SXMWSY9Z');</script>
+
+<link rel="stylesheet" href="/theme/music-ref.css?v=72b2438a">
+<script defer src="/theme/music-ref.js?v=72b2438a"></script>
 </head>
 <body>
 <header class="appbar">
@@ -59,6 +62,7 @@
     <nav>
       <a href="/" aria-current="page">主页</a>
       <a href="/works/">作品</a>
+      <a href="/music/">音乐</a>
       <a href="/about/">关于我</a>
     </nav>
   </div>
@@ -69,6 +73,7 @@
     <nav>
       <a href="/" aria-current="page">主页</a>
       <a href="/works/">作品</a>
+      <a href="/music/">音乐</a>
       <a href="/about/">关于我</a>
     </nav>
     <a class="lang-btn" href="/en/education/math/queue/" hreflang="en" lang="en" title="English version">EN</a>
@@ -102,6 +107,27 @@
     </div>
   </header>
   <div class="prose">
+<figure class="music-ref" data-music="after-eight">
+  <img src="/music/after-eight.jpg" width="60" height="60" alt="" loading="lazy">
+  <div class="music-ref-body">
+    <div class="music-ref-heading">
+      <a href="/music/after-eight/">八点以后</a>
+      <span>钢琴、大提琴</span>
+    </div>
+    <div class="music-ref-timeline">
+      <input type="range" hidden aria-label="播放进度 · 八点以后" min="0" max="286" value="0">
+      <span>4:46</span>
+    </div>
+  </div>
+  <button type="button" hidden aria-label="播放 八点以后">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M7 4.8a1 1 0 0 1 1.52-.86l12 7.2a1 1 0 0 1 0 1.72l-12 7.2A1 1 0 0 1 7 19.2Z"/>
+      <path d="M5.5 4h4.6v16H5.5zm8.4 0h4.6v16h-4.6z"/>
+    </svg>
+  </button>
+  <audio preload="none" data-src="/music/after-eight.mp3"></audio>
+  <small role="status"></small>
+</figure>
 <p>女儿今年上小学一年级，此前的数学课程一直理解顺利，但在遇到排队问题时停了下来。</p>
 <p>举一个典型例题：</p>
 <blockquote>
@@ -742,7 +768,7 @@ ready('ruler-study',(root,one)=>{
   <dl class="sitestats" hidden><div><dt>全站浏览</dt><dd data-stat="site-views"></dd></div><div><dt>访客</dt><dd data-stat="site-visitors"></dd></div></dl>
 </div>
 <div class="aside-sticky-wrap"><div class="aside-sticky"><nav class="toc"><b>文章目录</b><ol><li class="l2"><a href="#两次数数">两次数数</a></li><li class="l2"><a href="#儿童是如何学会数数的">儿童是如何学会数数的</a></li><li class="l2"><a href="#此前学得顺利为何在此处停住">此前学得顺利，为何在此处停住</a></li><li class="l2"><a href="#从-59-种问法回到建模本身">从 59 种问法回到建模本身</a></li></ol></nav>
-<script src="/theme/toc.js?v=5554d614" defer></script>
+<script src="/theme/toc.js?v=72b2438a" defer></script>
 <section class="aside-block">
   <h2>本文</h2>
   <dl class="facts">

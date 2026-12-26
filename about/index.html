@@ -29,14 +29,17 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <script>(()=>{let s=null;try{s=localStorage.getItem('lang')}catch(e){}const ls=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''];const p=s==='zh'||s==='en'?s:ls.some(l=>/^zh(-|$)/i.test(l))?'zh':'en';document.documentElement.dataset.pref=p;if(location.pathname==='/'&&p==='en'&&!navigator.webdriver&&!/bot|crawl|spider|slurp|preview|lighthouse/i.test(navigator.userAgent))location.replace('/en/'+location.search+location.hash)})()</script>
 <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="/theme/tokens.css?v=5554d614">
-<link rel="stylesheet" href="/theme/site.css?v=5554d614">
-<script src="/theme/overlay-scroll.js?v=5554d614" defer></script>
-<script src="/theme/theme.js?v=5554d614" defer></script>
-<script src="/theme/nav.js?v=5554d614" defer></script>
+<link rel="stylesheet" href="/theme/tokens.css?v=72b2438a">
+<link rel="stylesheet" href="/theme/site.css?v=72b2438a">
+<script src="/theme/overlay-scroll.js?v=72b2438a" defer></script>
+<script src="/theme/theme.js?v=72b2438a" defer></script>
+<script src="/theme/nav.js?v=72b2438a" defer></script>
 <script>(()=>{if(navigator.webdriver)return;const S='https://xinghua-stats.xinghua-space.workers.dev',P=location.pathname,live=location.hostname==='xinghua.space',all=0;const got=live?fetch(S+'/c',{method:'POST',keepalive:true,body:JSON.stringify({p:P,r:document.referrer,w:innerWidth,l:navigator.language,all})}):fetch(S+'/v?p='+encodeURIComponent(P)+(all?'&all':''));const ready=new Promise(r=>document.readyState==='loading'?addEventListener('DOMContentLoaded',r):r());const show=(e,n)=>{if(!n)return;e.textContent=n.toLocaleString('en');e.closest('[hidden]')?.removeAttribute('hidden')};let m=null;window.fillViews=root=>{if(m)for(const e of (root||document).querySelectorAll('[data-views]'))show(e,m[e.dataset.views]??m[encodeURI(e.dataset.views)])};Promise.all([got.then(r=>r.ok?r.json():null),ready]).then(([d])=>{if(!d)return;const v={'page-views':d.page.views,'site-views':d.site.views,'site-visitors':d.site.visitors};for(const e of document.querySelectorAll('[data-stat]'))show(e,v[e.dataset.stat]);if(d.pages){m=d.pages;fillViews()}}).catch(()=>{})})()</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-V9SXMWSY9Z"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-V9SXMWSY9Z');</script>
+
+<link rel="stylesheet" href="/theme/music-ref.css?v=72b2438a">
+<script defer src="/theme/music-ref.js?v=72b2438a"></script>
 </head>
 <body>
 <header class="appbar">
@@ -58,6 +61,7 @@
     <nav>
       <a href="/">主页</a>
       <a href="/works/">作品</a>
+      <a href="/music/">音乐</a>
       <a href="/about/" aria-current="page">关于我</a>
     </nav>
   </div>
@@ -68,6 +72,7 @@
     <nav>
       <a href="/">主页</a>
       <a href="/works/">作品</a>
+      <a href="/music/">音乐</a>
       <a href="/about/" aria-current="page">关于我</a>
     </nav>
     <a class="lang-btn" href="/en/about/" hreflang="en" lang="en" title="English version">EN</a>
@@ -84,6 +89,28 @@
   <ul class="posts"><li><a href="/2024/04/04/error-map-is-better-than-no-map/">一幅错误的地图好过没有地图</a><time datetime="2024-04-04T00:00:03.000Z">2024</time></li><li><a href="/2024/03/30/a-short-web-history/">Web 小史：关键脉络</a><time datetime="2024-03-30T06:38:56.000Z">2024</time></li><li><a href="/2024/04/06/vigor-is-the-premise-of-live/">精力充沛是好好生活的前提</a><time datetime="2024-04-06T05:57:21.000Z">2024</time></li><li><a href="/2016/01/11/kuaibo-technological-neutrality/">从快播案看技术中性论的地位</a><time datetime="2016-01-11T15:09:07.000Z">2016</time></li><li><a href="/2016/04/09/horologe-in-church/">钟楼和时间革命</a><time datetime="2016-04-09T07:36:23.000Z">2016</time></li></ul>
   <div class="mini-works"><a href="/works/product-finance-ai/"><img src="/img/works/pfa-poster.jpg" alt="" loading="lazy"><span><b>产品×金融×AI</b><small>交互式网页书 · 连载中</small></span></a><a href="/works/education/"><img src="/img/works/education-poster.svg" alt="" loading="lazy"><span><b>一个父亲的教育实验</b><small>亲子学习系列 · 中英双语</small></span></a><a href="/works/studies/"><img src="/img/works/studies-poster.jpg" alt="" loading="lazy"><span><b>专题研究</b><small>专题研究合集 · 持续更新</small></span></a><a href="/works/pitbus/"><img src="/img/works/pitbus-poster.jpg" alt="" loading="lazy"><span><b>PitBus</b><small>macOS 菜单栏应用 · 开源</small></span></a><a href="/works/lessonml/"><img src="/img/works/lessonml-poster.jpg" alt="" loading="lazy"><span><b>LessonML</b><small>编程语言 · 开源 · 早期草案</small></span></a><a href="/works/markdown-upload-to-notion/"><img src="/img/works/notion-poster.jpg" alt="" loading="lazy"><span><b>Markdown 上传到 Notion</b><small>工具 · 开源</small></span></a></div>
   <h2 class="about-h">自述</h2>
+  <figure class="music-ref" data-music="close-to-home">
+  <img src="/music/close-to-home.jpg" width="60" height="60" alt="" loading="lazy">
+  <div class="music-ref-body">
+    <div class="music-ref-heading">
+      <a href="/music/close-to-home/">不远离人间</a>
+      <span>小提琴、大提琴、古典吉他</span>
+    </div>
+    <div class="music-ref-timeline">
+      <input type="range" hidden aria-label="播放进度 · 不远离人间" min="0" max="370" value="0">
+      <span>6:10</span>
+    </div>
+  </div>
+  <button type="button" hidden aria-label="播放 不远离人间">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M7 4.8a1 1 0 0 1 1.52-.86l12 7.2a1 1 0 0 1 0 1.72l-12 7.2A1 1 0 0 1 7 19.2Z"/>
+      <path d="M5.5 4h4.6v16H5.5zm8.4 0h4.6v16h-4.6z"/>
+    </svg>
+  </button>
+  <audio preload="none" data-src="/music/close-to-home.mp3"></audio>
+  <small role="status"></small>
+</figure>
+
   <div class="prose"><p>我在这里保留了不同年龄段写的 about me。 </p>
 <h2 id="about-me-2024-版">About Me 2024 版</h2>
 <p>归根结底， About me 的实质在于一个人怎么定义自己。</p>

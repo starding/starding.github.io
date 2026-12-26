@@ -30,14 +30,16 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <script>(()=>{let s=null;try{s=localStorage.getItem('lang')}catch(e){}const ls=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''];const p=s==='zh'||s==='en'?s:ls.some(l=>/^zh(-|$)/i.test(l))?'zh':'en';document.documentElement.dataset.pref=p;if(location.pathname==='/'&&p==='en'&&!navigator.webdriver&&!/bot|crawl|spider|slurp|preview|lighthouse/i.test(navigator.userAgent))location.replace('/en/'+location.search+location.hash)})()</script>
 <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="/theme/tokens.css?v=5554d614">
-<link rel="stylesheet" href="/theme/site.css?v=5554d614">
-<script src="/theme/overlay-scroll.js?v=5554d614" defer></script>
-<script src="/theme/theme.js?v=5554d614" defer></script>
-<script src="/theme/nav.js?v=5554d614" defer></script>
+<link rel="stylesheet" href="/theme/tokens.css?v=72b2438a">
+<link rel="stylesheet" href="/theme/site.css?v=72b2438a">
+<script src="/theme/overlay-scroll.js?v=72b2438a" defer></script>
+<script src="/theme/theme.js?v=72b2438a" defer></script>
+<script src="/theme/nav.js?v=72b2438a" defer></script>
 <script>(()=>{if(navigator.webdriver)return;const S='https://xinghua-stats.xinghua-space.workers.dev',P=location.pathname,live=location.hostname==='xinghua.space',all=0;const got=live?fetch(S+'/c',{method:'POST',keepalive:true,body:JSON.stringify({p:P,r:document.referrer,w:innerWidth,l:navigator.language,all})}):fetch(S+'/v?p='+encodeURIComponent(P)+(all?'&all':''));const ready=new Promise(r=>document.readyState==='loading'?addEventListener('DOMContentLoaded',r):r());const show=(e,n)=>{if(!n)return;e.textContent=n.toLocaleString('en');e.closest('[hidden]')?.removeAttribute('hidden')};let m=null;window.fillViews=root=>{if(m)for(const e of (root||document).querySelectorAll('[data-views]'))show(e,m[e.dataset.views]??m[encodeURI(e.dataset.views)])};Promise.all([got.then(r=>r.ok?r.json():null),ready]).then(([d])=>{if(!d)return;const v={'page-views':d.page.views,'site-views':d.site.views,'site-visitors':d.site.visitors};for(const e of document.querySelectorAll('[data-stat]'))show(e,v[e.dataset.stat]);if(d.pages){m=d.pages;fillViews()}}).catch(()=>{})})()</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-V9SXMWSY9Z"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-V9SXMWSY9Z');</script>
+
+
 </head>
 <body>
 <header class="appbar">
@@ -59,6 +61,7 @@
     <nav>
       <a href="/en/" aria-current="page">Home</a>
       <a href="/en/works/">Works</a>
+      <a href="/en/music/">Music</a>
       <a href="/en/about/">About</a>
     </nav>
   </div>
@@ -69,6 +72,7 @@
     <nav>
       <a href="/en/" aria-current="page">Home</a>
       <a href="/en/works/">Works</a>
+      <a href="/en/music/">Music</a>
       <a href="/en/about/">About</a>
     </nav>
     <a class="lang-btn" href="/2016/01/07/three-body-walking-dead-Darwin/" hreflang="zh-CN" lang="zh-CN" title="中文版">ZH</a>
@@ -160,7 +164,7 @@
   <dl class="sitestats" hidden><div><dt>Site views</dt><dd data-stat="site-views"></dd></div><div><dt>Visitors</dt><dd data-stat="site-visitors"></dd></div></dl>
 </div>
 <div class="aside-sticky-wrap"><div class="aside-sticky"><nav class="toc"><b>Contents</b><ol><li class="l2"><a href="#the-basic-setups-of-the-three-body-problem-and-the-walking-dead">The basic setups of The Three-Body Problem and The Walking Dead</a></li><li class="l3"><a href="#the-basis-of-the-theory-of-evolution">The basis of the theory of evolution</a></li><li class="l3"><a href="#the-setup-of-the-three-body-problem">The setup of The Three-Body Problem</a></li><li class="l3"><a href="#the-setup-of-the-walking-dead">The setup of The Walking Dead</a></li><li class="l2"><a href="#strategies-in-the-three-body-problem-and-the-walking-dead">Strategies in The Three-Body Problem and The Walking Dead</a></li><li class="l3"><a href="#the-three-body-problem">The Three-Body Problem</a></li><li class="l3"><a href="#the-walking-dead">The Walking Dead</a></li><li class="l2"><a href="#order-in-the-three-body-problem-and-the-walking-dead">Order in The Three-Body Problem and The Walking Dead</a></li><li class="l3"><a href="#the-three-body-problem-1">The Three-Body Problem</a></li><li class="l3"><a href="#the-walking-dead-1">The Walking Dead</a></li><li class="l2"><a href="#darwinian-thought-and-sociology">Darwinian thought and sociology</a></li><li class="l2"><a href="#notes">Notes</a></li></ol></nav>
-<script src="/theme/toc.js?v=5554d614" defer></script>
+<script src="/theme/toc.js?v=72b2438a" defer></script>
 <section class="aside-block">
   <h2>This post</h2>
   <dl class="facts">
